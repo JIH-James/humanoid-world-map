@@ -141,6 +141,57 @@ dialog.wide .bd{max-height:80vh}
 .badge{display:inline-block;font-size:10.5px;background:#EFF6FF;color:var(--blue);border-radius:999px;padding:0 7px;margin-left:4px;font-weight:700}
 #viewer{width:min(1200px,98vw)}#viewer .bd{padding:0;max-height:86vh}#viewer iframe,#viewer img,#viewer video{width:100%;height:80vh;border:0;object-fit:contain;background:#111}
 @media (max-width:800px){.dgrid{grid-template-columns:72px 1fr}}
+/* ---- v4: 지도 위 슬라이드 (스포트라이트) ---- */
+.spot{position:absolute;z-index:900;right:16px;top:58px;width:min(540px,48%);background:rgba(10,18,40,.92);color:#fff;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.14);overflow:hidden;display:none;backdrop-filter:blur(8px);animation:spIn .45s cubic-bezier(.2,.8,.2,1)}
+.spot.on{display:block}
+.spot.out{animation:spOut .3s ease forwards}
+@keyframes spIn{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes spOut{to{opacity:0;transform:translateY(18px) scale(.97)}}
+.sp-stage{position:relative;aspect-ratio:16/10;cursor:pointer;overflow:hidden}
+.sp-slide{position:absolute;inset:0;padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+.sp-slide.full{padding:0}
+.sp-slide.t-up{animation:tUp .6s cubic-bezier(.2,.8,.2,1)}
+.sp-slide.t-zoom{animation:tZoom .6s cubic-bezier(.2,.8,.2,1)}
+.sp-slide.t-wipe{animation:tWipe .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes tUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes tZoom{from{opacity:0;transform:scale(1.12)}to{opacity:1;transform:none}}
+@keyframes tWipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.sp-slide .rv{opacity:0;animation:rv .55s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rv{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+.sp-kick{font-size:12px;letter-spacing:.08em;color:#93C5FD;font-weight:700;text-transform:uppercase}
+.sp-h{font-size:30px;font-weight:800;line-height:1.15;margin:0}
+.sp-co{font-size:15px;color:#CBD5E1}
+.sp-tags{display:flex;gap:6px;flex-wrap:wrap}
+.sp-tags span{font-size:12px;padding:3px 10px;border-radius:999px;color:#fff}
+.sp-big{font-size:44px;font-weight:800;color:#60A5FA;line-height:1}
+.sp-sub{font-size:13px;color:#CBD5E1;line-height:1.5}
+.sp-ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.sp-ul li{font-size:14px;line-height:1.5;padding-left:14px;border-left:3px solid #3B82F6}
+.sp-ul li b{color:#93C5FD;margin-right:6px}
+.sp-robot{position:absolute;right:18px;bottom:8px;font-size:88px;opacity:.16;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.sp-glow{position:absolute;inset:auto -30% -60% auto;width:340px;height:340px;border-radius:50%;filter:blur(30px);opacity:.35}
+.spot .step{margin-top:6px}.spot .step div{background:rgba(255,255,255,.08);color:#94A3B8;font-size:11.5px}
+.spot .step div.on{background:var(--c);color:#fff;animation:stp .5s ease .9s both}.spot .step div.past{background:color-mix(in srgb,var(--c) 40%,transparent);color:#fff;animation:stp .5s ease .5s both}
+@keyframes stp{from{filter:brightness(.3)}to{filter:none}}
+.spot .card{background:rgba(255,255,255,.96);color:#111827}
+.sp-media{position:absolute;inset:0;background:#000;display:flex;align-items:center;justify-content:center}
+.sp-media img{width:100%;height:100%;object-fit:contain;animation:kb 9s ease-out forwards}
+@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+.sp-media video,.sp-media iframe{width:100%;height:100%;border:0;background:#000}
+.sp-cover{position:absolute;inset:0;z-index:2}
+.sp-cap{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:22px 16px 10px;background:linear-gradient(transparent,rgba(0,0,0,.8));font-size:13px;pointer-events:none}
+.sp-cap b{font-size:14px}
+.sp-file{font-size:64px;text-align:center;margin-top:20px}
+.sp-hint{position:absolute;right:12px;top:10px;z-index:4;font-size:11px;color:#CBD5E1;background:rgba(0,0,0,.35);padding:2px 8px;border-radius:999px;pointer-events:none}
+.sp-bar{display:flex;align-items:center;gap:6px;padding:8px 10px;border-top:1px solid rgba(255,255,255,.1)}
+.sp-bar button{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:4px 9px;font-size:12.5px}
+.sp-dots{flex:1;display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
+.sp-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25);cursor:pointer}
+.sp-dots i.on{background:#60A5FA;width:20px;border-radius:4px}
+.sp-prog{height:3px;background:rgba(255,255,255,.08)}.sp-prog i{display:block;height:100%;width:0;background:#3B82F6}
+.sp-memo{background:#FEF9C3;color:#713F12;border-radius:12px;padding:16px;font-size:15px;line-height:1.6;white-space:pre-wrap;overflow:auto;max-height:260px}
+@media (max-width:800px){.spot{left:8px;right:8px;width:auto;top:auto;bottom:8px}.sp-h{font-size:22px}.sp-big{font-size:32px}.sp-ul li{font-size:12.5px}.sp-slide{padding:14px 16px}.sp-robot{font-size:56px}}
 </style>
 </head>
 <body>
@@ -166,7 +217,7 @@ dialog.wide .bd{max-height:80vh}
       </div>
       <select id="fBand"><option value="">전체 가격대</option><option value="①">① 1만 달러 미만</option><option value="②">② 1~5만 달러</option><option value="③">③ 5~15만 달러</option><option value="④">④ 15만 달러 이상</option><option value="x">가격 미공개</option></select>
       <div class="stats" id="stageChips"></div>
-      <div class="stats"><label class="chip"><input type="checkbox" id="showCase" checked style="margin:0"> 현장 투입 사례</label><span class="ccount" id="ccount"></span></div>
+      <div class="stats"><label class="chip"><input type="checkbox" id="showCase" checked style="margin:0"> 현장 투입 사례</label><label class="chip" title="목록에서 고르면 지도 위에 슬라이드가 자동으로 넘어갑니다"><input type="checkbox" id="spotOn" style="margin:0"> ▶ 선택 시 지도 위 슬라이드</label><span class="ccount" id="ccount"></span></div>
     </div>
     <div id="list"></div>
   </aside>
@@ -265,6 +316,8 @@ dialog.wide .bd{max-height:80vh}
       <div>· 동그라미: 휴머노이드 제품(본사·대표 거점 도시) · 네모(청록): 현장 투입 사례(공장·공공 서비스·전시 시설)<br>· 색은 상용화 단계입니다: 양산·판매 / 생산 착수·실증 / 예약·주문 / 개발·공개.<br>· 같은 도시에 본사가 있는 제품(선전·상하이·베이징·서울 등)은 도시 주변에 조금씩 떨어뜨려 표시했습니다. 정확한 주소가 아닙니다.<br>· 위치를 확인하지 못한 투입 현장은 목록 아래 '위치 미확인 조사 메모'에 남깁니다.</div>
       <b>보기</b>
       <div>· 왼쪽 목록이나 지도의 점을 누르면 사양·AI·가격·현황·고객·출처가 나옵니다.<br>· 단계 칩을 누르면 그 단계를 숨기거나 다시 보여 줍니다. 검색·권역·형태·가격대 필터도 함께 쓸 수 있습니다.<br>· 목록 맨 아래에 시장 현황·전망 표가 있습니다.</div>
+      <b>▶ 지도 위 슬라이드</b>
+      <div>· 왼쪽 목록에서 휴머노이드를 고르면 지도가 그 위치로 날아가면서 지도 위에 슬라이드가 자동으로 넘어갑니다: 표지 → 가격·상용화 단계 → 현황 → 기술·고객 → 넣어 둔 참고 자료(이미지·영상·유튜브·PDF·메모).<br>· <b>슬라이드(자료)를 누르면 사라집니다.</b> Esc 키나 ✕로도 닫힙니다. ◀ ⏸ ▶와 아래 점으로 넘기거나 멈출 수 있고, 두 바퀴 돌면 멈춥니다.<br>· 영상은 소리 없이 자동 재생됩니다. 소리와 함께 보려면 '📋 상세·자료'에서 '크게 보기'를 누르세요.<br>· 지도 점의 팝업에 있는 '▶ 슬라이드'로도 열 수 있고, 목록 위 '▶ 선택 시 지도 위 슬라이드'를 끄면 예전처럼 팝업만 나옵니다.</div>
       <b>📊 인포그래픽</b>
       <div>· 위쪽 '📊 인포그래픽'을 누르면 핵심 수치, 권역·단계·형태 분포, 가격 사다리, 공개 연도 흐름, 출하 점유율, 시장 전망을 한 화면에 봅니다.<br>· 그래프는 <b>지금 걸린 필터</b>(검색·권역·형태·가격대·단계)를 반영합니다. 막대·조각을 누르면 그 조건으로 지도가 걸러집니다. 가격 사다리의 점을 누르면 그 제품 상세 창이 열립니다.<br>· 지도 왼쪽 아래 범례에도 단계별 개수와 막대가 보이며, 누르면 그 단계를 숨기거나 다시 보여 줍니다.</div>
       <b>📎 참고 자료 넣기</b>
@@ -1818,6 +1871,7 @@ const NOTES = [{"title": "쿠팡 물류센터 · 레인보우로보틱스 RB-Y1"
 const MARKET = [["H1 2026 세계 출하량", "약 22,000대 (전년 대비 약 300%↑)", "Counterpoint Research (2026.8)"], ["H1 2026 세계 출하량", "약 19,100대, 중국 업체 97%+", "Smart Analytics Global (2026.8)"], ["H1 2026 1위", "AgiBot 약 9,700대(43%) / SAG 기준 8,400대(44%)", "Counterpoint / SAG"], ["H1 2026 2위", "Unitree 7,000대+(31%) / SAG 기준 5,900대", "Counterpoint / SAG"], ["H1 2026 3~5위", "Galbot, UBTech, Leju (상위 5개사 86%)", "Counterpoint"], ["2025 연간 1위", "AgiBot 5,168대(39%)", "Omdia"], ["2026 연간 전망", "50,000대+ / 약 60,000대·매출 약 $16억", "Counterpoint / SAG"], ["2026 → 2030 → 2035", "7.5만 → 89만 → 648만 대, 2035년 $1,380억", "Goldman Sachs (2026.8 상향)"], ["중국 2030", "시장 $150억, 연 44.6만 대", "Morgan Stanley (2026.6)"], ["2035 보수 시나리오", "연 70만 대+, 매출 약 $150억 (본격 변곡점 2032)", "Interact Analysis (2026.5)"]];
 
 const CHANGELOG = [
+  ["2026-11-27", "v4 목록에서 고르면 지도 위 슬라이드 — 표지·가격/단계·현황·기술/고객 애니메이션 슬라이드와 참고 자료(이미지·영상·유튜브·PDF·메모) 자동 넘김, 누르면 닫힘"],
   ["2026-11-27", "v3 인포그래픽 강화(📊 인포그래픽 화면 8종 그래프·클릭 필터, 범례 단계별 막대, 상세 창의 상용화 단계·가격 위치 그림) · 제품별 참고 자료(PPT·PDF·영상·이미지·링크·파일 경로·메모) 추가·미리보기·JSON 보관"],
   ["2026-11-27", "v2 미래도시 맵 형식으로 개편 — 3D 위성 지구본·야경·지도+3D 건물, 왼쪽 목록·필터, 상세 창, 추가·수정, JSON 내보내기·불러오기, 상용화 단계 색 구분, 현장 투입 사례 5곳, 위치 미확인 메모, 시장 현황 표"],
   ["2026-11-27", "v1 최초 작성 — 2D 세계지도(D3), 40개 제품을 본사 도시 24곳에 표시"]
@@ -1917,7 +1971,7 @@ function createMapLibre() {
     fly(id, zoom, pitch) {
       const h = handles[id]; if (!h) return; this.closeAll(); stopSpin();
       map.flyTo({ center: h.getLngLat(), zoom, pitch, bearing: pitch ? -20 : 0, speed: 1.1, curve: 1.5, essential: true });
-      map.once("moveend", () => { if (!h.getPopup().isOpen()) h.togglePopup(); });
+      map.once("moveend", () => { if (window.__spot) return; if (!h.getPopup().isOpen()) h.togglePopup(); });
     },
     zoom: () => map.getZoom(),
     onMapClick(cb) { map.on("click", e => cb({ lat: e.lngLat.lat, lng: e.lngLat.lng })); },
@@ -1964,7 +2018,7 @@ function createLeaflet() {
     fly(id, zoom) {
       const h = handles[id]; if (!h) return; map.closePopup();
       map.flyTo(h.getLatLng(), Math.min(zoom, 17), { duration: 1.2 });
-      map.once("moveend", () => h.openPopup());
+      map.once("moveend", () => { if (!window.__spot) h.openPopup(); });
     },
     zoom: () => map.getZoom(),
     onMapClick(cb) { map.on("click", e => cb({ lat: e.latlng.lat, lng: e.latlng.lng })); },
@@ -1993,7 +2047,7 @@ function popupHtml(d) {
     ${d.video ? `<p><a class="vid" href="${esc(d.video[1])}" target="_blank" rel="noopener">▶ 영상 장면 보기 — ${esc(d.video[0])}</a></p>` : ""}
     ${src ? `<div class="k">출처</div><ul>${src}</ul>` : ""}
     <div class="upd">기준 ${esc(d.updated || "-")} · id: ${esc(d.id)}${d.layer === "product" ? " · 위치는 본사·대표 거점 도시(대략)" : ""}</div>
-    <div class="acts"><button class="city" onclick="openDetail('${esc(d.id)}')">📋 상세·자료${refCount(d.id) ? " " + refCount(d.id) : ""}</button><button onclick="cityView('${esc(d.id)}')">${cityBtn}</button><button onclick="openEdit('${esc(d.id)}')">수정</button><button onclick="removeCity('${esc(d.id)}')">삭제</button></div></div>`;
+    <div class="acts"><button onclick="openSpot('${esc(d.id)}')">▶ 슬라이드</button><button class="city" onclick="openDetail('${esc(d.id)}')">📋 상세·자료${refCount(d.id) ? " " + refCount(d.id) : ""}</button><button onclick="cityView('${esc(d.id)}')">${cityBtn}</button><button onclick="openEdit('${esc(d.id)}')">수정</button><button onclick="removeCity('${esc(d.id)}')">삭제</button></div></div>`;
 }
 function filtered() {
   const q = $("#q").value.trim().toLowerCase(), r = $("#fRegion").value, t = $("#fType").value, b = $("#fBand").value, cs = $("#showCase").checked;
@@ -2022,7 +2076,7 @@ function drawMarkers(rows) {
     engine.clear();
     rows.forEach(d => {
       const el = markerEl(d);
-      el.addEventListener("click", ev => { ev.stopPropagation(); if (addMode) return; engine.stopSpin(); setActive(d.id, true); engine.open(d.id); });
+      el.addEventListener("click", ev => { ev.stopPropagation(); if (addMode) return; if (typeof closeSpot === "function") closeSpot(); engine.stopSpin(); setActive(d.id, true); engine.open(d.id); });
       engine.add(d, el, popupHtml(d));
     });
   } catch (e) { console.warn(e); }
@@ -2087,7 +2141,8 @@ window.cityView = id => goTo(id, 15.2, 60);
 $("#list").addEventListener("click", e => {
   const b = e.target.closest("[data-detail]"); if (b) { e.stopPropagation(); return openDetail(b.dataset.detail); }
   const it = e.target.closest(".item[data-id]"); if (!it) return;
-  goTo(it.dataset.id, 9, 40);
+  if (local.spotOn) { window.__spot = true; goTo(it.dataset.id, 9, 40); openSpot(it.dataset.id); }
+  else { closeSpot(); goTo(it.dataset.id, 9, 40); }
 });
 $("#stageChips").addEventListener("click", e => { const c = e.target.closest(".chip"); if (!c) return; const s = c.dataset.stage; hidden.has(s) ? hidden.delete(s) : hidden.add(s); render(); });
 ["q", "fRegion", "fType", "fBand", "showCase"].forEach(id => $("#" + id).addEventListener("input", render));
@@ -2369,6 +2424,105 @@ function openInfo() {
 $("#bInfo").onclick = openInfo;
 window.openInfo = openInfo;
 
+// =========================================================
+//  v4: 목록에서 고르면 지도 위 슬라이드 (스포트라이트)
+//  - 자동 넘김(PPT 애니메이션 느낌), 참고 자료의 이미지·영상·PDF·메모도 슬라이드로
+//  - 슬라이드(자료)를 누르면 사라짐 · Esc로도 닫힘
+// =========================================================
+if (local.spotOn === undefined) local.spotOn = true;
+const spot = { id: null, i: 0, slides: [], timer: null, paused: false, t0: 0, left: 0 };
+const TRANS = ["t-up", "t-zoom", "t-wipe"];
+function spotEl() {
+  let el = $("#spot"); if (el) return el;
+  el = document.createElement("div"); el.id = "spot"; el.className = "spot";
+  el.innerHTML = `<div class="sp-prog"><i></i></div><div class="sp-stage" title="누르면 닫힙니다"></div>
+    <div class="sp-bar"><button type="button" data-a="prev" title="이전">◀</button><button type="button" data-a="pause" title="일시정지/재생">⏸</button><button type="button" data-a="next" title="다음">▶</button>
+    <div class="sp-dots"></div><button type="button" data-a="detail" title="상세·참고 자료">📋 상세·자료</button><button type="button" data-a="close" title="닫기">✕</button></div>`;
+  $(".mapbox").appendChild(el);
+  el.querySelector(".sp-stage").addEventListener("click", closeSpot);
+  el.querySelector(".sp-bar").addEventListener("click", e => {
+    const b = e.target.closest("[data-a]"), dot = e.target.closest(".sp-dots i");
+    if (dot) return showSlide(+dot.dataset.i);
+    if (!b) return; const a = b.dataset.a;
+    if (a === "prev") showSlide(spot.i - 1); if (a === "next") showSlide(spot.i + 1);
+    if (a === "pause") { spot.paused = !spot.paused; b.textContent = spot.paused ? "▶︎ 재생" : "⏸"; spot.paused ? clearTimeout(spot.timer) : schedule(spot.left || 2000); }
+    if (a === "detail") { const id = spot.id; closeSpot(); openDetail(id); }
+    if (a === "close") closeSpot();
+  });
+  return el;
+}
+function closeSpot() {
+  const el = $("#spot"); if (!el || !el.classList.contains("on")) return;
+  clearTimeout(spot.timer); window.__spot = false;
+  el.classList.add("out"); setTimeout(() => { el.classList.remove("on", "out"); el.querySelector(".sp-stage").innerHTML = ""; }, 280);
+  spot.id = null;
+}
+window.closeSpot = closeSpot;
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !document.querySelector("dialog[open]")) closeSpot(); });
+const rvs = (arr, d0 = 0.25, step = 0.18) => arr.filter(Boolean).map((h, i) => /^<li>/.test(h) ? h.replace(/^<li>/, `<li class="rv" style="animation-delay:${(d0 + i * step).toFixed(2)}s">`) : `<div class="rv" style="animation-delay:${(d0 + i * step).toFixed(2)}s">${h}</div>`).join("");
+async function buildSlides(d) {
+  const c = STAGES[d.stage] || "#6B7280", rc = REGION_C[d.region] || "#6B7280", S = [];
+  const isCase = d.layer === "case";
+  // 1. 표지
+  S.push({ dur: 5200, html: `<div class="sp-glow" style="background:${rc}"></div><div class="sp-robot">${isCase ? "🏭" : "🤖"}</div>` + rvs([
+    `<div class="sp-kick">${isCase ? "현장 투입 사례" : "Humanoid Spotlight"} · ${esc(d.region)}</div>`,
+    `<h2 class="sp-h">${esc(d.name)}</h2>`,
+    `<div class="sp-co">${esc(d.company)} · ${esc(d.country)} ${esc(d.city || "")}</div>`,
+    `<div class="sp-tags"><span style="background:${c}">${esc(d.stage)}</span><span style="background:${rc}">${esc(d.region)}</span><span style="background:#374151">${esc(d.form || d.type)}</span>${d.year ? `<span style="background:#1E3A8A">${d.year} 공개</span>` : ""}</div>`,
+    d.use ? `<div class="sp-sub">주요 용도 — ${esc(d.use)}</div>` : ""]) });
+  // 2. 숫자·단계
+  if (!isCase) {
+    const big = d.usd ? `<div class="sp-big" data-count="${d.usd}">$0</div><div class="sp-sub">${esc(d.priceType)} · USD 환산 참고치</div>` : `<div class="sp-big" style="font-size:30px">가격 미공개</div><div class="sp-sub">산업용 주력 기종 상당수는 가격을 공개하지 않습니다</div>`;
+    S.push({ dur: 6200, html: rvs([`<div class="sp-kick">가격 · 상용화 단계</div>`, `<div>${big}</div>`,
+      `<div class="card" style="padding:8px 10px;border-radius:10px">${d.usd ? priceStripSvg(allData().filter(x => x.usd), d, 480, 74, 14, 452) : priceStripSvg(allData().filter(x => x.usd), null, 480, 74, 14, 452)}</div>`,
+      `<div>${stepHtml(d).replace(/<div class="(on|past)">/g, (m, k) => m)}</div>`, `<div class="sp-sub">${esc(d.launch || "")}</div>`], 0.2, 0.25) });
+  }
+  // 3. 현황
+  const bul = (d.summary || "").split(/(?<=[.)])\s+|,\s(?=\d{4})|\s·\s/).filter(s => s.trim().length > 2).slice(0, 5);
+  S.push({ dur: 6500, html: rvs([`<div class="sp-kick">현황 (2026.11 기준)</div>`, `<ul class="sp-ul">${rvs(bul.map(s => `<li>${esc(s.trim())}</li>`), 0.4, 0.35)}</ul>`]) });
+  // 4. 사양·기술·고객
+  const li = [["사양", d.spec], ["AI·기술", d.ai], ["고객·실적", d.customers], ["핵심 수치", isCase ? d.metrics : ""]].filter(x => x[1]);
+  if (li.length) S.push({ dur: 7000, html: rvs([`<div class="sp-kick">기술 · 고객</div>`, `<ul class="sp-ul">${rvs(li.map(([k, v]) => `<li><b>${k}</b>${esc(v)}</li>`), 0.4, 0.4)}</ul>`]) });
+  // 5+. 참고 자료
+  for (const r of getRefs(d.id)) {
+    const u = r.src === "file" ? await fileUrl(r.fileKey) : r.src === "path" ? pathUrl(r.path) : r.url || "";
+    const cap = `<div class="sp-cap"><b>${(KIND[r.kind] || KIND.link)[0]} ${esc(r.title)}</b>${r.note && r.kind !== "memo" ? `<br>${esc(r.note)}` : ""}</div>`;
+    const yt = r.kind === "video" && r.src === "url" ? ytEmbed(u) : "";
+    if (r.kind === "memo" || r.src === "none") S.push({ dur: 6000, html: rvs([`<div class="sp-kick">🗒 메모${r.title && r.title !== "메모" ? " · " + esc(r.title) : ""}</div>`, `<div class="sp-memo">${esc(r.note || r.title)}</div>`]) });
+    else if (yt) S.push({ dur: 15000, full: 1, html: `<div class="sp-media"><iframe src="${esc(yt)}${yt.includes("?") ? "&" : "?"}autoplay=1&mute=1&controls=0&modestbranding=1" allow="autoplay; encrypted-media"></iframe><div class="sp-cover"></div></div>${cap}` });
+    else if (r.kind === "image" && u) S.push({ dur: 6500, full: 1, html: `<div class="sp-media"><img src="${esc(u)}" alt=""></div>${cap}` });
+    else if (r.kind === "video" && u) S.push({ dur: 15000, full: 1, video: 1, html: `<div class="sp-media"><video src="${esc(u)}" autoplay muted playsinline></video><div class="sp-cover"></div></div>${cap}` });
+    else if (r.kind === "pdf" && u && r.src === "file") S.push({ dur: 9000, full: 1, html: `<div class="sp-media" style="background:#fff"><iframe src="${esc(u)}#toolbar=0&view=FitH"></iframe><div class="sp-cover"></div></div>${cap}` });
+    else S.push({ dur: 5200, html: rvs([`<div class="sp-kick">${(KIND[r.kind] || KIND.link)[1]}</div>`, `<div class="sp-file">${(KIND[r.kind] || KIND.link)[0]}</div>`, `<h2 class="sp-h" style="font-size:20px;text-align:center">${esc(r.title)}</h2>`,
+      `<div class="sp-sub" style="text-align:center">${r.note ? esc(r.note) + "<br>" : ""}'📋 상세·자료'에서 열 수 있습니다</div>`]) });
+  }
+  return S;
+}
+function schedule(ms) { clearTimeout(spot.timer); spot.t0 = Date.now(); spot.left = ms; if (!spot.paused) spot.timer = setTimeout(() => showSlide(spot.i + 1, true), ms); }
+function showSlide(i, auto) {
+  const el = $("#spot"); if (!el || !spot.slides.length) return;
+  const n = spot.slides.length; spot.i = (i + n) % n;
+  if (auto && spot.i === 0 && spot.loops++ >= 1) { spot.paused = true; el.querySelector('[data-a="pause"]').textContent = "▶︎ 재생"; }
+  const s = spot.slides[spot.i], st = el.querySelector(".sp-stage");
+  st.innerHTML = `<div class="sp-slide ${s.full ? "full" : ""} ${TRANS[spot.i % TRANS.length]}">${s.html}</div><div class="sp-hint">누르면 닫힘</div>`;
+  el.querySelector(".sp-dots").innerHTML = spot.slides.map((_, k) => `<i data-i="${k}" class="${k === spot.i ? "on" : ""}"></i>`).join("");
+  const pr = el.querySelector(".sp-prog i"); pr.style.transition = "none"; pr.style.width = "0";
+  requestAnimationFrame(() => requestAnimationFrame(() => { if (!spot.paused) { pr.style.transition = `width ${s.dur}ms linear`; pr.style.width = "100%"; } }));
+  st.querySelectorAll("[data-count]").forEach(c => { const v = +c.dataset.count, t0 = performance.now(), D = 1400; const f = now => { const k = Math.min(1, (now - t0 - 500) / D); const e = k < 0 ? 0 : 1 - Math.pow(1 - k, 3); c.textContent = "$" + Math.round(v * e).toLocaleString(); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); });
+  schedule(s.dur);
+}
+async function openSpot(id) {
+  const d = allData().find(x => x.id === id); if (!d) return;
+  const el = spotEl(); window.__spot = true;
+  spot.id = id; spot.paused = false; spot.loops = 0; el.querySelector('[data-a="pause"]').textContent = "⏸";
+  if (engine) engine.closeAll();
+  spot.slides = await buildSlides(d);
+  el.classList.remove("out"); el.classList.add("on");
+  showSlide(0);
+}
+window.openSpot = openSpot;
+
+$('#spotOn').checked = local.spotOn; $('#spotOn').onchange = e => { local.spotOn = e.target.checked; saveLocal(); if (!local.spotOn) closeSpot(); };
 // ---- 추가·수정·삭제 ----
 const dlg = $("#dlgEdit"), form = dlg.querySelector("form");
 form.stage.innerHTML = Object.keys(STAGES).map(s => `<option>${s}</option>`).join("");
