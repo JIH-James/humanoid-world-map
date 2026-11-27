@@ -318,6 +318,8 @@ dialog.wide .bd{max-height:80vh}
       <div>· 왼쪽 목록이나 지도의 점을 누르면 사양·AI·가격·현황·고객·출처가 나옵니다.<br>· 단계 칩을 누르면 그 단계를 숨기거나 다시 보여 줍니다. 검색·권역·형태·가격대 필터도 함께 쓸 수 있습니다.<br>· 목록 맨 아래에 시장 현황·전망 표가 있습니다.</div>
       <b>▶ 지도 위 슬라이드</b>
       <div>· 왼쪽 목록에서 휴머노이드를 고르면 지도가 그 위치로 날아가면서 지도 위에 슬라이드가 자동으로 넘어갑니다: 표지 → 가격·상용화 단계 → 현황 → 기술·고객 → 넣어 둔 참고 자료(이미지·영상·유튜브·PDF·메모).<br>· <b>슬라이드(자료)를 누르면 사라집니다.</b> Esc 키나 ✕로도 닫힙니다. ◀ ⏸ ▶와 아래 점으로 넘기거나 멈출 수 있고, 두 바퀴 돌면 멈춥니다.<br>· 영상은 소리 없이 자동 재생됩니다. 소리와 함께 보려면 '📋 상세·자료'에서 '크게 보기'를 누르세요.<br>· 지도 점의 팝업에 있는 '▶ 슬라이드'로도 열 수 있고, 목록 위 '▶ 선택 시 지도 위 슬라이드'를 끄면 예전처럼 팝업만 나옵니다.</div>
+      <b>💲 가격 정보 (v5 재조사)</b>
+      <div>· 가격 구분: 공개가(제조사) · 판매처가(리셀러, 관세·VAT 포함 가능) · 예시가 · 평균가 · 목표가(경영진 발언·보도) · 추정(제3자·노조 추정) · 보도가 · 철회 · 미공개.<br>· 가격 사다리에서 꽉 찬 원은 실제 판매 가격, 속이 빈 원은 목표·추정 가격입니다. 인포그래픽의 「💲 가격 조사표」에서 원문과 출처 링크를 볼 수 있습니다.</div>
       <b>📊 인포그래픽</b>
       <div>· 위쪽 '📊 인포그래픽'을 누르면 핵심 수치, 권역·단계·형태 분포, 가격 사다리, 공개 연도 흐름, 출하 점유율, 시장 전망을 한 화면에 봅니다.<br>· 그래프는 <b>지금 걸린 필터</b>(검색·권역·형태·가격대·단계)를 반영합니다. 막대·조각을 누르면 그 조건으로 지도가 걸러집니다. 가격 사다리의 점을 누르면 그 제품 상세 창이 열립니다.<br>· 지도 왼쪽 아래 범례에도 단계별 개수와 막대가 보이며, 누르면 그 단계를 숨기거나 다시 보여 줍니다.</div>
       <b>📎 참고 자료 넣기</b>
@@ -367,6 +369,8 @@ const ITEM_DATA = [
 "usd": 20000,
 "year": 2026,
 "priceType": "목표가",
+"priceText": "목표 $20,000~30,000 (양산 시, 미확정)",
+"priceUpd": "",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -407,6 +411,8 @@ const ITEM_DATA = [
 "usd": null,
 "year": 2025,
 "priceType": "미공개",
+"priceText": "공식 가격 없음 — 널리 인용되는 약 $20,000은 제3자 추정(Figure 미확인)",
+"priceUpd": "2026-11-27",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -420,6 +426,10 @@ const ITEM_DATA = [
 [
 "The Robot Report",
 ""
+],
+[
+"Usage Pricing — Figure 가격 정리",
+"https://usagepricing.com/blueprint/figure"
 ]
 ]
 },
@@ -447,6 +457,8 @@ const ITEM_DATA = [
 "usd": 200000,
 "year": 2026,
 "priceType": "예시가",
+"priceText": "구매 예시 $200,000 + 배치 $20,000 + 연 $36,000 / RaaS 월 $8,500",
+"priceUpd": "",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -473,21 +485,31 @@ const ITEM_DATA = [
 "lat": 42.376,
 "lng": -71.236,
 "use": "자동차 제조·물류",
-"metrics": "가격 미공개 · 2026 공개",
+"metrics": "공식 가격 없음 · 현대차 노조 추정 약 2억 원/대(연합·중앙 보도) · '미국 제조 노동자 2명의 2년 인건비(약 $32만) 미만' 가격 원칙 보도(KED, 2026.1) (≈ $149,813, 추정) · 2026 공개",
 "summary": "CES 2026 제품판 공개·생산 착수. 2026년분 현대 RMAC·DeepMind에 전량 배정, 현대 미국 공장 2028 투입",
 "spec": "1.9m·90kg, 56자유도, 최대 50kg 리프트, 4시간 배터리 + 3분 내 자율 교체, IP67, -20~40℃",
 "ai": "Google DeepMind Gemini Robotics, NVIDIA Jetson Thor, Orbit(MES/WMS 연동)",
 "customers": "현대자동차그룹, Google DeepMind",
 "launch": "전기식 시제품 2024.4 → 제품판 2026.1 → 2026 생산 착수",
-"band": "",
-"usd": null,
+"band": "③",
+"usd": 149813,
 "year": 2026,
-"priceType": "미공개",
+"priceType": "추정",
+"priceText": "공식 가격 없음 · 현대차 노조 추정 약 2억 원/대(연합·중앙 보도) · '미국 제조 노동자 2명의 2년 인건비(약 $32만) 미만' 가격 원칙 보도(KED, 2026.1)",
+"priceUpd": "2026-11-27",
 "updated": "2026-11-25",
 "sources": [
 [
 "Boston Dynamics 스펙시트·보도자료",
 ""
+],
+[
+"There's A Robot For That — Atlas 가격 근거 정리(2026.10)",
+"https://theresarobotforthat.com/blog/boston-dynamics-atlas-price/"
+],
+[
+"Grey Journal — Atlas 가격 자료 모음",
+"https://greyjournal.net/hustle/work-tech/how-much-does-atlas-robot-cost/"
 ]
 ]
 },
@@ -505,21 +527,27 @@ const ITEM_DATA = [
 "lat": 30.267,
 "lng": -97.743,
 "use": "제조·물류",
-"metrics": "가격 미공개 · 2023 공개",
+"metrics": "목표 $50,000 미만(양산 시, CEO 제프 카르데나스) · 현재 가격 비공개 (≈ $50,000, 목표가) · 2023 공개",
 "summary": "Series A 누적 $9.35억+(2026.2), 2026 신규 로봇 공개 예정",
 "spec": "인간 크기 범용, Jabil 위탁 양산",
 "ai": "Google DeepMind 협력(Gemini)",
 "customers": "Mercedes-Benz, GXO, Jabil",
 "launch": "2023.8 공개 → 파일럿 (Jabil 양산 준비)",
-"band": "",
-"usd": null,
+"band": "③",
+"usd": 50000,
 "year": 2023,
-"priceType": "미공개",
+"priceType": "목표가",
+"priceText": "목표 $50,000 미만(양산 시, CEO 제프 카르데나스) · 현재 가격 비공개",
+"priceUpd": "2026-11-27",
 "updated": "2026-11-25",
 "sources": [
 [
 "Apptronik 보도자료(GlobeNewswire)",
 ""
+],
+[
+"TechCrunch (2025.2)",
+"https://techcrunch.com/2025/02/13/apptronik-raises-350m-to-build-humanoid-robots-with-help-from-google/"
 ]
 ]
 },
@@ -547,6 +575,8 @@ const ITEM_DATA = [
 "usd": 20000,
 "year": 2025,
 "priceType": "공개가",
+"priceText": "$20,000 또는 월 $499 구독",
+"priceUpd": "",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -583,6 +613,8 @@ const ITEM_DATA = [
 "usd": 300000,
 "year": 2025,
 "priceType": "보도가",
+"priceText": "산업 리스 연 약 $100,000 / 국방 판매 약 $300,000(보도)",
+"priceUpd": "",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -619,6 +651,8 @@ const ITEM_DATA = [
 "usd": null,
 "year": 2026,
 "priceType": "미공개",
+"priceText": "미공개",
+"priceUpd": "",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -651,11 +685,17 @@ const ITEM_DATA = [
 "usd": null,
 "year": 2023,
 "priceType": "미공개",
+"priceText": "공식 가격 없음(영업 문의만) · 제3자 추정 약 $65k~250k",
+"priceUpd": "2026-11-27",
 "updated": "2026-11-25",
 "sources": [
 [
 "TechCrunch",
 ""
+],
+[
+"Usage Pricing — Sanctuary AI",
+"https://usagepricing.com/blueprint/sanctuary-ai"
 ]
 ]
 },
@@ -673,7 +713,7 @@ const ITEM_DATA = [
 "lat": 48.537,
 "lng": 9.3887,
 "use": "산업·가정",
-"metrics": "Gen 3.5 €98,000(1~19대), Gen 4 미공개 (≈ $114,660, 공개가) · 2026 공개",
+"metrics": "Gen 3.5 €98,000(1~19대) / €60,000(20대 이상) · Gen 4 가격 미공개(2026.10) (≈ $114,660, 공개가) · 2026 공개",
 "summary": "2026.6 Series C 최대 $14억·기업가치 $70억, 2026년 6,000대 생산 계획",
 "spec": "Gen 4: 180cm·80kg, 직물 스킨(2026.10 공개)",
 "ai": "NVIDIA Jetson Thor, Isaac GR00T, Neura Gym",
@@ -683,6 +723,8 @@ const ITEM_DATA = [
 "usd": 114660,
 "year": 2026,
 "priceType": "공개가",
+"priceText": "Gen 3.5 €98,000(1~19대) / €60,000(20대 이상) · Gen 4 가격 미공개(2026.10)",
+"priceUpd": "2026-11-27",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -692,6 +734,14 @@ const ITEM_DATA = [
 [
 "eWeek",
 ""
+],
+[
+"i-SCOOP — 4NE1 Gen 4",
+"https://www.i-scoop.eu/neura-4ne1-gen-4/"
+],
+[
+"Mike Kalil — NEURA 온라인 판매",
+"https://mikekalil.com/blog/neura-robotics-4ne1-sales/"
 ]
 ]
 },
@@ -719,6 +769,8 @@ const ITEM_DATA = [
 "usd": 23399,
 "year": 2026,
 "priceType": "공개가",
+"priceText": "Standard €19,999 / Pro €29,999",
+"priceUpd": "",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -751,6 +803,8 @@ const ITEM_DATA = [
 "usd": null,
 "year": 2025,
 "priceType": "미공개",
+"priceText": "공개 가격 없음(기업 대상 파일럿)",
+"priceUpd": "2026-11-27",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -760,6 +814,10 @@ const ITEM_DATA = [
 [
 "The Robot Report",
 ""
+],
+[
+"There's A Robot For That — HMND 01",
+"https://theresarobotforthat.com/humanoid-reality-index/humanoid-hmnd-01/"
 ]
 ]
 },
@@ -787,11 +845,17 @@ const ITEM_DATA = [
 "usd": null,
 "year": 2021,
 "priceType": "미공개",
+"priceText": "공식 가격 없음 · 구성(머리·상체·전신)에 따라 약 $10만~50만 추정",
+"priceUpd": "2026-11-27",
 "updated": "2026-11-25",
 "sources": [
 [
 "업계 자료",
 ""
+],
+[
+"Robozaps — Ameca 리뷰",
+"https://blog.robozaps.com/b/engineered-arts-ameca-review"
 ]
 ]
 },
@@ -819,11 +883,17 @@ const ITEM_DATA = [
 "usd": null,
 "year": 2017,
 "priceType": "미공개",
+"priceText": "TALOS·ARI·TIAGo Pro 문의 · 참고: TIAGo Head(머리 모듈) €7,950~19,900 공식 데이터시트",
+"priceUpd": "2026-11-27",
 "updated": "2026-11-25",
 "sources": [
 [
 "업계 자료",
 ""
+],
+[
+"PAL Robotics — TIAGo Head 데이터시트",
+"https://pal-robotics.com/datasheet/tiago-head"
 ]
 ]
 },
@@ -832,25 +902,27 @@ const ITEM_DATA = [
 "name": "MenteeBot V3",
 "company": "Mentee Robotics (Mobileye)",
 "country": "이스라엘",
-"city": "예루살렘(대략)",
+"city": "헤르츨리야",
 "region": "유럽·중동",
 "type": "이족",
 "form": "이족",
 "stage": "개발·공개",
 "layer": "product",
-"lat": 31.769,
-"lng": 35.214,
+"lat": 32.1624,
+"lng": 34.8447,
 "use": "물류·산업·가정",
-"metrics": "가격 미공개 · 2025 공개",
+"metrics": "1만 대 양산 시 약 $17,000(Globes 보도 추정) · 현재 시제품 단계 (≈ $17,000, 목표가) · 2025 공개",
 "summary": "Mobileye가 $9억 인수 합의 발표(2026.1, 2026 Q1 종결 예정), 2026 PoC, 2028 양산 목표",
 "spec": "카메라 전용 인지, 자체 모터",
 "ai": "시뮬레이션 전용 학습(Sim2Real)",
 "customers": "-",
 "launch": "V3 2025 → 2028 양산 목표",
-"band": "",
-"usd": null,
+"band": "②",
+"usd": 17000,
 "year": 2025,
-"priceType": "미공개",
+"priceType": "목표가",
+"priceText": "1만 대 양산 시 약 $17,000(Globes 보도 추정) · 현재 시제품 단계",
+"priceUpd": "2026-11-27",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -860,6 +932,14 @@ const ITEM_DATA = [
 [
 "Bloomberg",
 ""
+],
+[
+"Globes — Mentee 생산 계획",
+"https://en.globes.co.il/en/article-1001508274"
+],
+[
+"CB Insights — 본사 헤르츨리야",
+"https://www.cbinsights.com/company/mentee-robotics"
 ]
 ]
 },
@@ -887,6 +967,8 @@ const ITEM_DATA = [
 "usd": 5900,
 "year": 2025,
 "priceType": "공개가",
+"priceText": "R1 $5,900 / R1 Air $4,900",
+"priceUpd": "",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -919,6 +1001,8 @@ const ITEM_DATA = [
 "usd": 13500,
 "year": 2024,
 "priceType": "공개가",
+"priceText": "$13,500부터(해외) / 중국 ¥99,000",
+"priceUpd": "",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -955,6 +1039,8 @@ const ITEM_DATA = [
 "usd": 29900,
 "year": 2025,
 "priceType": "공개가",
+"priceText": "중국 기본 $29,900 / 해외 상용 $40,900 / EDU $68,900",
+"priceUpd": "",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -981,16 +1067,18 @@ const ITEM_DATA = [
 "lat": 31.23,
 "lng": 121.5559,
 "use": "접객·전시·경공업",
-"metrics": "가격 미공개 · 2024 공개",
+"metrics": "A2 Lite €56,999 / A2 Ultra €145,999 (유럽 판매처 OpenELAB) · 공식 스토어는 '가격 문의'(2026.11.27 확인) (≈ $66,689, 판매처가) · 2024 공개",
 "summary": "2025 출하 5,168대 세계 1위(39%), H1 2026 약 9,700대(43%), 15,000번째 로봇 생산",
 "spec": "A2 약 169~175cm·55kg, A3 10초 배터리 교체",
 "ai": "GO-2/GE-2 자체 모델, NVIDIA Thor(A3 Ultra)",
 "customers": "리테일·테마파크 등",
 "launch": "A2 2024.8 · A3 2026 → 2024~ 양산",
-"band": "",
-"usd": null,
+"band": "③",
+"usd": 66689,
 "year": 2024,
-"priceType": "미공개",
+"priceType": "판매처가",
+"priceText": "A2 Lite €56,999 / A2 Ultra €145,999 (유럽 판매처 OpenELAB) · 공식 스토어는 '가격 문의'(2026.11.27 확인)",
+"priceUpd": "2026-11-27",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -1004,6 +1092,14 @@ const ITEM_DATA = [
 [
 "Counterpoint",
 ""
+],
+[
+"OpenELAB — AgiBot A2",
+"https://openelab.io/collections/agibot-a2-humanoids"
+],
+[
+"AgiBot 공식 스토어 — A2 Lite",
+"https://store.agibot.com/products/a2-lite"
 ]
 ]
 },
@@ -1031,6 +1127,8 @@ const ITEM_DATA = [
 "usd": 24240,
 "year": 2025,
 "priceType": "공개가",
+"priceText": "$24,240",
+"priceUpd": "",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -1053,21 +1151,31 @@ const ITEM_DATA = [
 "lat": 31.2711,
 "lng": 121.4077,
 "use": "정밀 제조",
-"metrics": "가격 미공개 · 2025 공개",
+"metrics": "$163,799.99 (VAT 포함, 유럽 판매처 OpenELAB) / €164,998.90 · 대여 €899/일부터(보도) (≈ $163,800, 판매처가) · 2025 공개",
 "summary": "Longcheer 태블릿 라인 투입, 8시간 2,283작업 무오류",
 "spec": "산업용 바퀴형, 양팔 정밀 로딩",
 "ai": "Genie 모델",
 "customers": "Longcheer",
 "launch": "2025.10 현장 시험 → 2026 라인 투입",
-"band": "",
-"usd": null,
+"band": "④",
+"usd": 163800,
 "year": 2025,
-"priceType": "미공개",
+"priceType": "판매처가",
+"priceText": "$163,799.99 (VAT 포함, 유럽 판매처 OpenELAB) / €164,998.90 · 대여 €899/일부터(보도)",
+"priceUpd": "2026-11-27",
 "updated": "2026-11-25",
 "sources": [
 [
 "AgiBot 보도자료",
 ""
+],
+[
+"OpenELAB — AgiBot G2",
+"https://openelab.com/products/agibot-g2-wheeled-humanoid-robot"
+],
+[
+"Forklog — AgiBot 대여 €899/일",
+"https://forklog.com/en/?p=106676"
 ]
 ]
 },
@@ -1095,11 +1203,17 @@ const ITEM_DATA = [
 "usd": null,
 "year": 2025,
 "priceType": "미공개",
+"priceText": "공식 가격 없음 · 제3자 표기 $80,000은 미검증",
+"priceUpd": "2026-11-27",
 "updated": "2026-11-25",
 "sources": [
 [
 "Fourier",
 ""
+],
+[
+"Humanoid.guide — GR-3",
+"https://humanoid.guide/?p=9963"
 ]
 ]
 },
@@ -1127,6 +1241,8 @@ const ITEM_DATA = [
 "usd": 36310,
 "year": 2024,
 "priceType": "공개가",
+"priceText": "¥248,000",
+"priceUpd": "",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -1149,21 +1265,31 @@ const ITEM_DATA = [
 "lat": 22.543,
 "lng": 114.1338,
 "use": "자동차 제조·물류",
-"metrics": "가격 미공개 · 2025 공개",
+"metrics": "$243,275 (RobotShop, 미국 관세 포함) · RaaS 월 약 $5,000(보도) (≈ $243,275, 판매처가) · 2025 공개",
 "summary": "2025 수주 8억 위안+, 2026 생산능력 5,000대·2027 1만 대 목표, 홍콩 상장사",
 "spec": "자율 배터리 교체(회사 측 '세계 최초' 주장)",
 "ai": "BrainNet, Co-Agent 에이전트",
 "customers": "BYD, Geely, FAW-VW, 둥펑류저우",
 "launch": "2025.7 공개 → 2025.11 양산·인도",
-"band": "",
-"usd": null,
+"band": "④",
+"usd": 243275,
 "year": 2025,
-"priceType": "미공개",
+"priceType": "판매처가",
+"priceText": "$243,275 (RobotShop, 미국 관세 포함) · RaaS 월 약 $5,000(보도)",
+"priceUpd": "2026-11-27",
 "updated": "2026-11-25",
 "sources": [
 [
 "UBTech 보도자료",
 ""
+],
+[
+"RobotShop — Walker S2",
+"https://www.robotshop.com/products/ubtech-walker-s2-industrial-humanoid-robot"
+],
+[
+"There's A Robot For That — 구매 가이드",
+"https://theresarobotforthat.com/blog/humanoid-robots-for-sale/"
 ]
 ]
 },
@@ -1191,6 +1317,8 @@ const ITEM_DATA = [
 "usd": 26354,
 "year": 2025,
 "priceType": "철회",
+"priceText": "출시가 ¥180,000(약 $25,000) → 현재 철회",
+"priceUpd": "",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -1227,6 +1355,8 @@ const ITEM_DATA = [
 "usd": 45110,
 "year": 2025,
 "priceType": "평균가",
+"priceText": "2025 평균판매가 ¥308,100",
+"priceUpd": "",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -1259,6 +1389,8 @@ const ITEM_DATA = [
 "usd": 23133,
 "year": 2025,
 "priceType": "공개가",
+"priceText": "¥158,000(약 $21,800)",
+"priceUpd": "",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -1291,6 +1423,8 @@ const ITEM_DATA = [
 "usd": 27500,
 "year": 2025,
 "priceType": "공개가",
+"priceText": "$27,500",
+"priceUpd": "",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -1327,6 +1461,8 @@ const ITEM_DATA = [
 "usd": 13163,
 "year": 2026,
 "priceType": "철회",
+"priceText": "T1 ¥89,900 → 제조사 사이트에서 삭제(북미 공개 시 약 $18,000 보도)",
+"priceUpd": "",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -1363,6 +1499,8 @@ const ITEM_DATA = [
 "usd": 92240,
 "year": 2024,
 "priceType": "공개가",
+"priceText": "JD.com ¥630,000~699,700",
+"priceUpd": "",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -1399,6 +1537,8 @@ const ITEM_DATA = [
 "usd": 4378,
 "year": 2025,
 "priceType": "공개가",
+"priceText": "K1 ¥29,900",
+"priceUpd": "",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -1431,6 +1571,8 @@ const ITEM_DATA = [
 "usd": 1464,
 "year": 2025,
 "priceType": "공개가",
+"priceText": "¥9,998",
+"priceUpd": "",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -1467,6 +1609,8 @@ const ITEM_DATA = [
 "usd": null,
 "year": 2025,
 "priceType": "미공개",
+"priceText": "가격 미공개(2026.9 생산 라인 가동 시점에도 미공개)",
+"priceUpd": "2026-11-27",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -1476,6 +1620,10 @@ const ITEM_DATA = [
 [
 "Electrek",
 ""
+],
+[
+"TechRepublic (2026.9)",
+"https://www.techrepublic.com/article/news-xpeng-iron-assembly-line-apac-china/"
 ]
 ]
 },
@@ -1503,6 +1651,8 @@ const ITEM_DATA = [
 "usd": 41845,
 "year": 2025,
 "priceType": "공개가",
+"priceText": "¥285,800",
+"priceUpd": "",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -1525,16 +1675,18 @@ const ITEM_DATA = [
 "lat": 36.351,
 "lng": 127.385,
 "use": "물류·제조",
-"metrics": "가격 미공개 · 2024 공개",
+"metrics": "RB-Y1 예약가 연구용 9,000만 원 / 상업용 1억 3,000만 원(VAT 별도, 2024.5) · 미국 $80,000(연구용) · RB-Y2 미공개 (≈ $80,000, 공개가) · 2024 공개",
 "summary": "쿠팡 물류센터 시범 투입 보도, 삼성 공장 자동화 우선 적용",
 "spec": "이동형 양팔(RB-Y1), 산업용 양팔(RB-Y2, 2026.4 공개)",
 "ai": "삼성 RX사업추진실 로봇 파운데이션 모델",
 "customers": "삼성전자, 쿠팡",
 "launch": "RB-Y1 2024 · RB-Y2 2026.4(보도) → 2024~ 판매(연구·산업)",
-"band": "",
-"usd": null,
+"band": "③",
+"usd": 80000,
 "year": 2024,
-"priceType": "미공개",
+"priceType": "공개가",
+"priceText": "RB-Y1 예약가 연구용 9,000만 원 / 상업용 1억 3,000만 원(VAT 별도, 2024.5) · 미국 $80,000(연구용) · RB-Y2 미공개",
+"priceUpd": "2026-11-27",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -1544,6 +1696,14 @@ const ITEM_DATA = [
 [
 "레인보우로보틱스",
 ""
+],
+[
+"레인보우로보틱스 보도자료",
+"https://rainbow-robotics.com/?p=6972"
+],
+[
+"PR Newswire — $80,000",
+"https://www.prnewswire.com/news-releases/rainbow-robotics-begins-pre-orders-of-bimanual-mobile-manipulator-rb-y1--the-worlds-first-research-platform-for-ai-experts-for-80-000-usd-302139240.html"
 ]
 ]
 },
@@ -1571,11 +1731,17 @@ const ITEM_DATA = [
 "usd": null,
 "year": 2026,
 "priceType": "미공개",
+"priceText": "가격·출시일 미발표",
+"priceUpd": "2026-11-27",
 "updated": "2026-11-25",
 "sources": [
 [
 "LG전자 보도자료",
 ""
+],
+[
+"eWeek — LG CLOiD",
+"https://www.eweek.com/news/lg-electronics-cloid-humanoid-robot/"
 ]
 ]
 },
@@ -1593,21 +1759,31 @@ const ITEM_DATA = [
 "lat": 37.6266,
 "lng": 126.9338,
 "use": "연구·작업",
-"metrics": "가격 미공개 · 2026 공개",
+"metrics": "AI 워커 €64,800부터(유럽 판매처 Generation Robotics, 세금 포함) · AI 사피엔스 '1,000만 원대' 예고(보도), 최종가 미확인 (≈ $75,816, 판매처가) · 2026 공개",
 "summary": "2026 로보월드에서 AI 사피엔스 공식 출시(2026.11), AI 워커는 CJ대한통운 물류센터 실증",
 "spec": "핵심 코드 오픈 공개",
 "ai": "오픈소스 생태계",
 "customers": "CJ대한통운(AI 워커)",
 "launch": "2026 공개 → 2026.11 공식 출시",
-"band": "",
-"usd": null,
+"band": "③",
+"usd": 75816,
 "year": 2026,
-"priceType": "미공개",
+"priceType": "판매처가",
+"priceText": "AI 워커 €64,800부터(유럽 판매처 Generation Robotics, 세금 포함) · AI 사피엔스 '1,000만 원대' 예고(보도), 최종가 미확인",
+"priceUpd": "2026-11-27",
 "updated": "2026-11-25",
 "sources": [
 [
 "MTN",
 ""
+],
+[
+"Generation Robotics — AI Worker",
+"https://www.generationrobots.com/en/404427-robot-semi-humanoide-robotis-ai-worker.html"
+],
+[
+"재경일보 — AI 사피엔스 가격대",
+"https://news.jkn.co.kr/post/889736"
 ]
 ]
 },
@@ -1635,6 +1811,8 @@ const ITEM_DATA = [
 "usd": null,
 "year": 2026,
 "priceType": "미공개",
+"priceText": "미공개",
+"priceUpd": "",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -1657,21 +1835,27 @@ const ITEM_DATA = [
 "lat": 37.322,
 "lng": 126.831,
 "use": "산업·서비스",
-"metrics": "가격 미공개 · 2026 공개",
+"metrics": "앨리스 4세대 판매가 5,000만 원 목표(2025.1 대표 인터뷰) · 앨리스 5 가격 미공개 (≈ $37,453, 목표가) · 2026 공개",
 "summary": "로보월드 2026 Vanguard 수상",
 "spec": "자체 리니어·큐비드 액추에이터(하체 리니어)",
 "ai": "풀스택 자체 개발, NVIDIA Isaac·GR00T 활용(CES 2026 키노트 소개)",
 "customers": "-",
 "launch": "앨리스 5 2026 (앨리스 4 2024) → 미정",
-"band": "",
-"usd": null,
+"band": "②",
+"usd": 37453,
 "year": 2026,
-"priceType": "미공개",
+"priceType": "목표가",
+"priceText": "앨리스 4세대 판매가 5,000만 원 목표(2025.1 대표 인터뷰) · 앨리스 5 가격 미공개",
+"priceUpd": "2026-11-27",
 "updated": "2026-11-25",
 "sources": [
 [
 "산업일보",
 ""
+],
+[
+"머니투데이 via 다음 (2025.1)",
+"https://v.daum.net/v/20250109070005136"
 ]
 ]
 },
@@ -1699,6 +1883,8 @@ const ITEM_DATA = [
 "usd": null,
 "year": 2025,
 "priceType": "미공개",
+"priceText": "공식 가격 없음 · 제3자 표기 $200,000은 미검증",
+"priceUpd": "2026-11-27",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -1708,6 +1894,10 @@ const ITEM_DATA = [
 [
 "humanoid.guide",
 ""
+],
+[
+"Origin of Bots — Kaleido 9",
+"https://www.originofbots.com/robot/kaleido-9-kawasaki"
 ]
 ]
 },
@@ -1871,6 +2061,7 @@ const NOTES = [{"title": "쿠팡 물류센터 · 레인보우로보틱스 RB-Y1"
 const MARKET = [["H1 2026 세계 출하량", "약 22,000대 (전년 대비 약 300%↑)", "Counterpoint Research (2026.8)"], ["H1 2026 세계 출하량", "약 19,100대, 중국 업체 97%+", "Smart Analytics Global (2026.8)"], ["H1 2026 1위", "AgiBot 약 9,700대(43%) / SAG 기준 8,400대(44%)", "Counterpoint / SAG"], ["H1 2026 2위", "Unitree 7,000대+(31%) / SAG 기준 5,900대", "Counterpoint / SAG"], ["H1 2026 3~5위", "Galbot, UBTech, Leju (상위 5개사 86%)", "Counterpoint"], ["2025 연간 1위", "AgiBot 5,168대(39%)", "Omdia"], ["2026 연간 전망", "50,000대+ / 약 60,000대·매출 약 $16억", "Counterpoint / SAG"], ["2026 → 2030 → 2035", "7.5만 → 89만 → 648만 대, 2035년 $1,380억", "Goldman Sachs (2026.8 상향)"], ["중국 2030", "시장 $150억, 연 44.6만 대", "Morgan Stanley (2026.6)"], ["2035 보수 시나리오", "연 70만 대+, 매출 약 $150억 (본격 변곡점 2032)", "Interact Analysis (2026.5)"]];
 
 const CHANGELOG = [
+  ["2026-11-27", "v5 가격 재조사 — 미공개 20개 중 9개에 가격 정보 추가(공식 예약가·판매처가·목표가·추정), 나머지 11개는 미공개 사유·제3자 추정 원문 기록, 가격 출처 링크, 인포그래픽 가격 조사표·가격 구분 표시, Mentee 본사 위치 헤르츨리야로 정정"],
   ["2026-11-27", "v4 목록에서 고르면 지도 위 슬라이드 — 표지·가격/단계·현황·기술/고객 애니메이션 슬라이드와 참고 자료(이미지·영상·유튜브·PDF·메모) 자동 넘김, 누르면 닫힘"],
   ["2026-11-27", "v3 인포그래픽 강화(📊 인포그래픽 화면 8종 그래프·클릭 필터, 범례 단계별 막대, 상세 창의 상용화 단계·가격 위치 그림) · 제품별 참고 자료(PPT·PDF·영상·이미지·링크·파일 경로·메모) 추가·미리보기·JSON 보관"],
   ["2026-11-27", "v2 미래도시 맵 형식으로 개편 — 3D 위성 지구본·야경·지도+3D 건물, 왼쪽 목록·필터, 상세 창, 추가·수정, JSON 내보내기·불러오기, 상용화 단계 색 구분, 현장 투입 사례 5곳, 위치 미확인 메모, 시장 현황 표"],
@@ -2043,7 +2234,7 @@ function popupHtml(d) {
     <div class="k">${esc(d.company)} · ${esc(d.country)}${d.city ? " " + esc(d.city) : ""}</div>
     ${d.metrics ? `<p><b>핵심 수치</b> ${esc(d.metrics)}</p>` : ""}
     ${d.summary ? `<p>${esc(d.summary)}</p>` : ""}
-    <dl>${row("용도", d.use)}${row("사양", d.spec)}${row("AI·기술", d.ai)}${row("고객", d.customers)}${row("공개→양산", d.launch)}</dl>
+    <dl>${row("가격", d.priceText)}${row("용도", d.use)}${row("사양", d.spec)}${row("AI·기술", d.ai)}${row("고객", d.customers)}${row("공개→양산", d.launch)}</dl>
     ${d.video ? `<p><a class="vid" href="${esc(d.video[1])}" target="_blank" rel="noopener">▶ 영상 장면 보기 — ${esc(d.video[0])}</a></p>` : ""}
     ${src ? `<div class="k">출처</div><ul>${src}</ul>` : ""}
     <div class="upd">기준 ${esc(d.updated || "-")} · id: ${esc(d.id)}${d.layer === "product" ? " · 위치는 본사·대표 거점 도시(대략)" : ""}</div>
@@ -2155,6 +2346,9 @@ $("#bWorld").onclick = () => engine && engine.world();
 //  v3: 참고 자료 (링크·파일·경로·메모) — 이 브라우저에 보관
 // =========================================================
 const REGION_C = {"북미":"#2563EB","유럽·중동":"#7C3AED","중국":"#DC2626","한국":"#059669","일본":"#D97706"};
+const SOFT_PRICE = new Set(["목표가", "추정", "보도가", "철회"]);
+const HARD_PRICE = new Set(["공개가", "판매처가", "예시가", "평균가"]);
+const PT_C = {"공개가":"#2563EB","판매처가":"#0891B2","예시가":"#7C3AED","평균가":"#059669","목표가":"#D97706","추정":"#DC2626","보도가":"#DB2777","철회":"#6B7280","미공개":"#94A3B8"};
 const KIND = {video:["🎬","영상"],image:["🖼","이미지"],ppt:["📊","PPT·발표자료"],pdf:["📄","PDF"],doc:["📝","Word·문서"],sheet:["📈","엑셀·데이터"],link:["🔗","웹 링크"],memo:["🗒","메모"]};
 if (!local.refs) local.refs = {};
 const idb = (() => {
@@ -2316,7 +2510,7 @@ async function openDetail(id) {
       <div class="card"><h4>상용화 단계 <small>DB '양산·출시'·'현황' 기준 분류</small></h4>${stepHtml(d)}<div class="hint" style="margin-top:4px">${esc(d.launch || "")}</div></div>
       <div class="card"><h4>가격 위치 <small>USD 환산 참고치</small></h4>${d.layer === "case" ? `<div class="hint">현장 투입 사례는 가격 항목이 없습니다.</div>` : priceStrip(d)}</div>
     </div>
-    <div class="card"><h4>핵심 정보</h4><dl class="dgrid">${row("핵심 수치", d.metrics)}${row("현황", d.summary)}${row("용도", d.use)}${row("기능·사양", d.spec)}${row("AI·기술", d.ai)}${row("고객·실적", d.customers)}</dl>
+    <div class="card"><h4>핵심 정보</h4><dl class="dgrid">${d.priceText ? `<dt>가격(원문)</dt><dd>${esc(d.priceText)} <span class="tag" style="background:${PT_C[d.priceType] || "#6B7280"};color:#fff;font-size:11px;padding:1px 8px;border-radius:999px">${esc(d.priceType)}</span>${d.priceUpd ? ` <span class="badge">가격 재조사 ${esc(d.priceUpd)}</span>` : ""}</dd>` : ""}${row("핵심 수치", d.metrics)}${row("현황", d.summary)}${row("용도", d.use)}${row("기능·사양", d.spec)}${row("AI·기술", d.ai)}${row("고객·실적", d.customers)}</dl>
       ${src ? `<div class="src">출처: ${src}</div>` : ""}</div>
     <div class="card" id="refZone"><h4>📎 참고 자료 ${refs.length}건 <small>PPT·PDF·영상·이미지·링크·파일 경로·메모</small></h4>
       <div class="refbar"><button type="button" class="primary" onclick="openRefForm('${id}')">＋ 자료 추가</button><button type="button" onclick="openEdit('${id}')">항목 정보 수정</button><button type="button" onclick="cityView('${id}');$('#dlgDetail').close()">🏙 지도에서 보기</button></div>
@@ -2362,8 +2556,8 @@ function ladder(items) {
   const ticks = [1000, 5000, 10000, 20000, 50000, 100000, 200000, 400000];
   return `<svg viewBox="0 0 ${W} ${H}">` + ticks.map(t => `<line x1="${P + LOGX(t, w)}" x2="${P + LOGX(t, w)}" y1="${top}" y2="${top + regs.length * lane}" stroke="#EEF2F7"/><text x="${P + LOGX(t, w)}" y="${top + regs.length * lane + 14}" text-anchor="middle" font-size="11">$${t / 1000}k</text>`).join("") +
     regs.map((g, i) => `<text x="6" y="${top + i * lane + 19}" font-size="12" fill="${REGION_C[g]}" font-weight="700">${g}</text>`).join("") +
-    items.filter(d => d.usd).map(d => { const i = regs.indexOf(d.region); return `<g class="clk" onclick="infoDetail('${d.id}')"><circle cx="${P + LOGX(d.usd, w)}" cy="${top + i * lane + 15}" r="8" fill="${REGION_C[d.region]}" stroke="#fff" stroke-width="1.5"/><title>${esc(d.company + " " + d.name)} ≈ $${d.usd.toLocaleString()} (${esc(d.priceType)})</title></g>`; }).join("") +
-    `<text x="6" y="${H - 4}" font-size="11" fill="#94A3B8">점을 누르면 상세 창 · 로그 눈금 · 위안·유로는 달러 환산 참고치</text></svg>`;
+    items.filter(d => d.usd).map(d => { const i = regs.indexOf(d.region), soft = SOFT_PRICE.has(d.priceType); return `<g class="clk" onclick="infoDetail('${d.id}')"><circle cx="${P + LOGX(d.usd, w)}" cy="${top + i * lane + 15}" r="8" fill="${soft ? "#fff" : REGION_C[d.region]}" stroke="${soft ? REGION_C[d.region] : "#fff"}" stroke-width="${soft ? 2.5 : 1.5}"/><title>${esc(d.company + " " + d.name)} ≈ $${d.usd.toLocaleString()} (${esc(d.priceType)})</title></g>`; }).join("") +
+    `<text x="6" y="${H - 4}" font-size="11" fill="#94A3B8">● 공개가·판매처가·예시가·평균가 ○ 목표가·추정·보도가·철회 · 점을 누르면 상세 창 · 로그 눈금 · 위안·유로·원은 달러 환산 참고치</text></svg>`;
 }
 function yearStack(items) {
   const yrs = [...new Set(items.map(d => d.year).filter(Boolean))].sort(), regs = Object.keys(REGION_C);
@@ -2381,10 +2575,25 @@ window.infoFilter = (k, v) => {
   $("#dlgInfo").close(); render(); toast(`'${v}'만 보여 줍니다. 단계 칩·필터로 되돌릴 수 있습니다.`);
 };
 window.infoDetail = id => { $("#dlgInfo").close(); openDetail(id); };
+function priceTable(items) {
+  const rows = items.slice().sort((a, b) => (a.usd || 1e12) - (b.usd || 1e12) || a.company.localeCompare(b.company));
+  const cnt = {}; items.forEach(d => cnt[d.priceType] = (cnt[d.priceType] || 0) + 1);
+  const chips = Object.keys(PT_C).filter(k => cnt[k]).map(k => `<span style="display:inline-block;margin:0 4px 4px 0;font-size:11px;padding:2px 8px;border-radius:999px;color:#fff;background:${PT_C[k]}">${k} ${cnt[k]}</span>`).join("");
+  return `<div>${chips}</div><div style="max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:8px"><table style="width:100%;border-collapse:collapse;font-size:12px">
+    <thead><tr style="position:sticky;top:0;background:#F1F5F9"><th style="text-align:left;padding:6px">제품 · 회사</th><th style="padding:6px">구분</th><th style="text-align:right;padding:6px">USD(참고)</th><th style="text-align:left;padding:6px">가격 원문</th><th style="text-align:left;padding:6px">가격 출처</th></tr></thead><tbody>` +
+    rows.map(d => { const ps = (d.sources || []).filter(s => s[1]); return `<tr class="clk" style="border-top:1px solid var(--line);cursor:pointer" onclick="infoDetail('${d.id}')">
+      <td style="padding:6px;vertical-align:top"><b>${esc(d.name)}</b><div style="color:var(--mute)"><span class="dot" style="background:${REGION_C[d.region]}"></span> ${esc(d.company)}</div></td>
+      <td style="padding:6px;vertical-align:top;text-align:center"><span style="white-space:nowrap;font-size:11px;padding:1px 7px;border-radius:999px;color:#fff;background:${PT_C[d.priceType] || "#6B7280"}">${esc(d.priceType)}</span>${d.priceUpd ? `<div style="font-size:10px;color:#2563EB;margin-top:2px">재조사</div>` : ""}</td>
+      <td style="padding:6px;vertical-align:top;text-align:right;font-weight:700">${d.usd ? "$" + d.usd.toLocaleString() : "-"}</td>
+      <td style="padding:6px;vertical-align:top">${esc(d.priceText || "")}</td>
+      <td style="padding:6px;vertical-align:top">${ps.length ? ps.map(s => `<a href="${esc(s[1])}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(s[0])}</a>`).join("<br>") : `<span style="color:var(--mute)">${esc((d.sources || []).map(s => s[0]).join(", "))}</span>`}</td></tr>`; }).join("") +
+    `</tbody></table></div><div class="src">환율 가정: 1 USD ≈ 6.83 CNY · 1 EUR ≈ 1.17 USD · 1 USD ≈ 1,335원(2026.11 중순 서울 외환시장). 판매처가는 리셀러 가격으로 관세·VAT·옵션이 포함될 수 있음. 미공개 제품의 제3자 추정치는 그래프에 넣지 않고 원문에만 적음.</div>`;
+}
 function openInfo() {
   const rows = filtered(), P = rows.filter(d => d.layer !== "case"), all = allData().filter(d => d.layer !== "case");
   const comps = new Set(P.map(d => d.company)).size, priced = P.filter(d => d.usd).map(d => d.usd).sort((a, b) => a - b);
-  const med = priced.length ? priced[Math.floor((priced.length - 1) / 2)] : 0, mass = P.filter(d => d.stage === "양산·판매").length;
+  const hardP = P.filter(d => d.usd && HARD_PRICE.has(d.priceType)).map(d => d.usd).sort((a, b) => a - b), softN = P.filter(d => d.usd && SOFT_PRICE.has(d.priceType)).length;
+  const med = hardP.length ? hardP[Math.floor((hardP.length - 1) / 2)] : 0, mass = P.filter(d => d.stage === "양산·판매").length;
   const refsN = Object.keys(local.refs).reduce((s, k) => s + (local.refs[k] || []).length, 0);
   $("#infoScope").textContent = P.length === all.length ? `전체 ${P.length}개 제품 기준` : `현재 필터: ${P.length}개 제품 (전체 ${all.length}개)`;
   const regRows = Object.keys(REGION_C).map(g => ({ l: g, v: P.filter(d => d.region === g).length, c: REGION_C[g], act: `infoFilter('region','${g}')` }));
@@ -2401,7 +2610,8 @@ function openInfo() {
     <div class="kpis">
       <div class="kpi"><b>${P.length}개</b><span>휴머노이드 제품 · ${comps}개 기업</span></div>
       <div class="kpi"><b>${mass}개</b><span>양산·판매 단계 (${P.length ? Math.round(mass / P.length * 100) : 0}%)</span></div>
-      <div class="kpi"><b>${med ? "$" + Math.round(med / 1000) + "k" : "-"}</b><span>공개 가격 중앙값 (${priced.length}개 기준)</span></div>
+      <div class="kpi"><b>${med ? "$" + Math.round(med / 1000) + "k" : "-"}</b><span>실판매 가격 중앙값 (공개·판매처가 ${hardP.length}개)</span></div>
+      <div class="kpi"><b>${priced.length}/${P.length}</b><span>가격 정보 있음 (목표·추정 ${softN}개 포함)</span></div>
       <div class="kpi"><b>1.9~2.2만 대</b><span>H1 2026 세계 출하 (SAG·Counterpoint)</span></div>
       <div class="kpi"><b>97%+</b><span>중국 업체 출하 비중 (SAG)</span></div>
       <div class="kpi"><b>648만 대</b><span>2035 출하 전망 (Goldman Sachs)</span></div>
@@ -2410,7 +2620,8 @@ function openInfo() {
     <div class="grid2" style="margin-top:10px">
       <div class="card"><h4>권역별 제품 수 <small>막대를 누르면 지도 필터</small></h4>${hbar(regRows, { unit: "개" })}</div>
       <div class="card"><h4>상용화 단계 <small>조각을 누르면 그 단계만</small></h4>${donut(stRows, "제품")}</div>
-      <div class="card" style="grid-column:1/-1"><h4>가격 사다리 <small>공개 가격 ${priced.length}개 · 권역별</small></h4>${ladder(P)}</div>
+      <div class="card" style="grid-column:1/-1"><h4>가격 사다리 <small>가격 정보 ${priced.length}개 · 권역별</small></h4>${ladder(P)}</div>
+      <div class="card" style="grid-column:1/-1"><h4>💲 가격 조사표 <small>2026-11-27 재조사 반영 · 가격 낮은 순 · 행을 누르면 상세 창</small></h4>${priceTable(P)}</div>
       <div class="card"><h4>최초 공개 연도 <small>권역별 누적</small></h4>${yearStack(P)}</div>
       <div class="card"><h4>형태 분포 <small>막대를 누르면 지도 필터</small></h4>${hbar(types, { unit: "개" })}
         <h4 style="margin-top:10px">국가별 본사 수</h4>${hbar(ctryRows, { unit: "곳" })}</div>
@@ -2472,7 +2683,7 @@ async function buildSlides(d) {
     d.use ? `<div class="sp-sub">주요 용도 — ${esc(d.use)}</div>` : ""]) });
   // 2. 숫자·단계
   if (!isCase) {
-    const big = d.usd ? `<div class="sp-big" data-count="${d.usd}">$0</div><div class="sp-sub">${esc(d.priceType)} · USD 환산 참고치</div>` : `<div class="sp-big" style="font-size:30px">가격 미공개</div><div class="sp-sub">산업용 주력 기종 상당수는 가격을 공개하지 않습니다</div>`;
+    const big = d.usd ? `<div class="sp-big" data-count="${d.usd}">$0</div><div class="sp-sub">${esc(d.priceType)} · USD 환산 참고치${d.priceText ? "<br>" + esc(d.priceText.length > 90 ? d.priceText.slice(0, 90) + "…" : d.priceText) : ""}</div>` : `<div class="sp-big" style="font-size:30px">가격 미공개</div><div class="sp-sub">${esc(d.priceText && d.priceText !== "미공개" ? d.priceText : "산업용 주력 기종 상당수는 가격을 공개하지 않습니다")}</div>`;
     S.push({ dur: 6200, html: rvs([`<div class="sp-kick">가격 · 상용화 단계</div>`, `<div>${big}</div>`,
       `<div class="card" style="padding:8px 10px;border-radius:10px">${d.usd ? priceStripSvg(allData().filter(x => x.usd), d, 480, 74, 14, 452) : priceStripSvg(allData().filter(x => x.usd), null, 480, 74, 14, 452)}</div>`,
       `<div>${stepHtml(d).replace(/<div class="(on|past)">/g, (m, k) => m)}</div>`, `<div class="sp-sub">${esc(d.launch || "")}</div>`], 0.2, 0.25) });
