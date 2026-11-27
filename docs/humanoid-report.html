@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<html lang="ko">
 <head>
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>전 세계 휴머노이드 로봇 총조사 (v3)</title>
+  <title>전 세계 휴머노이드 로봇 총조사 (v4 · 이룸·이음 공동조사)</title>
   <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -40,12 +40,7 @@ strong{color:#0f172a}
 </style>
 </head>
 <body>
-<header id="title-block-header">
-<h1 class="title">전 세계 휴머노이드 로봇 총조사 (v3)</h1>
-<p class="subtitle">회사·제품·기능·기술·가격·상용화 현황 · 기준일 2026-11-25 · 가격 재조사 2026-11-27 · ILHWA JEONG (James)</p>
-</header>
-<p class="v3note">v3 변경: 2026-11-27 가격 재조사로 가격 정보가 있는 제품이 40개 중 29개로 늘었습니다(8장). 판매처가는 리셀러 가격, 목표가·추정은 실판매가가 아닙니다. 부속: DB 엑셀 v3, 인터랙티브 맵 v5.</p>
-<nav id="TOC" role="doc-toc">
+<header id="title-block-header"><h1 class="title">전 세계 휴머노이드 로봇 총조사 (v4 · 이룸·이음 공동조사)</h1><p class="subtitle">개정 4판 · 2026-11-27 · 81개 라인 · 현장 11곳</p></header><div style="border-left:4px solid #2563EB;background:#EFF6FF;padding:10px 14px;margin:14px 0;border-radius:6px">v4 공동조사판: 이룸(Claude) 40개 + 이음(GPT) 추가 41개 = 81개 라인과 현장 11곳을 통합했습니다. 가격 차트·비교표에는 공개가·판매처가·예시가·평균가 23개 라인만 넣었습니다.</div><nav id="TOC" role="doc-toc">
 <ul>
 <li><a href="#핵심-요약" id="toc-핵심-요약">핵심 요약</a></li>
 <li><a href="#조사-범위와-방법" id="toc-조사-범위와-방법">1. 조사 범위와
@@ -96,24 +91,34 @@ strong{color:#0f172a}
 (v2)</a></li>
 <li><a href="#가격-재조사-결과-v3-2026-11-27" id="toc-가격-재조사-결과-v3-2026-11-27">8. 가격 재조사 결과 (v3,
 2026-11-27)</a></li>
-<li><a href="#제품별-공개양산-연도" id="toc-제품별-공개양산-연도">9.
+<li><a href="#이룸이음-공동조사-통합-v4-2026-11-27" id="toc-이룸이음-공동조사-통합-v4-2026-11-27">9. 이룸·이음 공동조사 통합
+(v4, 2026-11-27)</a></li>
+<li><a href="#제품별-공개양산-연도" id="toc-제품별-공개양산-연도">10.
 제품별 공개·양산 연도</a></li>
-<li><a href="#출처" id="toc-출처">10. 출처</a></li>
+<li><a href="#출처" id="toc-출처">11. 출처</a></li>
 </ul>
 </nav>
 <p><strong>TECH REPORT</strong></p>
 <p><strong>전 세계 휴머노이드 로봇 총조사</strong></p>
 <p>회사 · 제품 · 기능 · 기술 · 가격 · 상용화 현황</p>
 <p>기준일: 2026년 11월 25일</p>
-<p>수록 범위: 5개 권역(북미·유럽/중동·중국·한국·일본) 35개 기업, 40개
-제품 라인</p>
+<p>수록 범위: 6개 권역(북미·유럽/중동·중국·한국·일본·남아시아) 13개국
+63개 기업·기관, 81개 제품 라인(이룸 40 + 이음 41, 연구·역사 기종 포함),
+현장 투입 사례 11곳</p>
 <p>작성: ILHWA JEONG (James) · AI 팩토리 로봇 &amp; AI 시스템 통합</p>
-<p>개정 3판(v3): 가격 재조사 반영(2026.11.27) · v2 재검증·공개/양산 연도
-포함 | 부속: DB(xlsx)·인터랙티브 맵(HTML)·맵 이미지(png)·맵 PPT</p>
-
+<p>개정 4판(v4): 이룸·이음 공동조사 통합(2026.11.27) — 81개 제품
+라인·현장 11곳 · v3 가격 재조사 포함 | 부속: DB(xlsx) v4·공동조사 지도
+v7(HTML)</p>
+<p><strong>목차</strong></p>
 
 <h1 id="핵심-요약">핵심 요약</h1>
 <ul>
+<li><p><strong>v4는 이룸(Claude)·이음(GPT) 공동조사판입니다.</strong>
+기존 40개 상용·개발 제품에 이음이 찾은 41개(한국 13·해외 28 — 위로보틱스
+ALLEX, 로브로스 IGRIS, KAIST HUBO, Unitree H1, Hexagon AEON, ASIMO,
+Pepper 등)를 더해 81개 라인·현장 11곳을 수록했습니다. 41개에는 연구
+플랫폼과 역사 기종이 포함되어 있어, 시장 통계(출하·점유율)와 가격대
+분석은 상용 제품 기준을 유지했습니다.</p></li>
 <li><p><strong>물량은 중국이 장악했습니다.</strong> 2026년 상반기 세계
 출하량은 약 1.9만~2.2만 대(기관별 상이)이며, 중국 업체 비중이 97%를
 넘습니다. AgiBot(43~44%)과 Unitree(31%)가 1·2위이고,
@@ -127,11 +132,11 @@ Optimus는 2026 Q3에 &#39;초기 생산&#39;에 들어갔고 대량생산은 20
 교육·소비자형(Noetix Bumi ¥9,998, Unitree R1 $5,900), ②1~5만 달러
 연구·경량 상용형(Unitree G1 $13,500, 1X NEO $20,000, Unitree H2
 $29,900), ③5~15만 달러 산업 범용형(Galbot G1, NEURA 4NE1 €98,000,
-레인보우로보틱스 RB-Y1 $80,000), ④15만 달러 이상 산업
-특화·국방형(Agility Digit 5 예시가 $200,000, UBTech Walker S2 판매처가
-$243,275)입니다. 11월 27일 재조사로 가격 정보가 있는 제품은 40개 중
-29개로 늘었지만(목표가·추정 포함), Figure 03·HMND 01·XPeng IRON 등
-11개는 여전히 공식 가격이 없습니다.</p></li>
+레인보우로보틱스 RB-Y1 $80,000, Fourier GR-3 판매처가 $99,870), ④15만
+달러 이상 산업 특화·국방형(Agility Digit 5 예시가 $200,000, UBTech
+Walker S2 판매처가 $243,275)입니다. 공동조사 기준 실제 판매 가격으로
+비교할 수 있는 라인(공개가·판매처가·예시가·평균가)은 81개 중 23개이며,
+목표가·추정·조달 단가 등은 원문으로만 적었습니다.</p></li>
 <li><p><strong>기술 경쟁의 축은 &#39;손 + VLA 두뇌 + 연속
 가동&#39;입니다.</strong> 고자유도 텐던 손(Tesla, 최종 사양 미공개), 촉각
 손(Figure 03), 자율 배터리 교체(Atlas 3분, UBTech Walker S2), VLA
@@ -158,7 +163,9 @@ Analytics Global, Goldman Sachs 등), 주요 매체 보도를 교차 확인해
 작성했습니다. 전 세계 휴머노이드 개발사는 약 220곳으로
 집계되며(중국이동로봇산업연맹·노무라연구소, Nikkei 인용), 중국에만 150곳
 이상이 있습니다. 본 보고서는 이 중 출하량·자금·실제 배치·기술 영향력
-기준으로 의미 있는 35개 기업 40개 제품 라인을 선별했습니다.</p>
+기준으로 의미 있는 35개 기업 40개 제품 라인을 선별했습니다. v4에서는
+이음(GPT)이 제조사·기관 공식 자료로 찾은 41개 라인(연구·역사 기종
+포함)과 현장 6곳을 더해 81개 라인·현장 11곳으로 넓혔습니다(9장).</p>
 <h2 id="가격-표기-원칙">1.1 가격 표기 원칙</h2>
 <p>휴머노이드 가격은 공개 방식이 제각각이라, 모든 가격에 구분 표시를
 붙였습니다.</p>
@@ -593,7 +600,7 @@ Alpha Bipedal: 179cm, 29자유도(2025.12 공개)</p>
 <td><p>카메라 전용 인지, 자체 모터</p>
 <p>▶ 시뮬레이션 전용 학습(Sim2Real)</p></td>
 <td><p>1만 대 양산 시 약 $17,000(보도 추정)</p>
-<p>[목표가]</p></td>
+<p>[추정]</p></td>
 <td><p>Mobileye가 $9억 인수 합의 발표(2026.1, 2026 Q1 종결 예정), 2026
 PoC, 2028 양산 목표</p>
 <p>고객: -</p></td>
@@ -747,8 +754,8 @@ $8.8만이던 판매가를 2025년 약 $2.5만으로 70% 이상 낮추면서도 
 <p>케어·동반</p></td>
 <td><p>부드러운 외피 &#39;케어봇&#39;</p>
 <p>▶ 다중 감각 상호작용</p></td>
-<td><p>미공개</p>
-<p>[미공개]</p></td>
+<td><p>$99,870(미국 판매처 Robotix Market)</p>
+<p>[판매처가]</p></td>
 <td><p>판매 문의</p>
 <p>고객: 재활·요양</p></td>
 </tr>
@@ -926,8 +933,8 @@ $80,000</p>
 <td><p>자체 리니어·큐비드 액추에이터(하체 리니어)</p>
 <p>▶ 풀스택 자체 개발, NVIDIA Isaac·GR00T 활용(CES 2026 키노트
 소개)</p></td>
-<td><p>앨리스 4세대 판매가 5,000만 원 목표</p>
-<p>[목표가]</p></td>
+<td><p>미공개(앨리스 4세대 목표 5,000만 원은 별개)</p>
+<p>[미공개]</p></td>
 <td><p>로보월드 2026 Vanguard 수상</p>
 <p>고객: -</p></td>
 </tr>
@@ -938,8 +945,8 @@ $80,000</p>
 <p>연구·작업</p></td>
 <td><p>핵심 코드 오픈 공개</p>
 <p>▶ 오픈소스 생태계</p></td>
-<td><p>AI 워커 €64,800부터(유럽 판매처) · AI 사피엔스 1,000만 원대
-예고</p>
+<td><p>AI 워커 €64,800부터(유럽 판매처) · AI 사피엔스 K1 조달 대당
+5,940만 원</p>
 <p>[판매처가]</p></td>
 <td><p>2026 로보월드에서 AI 사피엔스 공식 출시(2026.11), AI 워커는
 CJ대한통운 물류센터 실증</p>
@@ -1001,11 +1008,13 @@ Dynamics와 Atlas AI를 공동 연구하고 아이치 부품라인에서 휴머�
 </tbody>
 </table>
 <h1 id="가격-분석">4. 가격 분석</h1>
-<p>숫자로 확인되는 가격이 있는 제품은 2026년 11월 27일 재조사로 40개 중
-29개가 되었습니다(v2는 20개). 다만 목표가·추정·예시가·철회와 리셀러
-판매처가가 섞여 있어 구분 열을 함께 봐야 합니다. Atlas·Figure 03·Apollo
-같은 서방 산업용 주력 기종은 여전히 공식 가격표 없이 견적 방식이며,
-UBTech Walker S2·AgiBot G2는 해외 판매처 가격으로만 확인됩니다.</p>
+<p>공동조사(v4) 기준으로 실제 판매 가격을 비교할 수 있는 라인은 81개 중
+23개입니다(공개가 16·판매처가 5·예시가 1·평균가 1).
+목표가·추정·보도가·철회·스토어 참고가·조달 계약 단가·제작비·과거
+출시가는 성격이 달라 순위에 넣지 않고 원문으로만 적었습니다(8·9장, DB
+v4). Atlas·Figure 03·Apollo 같은 서방 산업용 주력 기종은 여전히 공식
+가격표 없이 견적 방식이며, UBTech Walker S2·AgiBot G2·Fourier GR-3는
+해외 판매처 가격으로만 확인됩니다.</p>
 <table style="width:100%;">
 <colgroup>
 <col style="width: 7%" />
@@ -1050,39 +1059,22 @@ UBTech Walker S2·AgiBot G2는 해외 판매처 가격으로만 확인됩니다.
 </tr>
 <tr class="even">
 <td>4</td>
-<td><p>Astribot (Stardust)</p>
-<p>S1 / T1</p></td>
-<td>T1 ¥89,900 → 제조사 사이트에서 삭제(북미 공개 시 약 $18,000
-보도)</td>
-<td>철회</td>
-<td>$13,163</td>
-</tr>
-<tr class="odd">
-<td>5</td>
 <td><p>Unitree</p>
 <p>G1</p></td>
 <td>$13,500부터(해외) / 중국 ¥99,000</td>
 <td>공개가</td>
 <td>$13,500</td>
 </tr>
+<tr class="odd">
+<td>5</td>
+<td><p>로보티즈</p>
+<p>ROBOTIS OP3</p></td>
+<td>미국 공식 스토어 표시가 $13,764.35</td>
+<td>공개가</td>
+<td>$13,764</td>
+</tr>
 <tr class="even">
 <td>6</td>
-<td><p>Mentee Robotics (Mobileye)</p>
-<p>MenteeBot V3</p></td>
-<td>1만 대 양산 시 약 $17,000(Globes 보도 추정) · 현재 시제품 단계</td>
-<td>목표가</td>
-<td>$17,000</td>
-</tr>
-<tr class="odd">
-<td>7</td>
-<td><p>Tesla</p>
-<p>Optimus V3 (Gen 3)</p></td>
-<td>목표 $20,000~30,000 (양산 시, 미확정)</td>
-<td>목표가</td>
-<td>$20,000</td>
-</tr>
-<tr class="even">
-<td>8</td>
 <td><p>1X Technologies</p>
 <p>NEO</p></td>
 <td>$20,000 또는 월 $499 구독</td>
@@ -1090,7 +1082,7 @@ UBTech Walker S2·AgiBot G2는 해외 판매처 가격으로만 확인됩니다.
 <td>$20,000</td>
 </tr>
 <tr class="odd">
-<td>9</td>
+<td>7</td>
 <td><p>LimX Dynamics</p>
 <p>Oli</p></td>
 <td>¥158,000(약 $21,800)</td>
@@ -1098,7 +1090,7 @@ UBTech Walker S2·AgiBot G2는 해외 판매처 가격으로만 확인됩니다.
 <td>$23,133</td>
 </tr>
 <tr class="even">
-<td>10</td>
+<td>8</td>
 <td><p>NEURA Robotics</p>
 <p>4NE1 Mini</p></td>
 <td>Standard €19,999 / Pro €29,999</td>
@@ -1106,7 +1098,7 @@ UBTech Walker S2·AgiBot G2는 해외 판매처 가격으로만 확인됩니다.
 <td>$23,399</td>
 </tr>
 <tr class="odd">
-<td>11</td>
+<td>9</td>
 <td><p>AgiBot (즈위안)</p>
 <p>X2</p></td>
 <td>$24,240</td>
@@ -1114,48 +1106,31 @@ UBTech Walker S2·AgiBot G2는 해외 판매처 가격으로만 확인됩니다.
 <td>$24,240</td>
 </tr>
 <tr class="even">
-<td>12</td>
-<td><p>EngineAI</p>
-<p>T800 / PM01</p></td>
-<td>출시가 ¥180,000(약 $25,000) → 현재 철회</td>
-<td>철회</td>
-<td>$26,354</td>
-</tr>
-<tr class="odd">
-<td>13</td>
+<td>10</td>
 <td><p>Dobot</p>
 <p>Atom</p></td>
 <td>$27,500</td>
 <td>공개가</td>
 <td>$27,500</td>
 </tr>
-<tr class="even">
-<td>14</td>
+<tr class="odd">
+<td>11</td>
 <td><p>Unitree</p>
 <p>H2</p></td>
 <td>중국 기본 $29,900 / 해외 상용 $40,900 / EDU $68,900</td>
 <td>공개가</td>
 <td>$29,900</td>
 </tr>
-<tr class="odd">
-<td>15</td>
+<tr class="even">
+<td>12</td>
 <td><p>Kepler</p>
 <p>Forerunner K2</p></td>
 <td>¥248,000</td>
 <td>공개가</td>
 <td>$36,310</td>
 </tr>
-<tr class="even">
-<td>16</td>
-<td><p>에이로봇</p>
-<p>앨리스 5 (ALICE 5)</p></td>
-<td>앨리스 4세대 판매가 5,000만 원 목표(2025.1 대표 인터뷰) · 앨리스 5
-가격 미공개</td>
-<td>목표가</td>
-<td>$37,453</td>
-</tr>
 <tr class="odd">
-<td>17</td>
+<td>13</td>
 <td><p>AiMoga (Chery)</p>
 <p>Mornine M1</p></td>
 <td>¥285,800</td>
@@ -1163,7 +1138,7 @@ UBTech Walker S2·AgiBot G2는 해외 판매처 가격으로만 확인됩니다.
 <td>$41,845</td>
 </tr>
 <tr class="even">
-<td>18</td>
+<td>14</td>
 <td><p>Leju Robotics</p>
 <p>Kuavo 5</p></td>
 <td>2025 평균판매가 ¥308,100</td>
@@ -1171,16 +1146,7 @@ UBTech Walker S2·AgiBot G2는 해외 판매처 가격으로만 확인됩니다.
 <td>$45,110</td>
 </tr>
 <tr class="odd">
-<td>19</td>
-<td><p>Apptronik</p>
-<p>Apollo</p></td>
-<td>목표 $50,000 미만(양산 시, CEO 제프 카르데나스) · 현재 가격
-비공개</td>
-<td>목표가</td>
-<td>$50,000</td>
-</tr>
-<tr class="even">
-<td>20</td>
+<td>15</td>
 <td><p>AgiBot (즈위안)</p>
 <p>A2 / A3 (Yuanzheng)</p></td>
 <td>A2 Lite €56,999 / A2 Ultra €145,999 (유럽 판매처 OpenELAB) · 공식
@@ -1188,17 +1154,19 @@ UBTech Walker S2·AgiBot G2는 해외 판매처 가격으로만 확인됩니다.
 <td>판매처가</td>
 <td>$66,689</td>
 </tr>
-<tr class="odd">
-<td>21</td>
+<tr class="even">
+<td>16</td>
 <td><p>로보티즈</p>
 <p>AI 사피엔스 / AI 워커</p></td>
-<td>AI 워커 €64,800부터(유럽 판매처 Generation Robotics, 세금 포함) · AI
-사피엔스 &#39;1,000만 원대&#39; 예고(보도), 최종가 미확인</td>
+<td>AI 워커 유럽 판매처 표시가 €64,800부터. 차트의 USD 값은 AI 워커
+기준. AI 사피엔스 K1은 한국공학대학교 산학협력단 조달 구성 대당 5,940만
+원(부가세·규격서 부속품 포함, 2대 총 1억 1,880만 원). 일반 판매 정가는
+미확인.</td>
 <td>판매처가</td>
 <td>$75,816</td>
 </tr>
-<tr class="even">
-<td>22</td>
+<tr class="odd">
+<td>17</td>
 <td><p>레인보우로보틱스 (삼성전자 자회사)</p>
 <p>RB-Y1 / RB-Y2</p></td>
 <td>RB-Y1 예약가 연구용 9,000만 원 / 상업용 1억 3,000만 원(VAT 별도,
@@ -1206,16 +1174,25 @@ UBTech Walker S2·AgiBot G2는 해외 판매처 가격으로만 확인됩니다.
 <td>공개가</td>
 <td>$80,000</td>
 </tr>
-<tr class="odd">
-<td>23</td>
+<tr class="even">
+<td>18</td>
 <td><p>Galbot (인허퉁융)</p>
 <p>G1</p></td>
 <td>JD.com ¥630,000~699,700</td>
 <td>공개가</td>
 <td>$92,240</td>
 </tr>
+<tr class="odd">
+<td>19</td>
+<td><p>Fourier</p>
+<p>GR-3</p></td>
+<td>Robotix Market 상품 상세 표시가 US$99,870. 판매처 표시 기준이며
+배송지·세금·옵션과 제조사 정가는 별도 확인.</td>
+<td>판매처가</td>
+<td>$99,870</td>
+</tr>
 <tr class="even">
-<td>24</td>
+<td>20</td>
 <td><p>NEURA Robotics</p>
 <p>4NE1 Gen 3.5 / Gen 4</p></td>
 <td>Gen 3.5 €98,000(1~19대) / €60,000(20대 이상) · Gen 4 가격
@@ -1224,17 +1201,7 @@ UBTech Walker S2·AgiBot G2는 해외 판매처 가격으로만 확인됩니다.
 <td>$114,660</td>
 </tr>
 <tr class="odd">
-<td>25</td>
-<td><p>Boston Dynamics (현대차그룹)</p>
-<p>Atlas (제품판)</p></td>
-<td>공식 가격 없음 · 현대차 노조 추정 약 2억 원/대(연합·중앙 보도) ·
-&#39;미국 제조 노동자 2명의 2년 인건비(약 $32만) 미만&#39; 가격 원칙 보도(KED,
-2026.1)</td>
-<td>추정</td>
-<td>$149,813</td>
-</tr>
-<tr class="even">
-<td>26</td>
+<td>21</td>
 <td><p>AgiBot (즈위안)</p>
 <p>G2</p></td>
 <td>$163,799.99 (VAT 포함, 유럽 판매처 OpenELAB) / €164,998.90 · 대여
@@ -1242,29 +1209,21 @@ UBTech Walker S2·AgiBot G2는 해외 판매처 가격으로만 확인됩니다.
 <td>판매처가</td>
 <td>$163,800</td>
 </tr>
-<tr class="odd">
-<td>27</td>
+<tr class="even">
+<td>22</td>
 <td><p>Agility Robotics</p>
 <p>Digit 5 (v5)</p></td>
 <td>구매 예시 $200,000 + 배치 $20,000 + 연 $36,000 / RaaS 월 $8,500</td>
 <td>예시가</td>
 <td>$200,000</td>
 </tr>
-<tr class="even">
-<td>28</td>
+<tr class="odd">
+<td>23</td>
 <td><p>UBTech</p>
 <p>Walker S2</p></td>
 <td>$243,275 (RobotShop, 미국 관세 포함) · RaaS 월 약 $5,000(보도)</td>
 <td>판매처가</td>
 <td>$243,275</td>
-</tr>
-<tr class="odd">
-<td>29</td>
-<td><p>Foundation</p>
-<p>Phantom MK-1/MK-2</p></td>
-<td>산업 리스 연 약 $100,000 / 국방 판매 약 $300,000(보도)</td>
-<td>보도가</td>
-<td>$300,000</td>
 </tr>
 </tbody>
 </table>
@@ -1291,15 +1250,15 @@ UBTech Walker S2·AgiBot G2는 해외 판매처 가격으로만 확인됩니다.
 <tr class="even">
 <td>② 1~5만 달러</td>
 <td>Unitree G1·H2, 1X NEO, LimX Oli, Dobot Atom, AgiBot X2, Kepler K2,
-Leju Kuavo / 목표가: Tesla Optimus, Mentee, 에이로봇 앨리스</td>
+Leju Kuavo, ROBOTIS OP3 / 목표가·추정: Tesla Optimus, MenteeBot</td>
 <td>연구·개발 플랫폼과 경량 상용. 중국 풀사이즈 기종이 이 구간으로
 내려옴</td>
 </tr>
 <tr class="odd">
 <td>③ 5~15만 달러</td>
-<td>Galbot G1, NEURA 4NE1, 레인보우로보틱스 RB-Y1 / 판매처가: AgiBot A2,
-로보티즈 AI 워커 / 목표가: Apptronik Apollo / 추정: Boston Dynamics
-Atlas</td>
+<td>Galbot G1, NEURA 4NE1, 레인보우로보틱스 RB-Y1 / 판매처가: Fourier
+GR-3, AgiBot A2, 로보티즈 AI 워커 / 목표가·추정: Apptronik Apollo,
+Boston Dynamics Atlas</td>
 <td>산업 범용·서비스 현장형</td>
 </tr>
 <tr class="even">
@@ -1550,7 +1509,7 @@ NVIDIA GR00T N2 성능, 국내 K-휴머노이드 연합 공동모델 성과.</p>
 <td>미공개</td>
 <td>1만 대 양산 시 약 $17,000(Globes 보도 추정) · 현재 시제품 단계 (≈
 $17,000)</td>
-<td>추가 · 목표가</td>
+<td>추가 · 추정 (v4 구분 변경)</td>
 </tr>
 <tr class="even">
 <td>AgiBot (즈위안) A2 / A3 (Yuanzheng)</td>
@@ -1583,15 +1542,17 @@ $243,275)</td>
 <tr class="even">
 <td>에이로봇 앨리스 5 (ALICE 5)</td>
 <td>미공개</td>
-<td>앨리스 4세대 판매가 5,000만 원 목표(2025.1 대표 인터뷰) · 앨리스 5
-가격 미공개 (≈ $37,453)</td>
-<td>추가 · 목표가</td>
+<td>앨리스 4세대 판매가 5,000만 원 목표(2025.1)는 4세대 기준 — 앨리스 5
+가격 미공개 (v4 정정, 이음 지적)</td>
+<td>미공개 정정(v4)</td>
 </tr>
 <tr class="odd">
 <td>로보티즈 AI 사피엔스 / AI 워커</td>
 <td>미공개</td>
 <td>AI 워커 €64,800부터(유럽 판매처 Generation Robotics, 세금 포함) · AI
-사피엔스 &#39;1,000만 원대&#39; 예고(보도), 최종가 미확인 (≈ $75,816)</td>
+사피엔스 &#39;1,000만 원대&#39; 예고(보도), 최종가 미확인 (≈ $75,816) · v4: AI
+사피엔스 K1 한국공학대 산학협력단 조달 대당 5,940만 원(부가세·부속품
+포함, 2대 1억 1,880만 원, 2026.10 — 이음 확인)</td>
 <td>추가 · 판매처가</td>
 </tr>
 <tr class="even">
@@ -1642,8 +1603,9 @@ $243,275)</td>
 <tr class="odd">
 <td>Fourier GR-3</td>
 <td>미공개</td>
-<td>공식 가격 없음 · 제3자 표기 $80,000은 미검증</td>
-<td>미공개 유지</td>
+<td>Robotix Market 미국 판매처 표시가 US$99,870(세금·배송 별도) — v4
+이음 확인, 이룸 재확인</td>
+<td>추가 · 판매처가 (v4)</td>
 </tr>
 <tr class="even">
 <td>LG전자 CLOiD</td>
@@ -1675,10 +1637,460 @@ $243,275)</td>
 NEURA 4NE1 20대 이상 단가 €60,000 추가. 원화 환산 기준 1 USD ≈ 1,335원.
 출처 URL은 DB 엑셀 v3의 &#39;가격재조사_v3&#39; 시트와 &#39;가격 출처 URL (v3)&#39; 열에
 정리했습니다.</p>
-<h1 id="제품별-공개양산-연도">9. 제품별 공개·양산 연도</h1>
-<p>&#39;최초 공개 연도&#39;는 현행 모델 기준이며, 이전 세대가 있는 경우 비고에
-함께 적었습니다. 일부 연도는 보도 기준이라 월 단위는 달라질 수
+<h1 id="이룸이음-공동조사-통합-v4-2026-11-27">9. 이룸·이음 공동조사 통합
+(v4, 2026-11-27)</h1>
+<p>이음(GPT)이 v3 자료를 받아 제품 40개를 ID·제품명으로 대조한 뒤(전부
+일치), 제조사·기관 공식 자료로 41개 라인과 현장 6곳을 추가하고 가격
+25건·현장 10건을 점검했습니다. 이룸(Claude)은 그 결과를 DB v4·지도 v7·본
+보고서에 반영했습니다. 아래 표는 추가된 41개입니다. 연구 플랫폼과 역사
+기종(ASIMO, HUBO, Pepper 등)이 포함되어 있어 출하·가격 통계와는 따로
+봐야 합니다. 각 행의 출처 URL은 DB v4 휴머노이드_DB 시트 U열에
 있습니다.</p>
+<table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 21%" />
+<col style="width: 51%" />
+<col style="width: 8%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>No · 회사 / 제품</strong></th>
+<th><strong>국가 · 형태</strong></th>
+<th><strong>가격(원문)</strong></th>
+<th><strong>단계 · 최초 공개</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>41. 위로보틱스</p>
+<p>ALLEX</p></td>
+<td>한국 · 상체형(최초 공개형)</td>
+<td>확인 자료에 가격 없음</td>
+<td><p>개발·공개</p>
+<p>2025</p></td>
+</tr>
+<tr class="even">
+<td><p>42. 로브로스</p>
+<p>IGRIS / IGRIS-C</p></td>
+<td>한국 · 이족(C형)</td>
+<td>확인 자료에 가격 없음</td>
+<td><p>개발·공개</p>
+<p>2025</p></td>
+</tr>
+<tr class="odd">
+<td><p>43. 디든로보틱스</p>
+<p>Diden Humanoid</p></td>
+<td>한국 · 전신형</td>
+<td>확인 자료에 가격 없음</td>
+<td><p>개발·공개</p>
+<p>2026</p></td>
+</tr>
+<tr class="even">
+<td><p>44. 토룩</p>
+<p>LiKU (리쿠)</p></td>
+<td>한국 · 소형 소셜형</td>
+<td>확인 자료에 가격 없음</td>
+<td><p>개발·공개</p>
+<p>연도 미확인</p></td>
+</tr>
+<tr class="odd">
+<td><p>45. 로보티즈</p>
+<p>ROBOTIS OP3</p></td>
+<td>한국 · 소형 이족</td>
+<td>미국 공식 스토어 표시가 $13,764.35</td>
+<td><p>양산·판매</p>
+<p>연도 미확인</p></td>
+</tr>
+<tr class="even">
+<td><p>46. 로보티즈</p>
+<p>THORMANG3</p></td>
+<td>한국 · 이족</td>
+<td>확인 자료에 가격 없음</td>
+<td><p>개발·공개</p>
+<p>연도 미확인</p></td>
+</tr>
+<tr class="odd">
+<td><p>47. 로보티즈</p>
+<p>ROBOTIS MINI</p></td>
+<td>한국 · 소형 이족</td>
+<td>확인 자료에 가격 없음</td>
+<td><p>개발·공개</p>
+<p>연도 미확인</p></td>
+</tr>
+<tr class="even">
+<td><p>48. KAIST</p>
+<p>HUBO (휴보)</p></td>
+<td>한국 · 이족</td>
+<td>확인 자료에 가격 없음</td>
+<td><p>역사·레거시</p>
+<p>2004</p></td>
+</tr>
+<tr class="odd">
+<td><p>49. KAIST</p>
+<p>DRC-HUBO</p></td>
+<td>한국 · 재난대응형</td>
+<td>확인 자료에 가격 없음</td>
+<td><p>역사·레거시</p>
+<p>연도 미확인</p></td>
+</tr>
+<tr class="even">
+<td><p>50. 한국과학기술연구원 (KIST)</p>
+<p>MAHRU / AHRA (마루·아라)</p></td>
+<td>한국 · 이족</td>
+<td>확인 자료에 가격 없음</td>
+<td><p>역사·레거시</p>
+<p>2005</p></td>
+</tr>
+<tr class="odd">
+<td><p>51. 한국과학기술연구원 (KIST)</p>
+<p>KAPEX (케이펙스)</p></td>
+<td>한국 · 전신형</td>
+<td>확인 자료에 가격 없음</td>
+<td><p>개발·공개</p>
+<p>연도 미확인</p></td>
+</tr>
+<tr class="even">
+<td><p>52. 서울대학교</p>
+<p>TOCABI (토카비)</p></td>
+<td>한국 · 전신형</td>
+<td>확인 자료에 가격 없음</td>
+<td><p>개발·공개</p>
+<p>연도 미확인</p></td>
+</tr>
+<tr class="odd">
+<td><p>53. 서울대학교</p>
+<p>Huphy (휴피)</p></td>
+<td>한국 · 전신형</td>
+<td>확인 자료에 가격 없음</td>
+<td><p>개발·공개</p>
+<p>연도 미확인</p></td>
+</tr>
+<tr class="even">
+<td><p>54. Fauna Robotics</p>
+<p>Sprout</p></td>
+<td>미국 · 소형 이족</td>
+<td>2026년 3월 AP 보도 가격 US$50,000. 제조사 출시 발표에 공개 단가는
+없음.</td>
+<td><p>양산·판매</p>
+<p>2026</p></td>
+</tr>
+<tr class="odd">
+<td><p>55. Sunday Robotics</p>
+<p>Memo</p></td>
+<td>미국 · 바퀴형 상체</td>
+<td>확인 자료에 가격 없음</td>
+<td><p>개발·공개</p>
+<p>2025</p></td>
+</tr>
+<tr class="even">
+<td><p>56. UC Berkeley</p>
+<p>Berkeley Humanoid Lite</p></td>
+<td>미국 · 이족</td>
+<td>미국 기준 하드웨어 부품비 $5,000 미만</td>
+<td><p>개발·공개</p>
+<p>2025</p></td>
+</tr>
+<tr class="odd">
+<td><p>57. UCLA</p>
+<p>ARTEMIS</p></td>
+<td>미국 · 이족</td>
+<td>확인 자료에 가격 없음</td>
+<td><p>개발·공개</p>
+<p>2023</p></td>
+</tr>
+<tr class="even">
+<td><p>58. NASA</p>
+<p>Valkyrie (R5)</p></td>
+<td>미국 · 이족</td>
+<td>확인 자료에 가격 없음</td>
+<td><p>개발·공개</p>
+<p>2013</p></td>
+</tr>
+<tr class="odd">
+<td><p>59. Unitree</p>
+<p>H1</p></td>
+<td>중국 · 이족</td>
+<td>미국 달러 표시가 $90,000 · 실구매가는 별도 문의</td>
+<td><p>양산·판매</p>
+<p>2023</p></td>
+</tr>
+<tr class="even">
+<td><p>60. AgiBot (즈위안)</p>
+<p>X1 (Lingxi)</p></td>
+<td>중국 · 이족</td>
+<td>확인 자료에 가격 없음</td>
+<td><p>개발·공개</p>
+<p>2024</p></td>
+</tr>
+<tr class="odd">
+<td><p>61. Fourier</p>
+<p>GR-1</p></td>
+<td>중국 · 이족</td>
+<td>확인 자료에 가격 없음</td>
+<td><p>개발·공개</p>
+<p>2023</p></td>
+</tr>
+<tr class="even">
+<td><p>62. DEEP Robotics</p>
+<p>DR02</p></td>
+<td>중국 · 이족</td>
+<td>확인 자료에 가격 없음</td>
+<td><p>개발·공개</p>
+<p>2025</p></td>
+</tr>
+<tr class="odd">
+<td><p>63. MagicLab</p>
+<p>MagicBot Gen1</p></td>
+<td>중국 · 전신형</td>
+<td>확인 자료에 가격 없음</td>
+<td><p>개발·공개</p>
+<p>연도 미확인</p></td>
+</tr>
+<tr class="even">
+<td><p>64. MagicLab</p>
+<p>MagicBot Z1</p></td>
+<td>중국 · 이족</td>
+<td>확인 자료에 가격 없음</td>
+<td><p>개발·공개</p>
+<p>연도 미확인</p></td>
+</tr>
+<tr class="odd">
+<td><p>65. EngineAI</p>
+<p>SE01</p></td>
+<td>중국 · 이족</td>
+<td>확인 자료에 가격 없음</td>
+<td><p>개발·공개</p>
+<p>2024</p></td>
+</tr>
+<tr class="even">
+<td><p>66. RobotEra</p>
+<p>STAR1</p></td>
+<td>중국 · 이족</td>
+<td>확인 자료에 가격 없음</td>
+<td><p>개발·공개</p>
+<p>연도 미확인</p></td>
+</tr>
+<tr class="odd">
+<td><p>67. 베이징 체화지능로봇혁신센터</p>
+<p>Tiangong (톈궁)</p></td>
+<td>중국 · 이족</td>
+<td>확인 자료에 가격 없음</td>
+<td><p>개발·공개</p>
+<p>2024</p></td>
+</tr>
+<tr class="even">
+<td><p>68. Hanson Robotics (홍콩)</p>
+<p>Sophia</p></td>
+<td>중국 · 인간형 소셜 로봇</td>
+<td>확인 자료에 가격 없음</td>
+<td><p>개발·공개</p>
+<p>2016</p></td>
+</tr>
+<tr class="odd">
+<td><p>69. Honda</p>
+<p>ASIMO</p></td>
+<td>일본 · 이족</td>
+<td>확인 자료에 가격 없음</td>
+<td><p>역사·레거시</p>
+<p>2000</p></td>
+</tr>
+<tr class="even">
+<td><p>70. Toyota</p>
+<p>T-HR3</p></td>
+<td>일본 · 이족</td>
+<td>확인 자료에 가격 없음</td>
+<td><p>개발·공개</p>
+<p>2017</p></td>
+</tr>
+<tr class="odd">
+<td><p>71. 일본 산업기술종합연구소 (AIST)</p>
+<p>HRP-5P</p></td>
+<td>일본 · 이족</td>
+<td>확인 자료에 가격 없음</td>
+<td><p>개발·공개</p>
+<p>2018</p></td>
+</tr>
+<tr class="even">
+<td><p>72. SoftBank</p>
+<p>Pepper</p></td>
+<td>일본 · 바퀴형 상체</td>
+<td>2015년 일본 출시 당시 본체 ¥198,000. 서비스 요금 별도. 현재가
+비교에서 제외.</td>
+<td><p>역사·레거시</p>
+<p>2014</p></td>
+</tr>
+<tr class="odd">
+<td><p>73. Donut Robotics</p>
+<p>cinnamon 1</p></td>
+<td>일본 · 이족</td>
+<td>확인 자료에 가격 없음</td>
+<td><p>개발·공개</p>
+<p>연도 미확인</p></td>
+</tr>
+<tr class="even">
+<td><p>74. Pollen Robotics</p>
+<p>Reachy 2</p></td>
+<td>프랑스 · 모듈형 상체</td>
+<td>확인 자료에 가격 없음</td>
+<td><p>개발·공개</p>
+<p>2024</p></td>
+</tr>
+<tr class="odd">
+<td><p>75. Aldebaran</p>
+<p>NAO V6</p></td>
+<td>프랑스 · 소형 이족</td>
+<td>확인 자료에 가격 없음</td>
+<td><p>개발·공개</p>
+<p>연도 미확인</p></td>
+</tr>
+<tr class="even">
+<td><p>76. 이탈리아기술원 (IIT)</p>
+<p>iCub</p></td>
+<td>이탈리아 · 이족</td>
+<td>확인 자료에 가격 없음</td>
+<td><p>개발·공개</p>
+<p>연도 미확인</p></td>
+</tr>
+<tr class="odd">
+<td><p>77. 이탈리아기술원 (IIT)</p>
+<p>ergoCub</p></td>
+<td>이탈리아 · 이족</td>
+<td>확인 자료에 가격 없음</td>
+<td><p>개발·공개</p>
+<p>연도 미확인</p></td>
+</tr>
+<tr class="even">
+<td><p>78. PAL Robotics</p>
+<p>REEM-C</p></td>
+<td>스페인 · 이족</td>
+<td>확인 자료에 가격 없음</td>
+<td><p>역사·레거시</p>
+<p>2013</p></td>
+</tr>
+<tr class="odd">
+<td><p>79. 독일항공우주센터 (DLR)</p>
+<p>TORO</p></td>
+<td>독일 · 이족</td>
+<td>확인 자료에 가격 없음</td>
+<td><p>개발·공개</p>
+<p>2013</p></td>
+</tr>
+<tr class="even">
+<td><p>80. Hexagon Robotics</p>
+<p>AEON</p></td>
+<td>스위스 · 바퀴형</td>
+<td>확인 자료에 가격 없음</td>
+<td><p>생산 착수·실증</p>
+<p>2025</p></td>
+</tr>
+<tr class="odd">
+<td><p>81. 인도우주연구기구 (ISRO)</p>
+<p>Vyommitra</p></td>
+<td>인도 · 상체형</td>
+<td>확인 자료에 가격 없음</td>
+<td><p>개발·공개</p>
+<p>연도 미확인</p></td>
+</tr>
+</tbody>
+</table>
+<p>현장 투입 사례는 11곳입니다(이룸 5곳 + 이음 6곳). 실증·운영·로봇 생산
+거점·전시를 구분했고, 지도 좌표는 도시·캠퍼스 수준입니다. 쿠팡(RB-Y1)과
+GXO(Apollo)는 시설이 특정되지 않아, 현대차 조지아 HMGMA(Atlas)는 2028년
+계획 단계라 집계에서 제외했습니다.</p>
+<table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 21%" />
+<col style="width: 51%" />
+<col style="width: 8%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>현장</strong></th>
+<th><strong>국가 · 도시</strong></th>
+<th><strong>내용</strong></th>
+<th><strong>수록</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BMW 스파턴버그 공장 · Figure</td>
+<td>미국 · 스파턴버그(사우스캐롤라이나)</td>
+<td>Figure 02 → X3 3만 대+ 생산 투입 · Figure 03 물류
+시퀀싱(2026.6)</td>
+<td>이룸</td>
+</tr>
+<tr class="even">
+<td>지멘스 에어랑겐 공장 · HMND 01</td>
+<td>독일 · 에어랑겐</td>
+<td>물류 시험 성공(2026.4) · 사전주문 20,500대(회사 발표)</td>
+<td>이룸</td>
+</tr>
+<tr class="odd">
+<td>테슬라 프리몬트 공장 · Optimus 라인</td>
+<td>미국 · 프리몬트(캘리포니아)</td>
+<td>고용량 라인 초기 생산 착수(2026 Q3) · 대량생산 2027</td>
+<td>이룸</td>
+</tr>
+<tr class="even">
+<td>항저우 AI 교통 로봇 &#39;항싱 1호&#39;</td>
+<td>중국 · 항저우 빈장구</td>
+<td>키 1.8m 휴머노이드 · 2025.12.1 시범 근무 시작</td>
+<td>이룸</td>
+</tr>
+<tr class="odd">
+<td>다롄 EX 미래과학기술관</td>
+<td>중국 · 다롄 진스탄</td>
+<td>연구·조립·전시 복합관</td>
+<td>이룸</td>
+</tr>
+<tr class="even">
+<td>CJ대한통운 군포 풀필먼트센터</td>
+<td>한국 · 군포</td>
+<td>물류센터 실증</td>
+<td>이음</td>
+</tr>
+<tr class="odd">
+<td>CJ대한통운 양지 올리브영 물류센터</td>
+<td>한국 · 용인 양지</td>
+<td>포장 공정 운영</td>
+<td>이음</td>
+</tr>
+<tr class="even">
+<td>Longcheer 난창 공장 · AgiBot G2</td>
+<td>중국 · 난창</td>
+<td>태블릿 양산 라인 작업 검증</td>
+<td>이음</td>
+</tr>
+<tr class="odd">
+<td>Mercedes-Benz 베를린 · Apollo</td>
+<td>독일 · 베를린 마리엔펠데</td>
+<td>제조 공정 시험</td>
+<td>이음</td>
+</tr>
+<tr class="even">
+<td>Mercedes-Benz 케치케메트 · Apollo</td>
+<td>헝가리 · 케치케메트</td>
+<td>제조 공정 시험</td>
+<td>이음</td>
+</tr>
+<tr class="odd">
+<td>XPENG 광저우 · IRON 생산 라인</td>
+<td>중국 · 광저우</td>
+<td>로봇 생산 거점</td>
+<td>이음</td>
+</tr>
+</tbody>
+</table>
+<p>※ 공동 작업 규칙: 제품 id(h01~h81)와 현장 id(c-)를 유지하고, 가격을
+고칠 때는 세대·가격 구분·통화·세금/옵션·출처명·URL·확인일을 남깁니다.
+서로 주고받을 때는 전체 JSON과 변경표를 함께 전달합니다. #38 조달 단가의
+나라장터 원문은 이룸이 직접 열지 못해 이음 확인값으로 기록했습니다.</p>
+<h1 id="제품별-공개양산-연도">10. 제품별 공개·양산 연도</h1>
+<p>&#39;최초 공개 연도&#39;는 현행 모델 기준이며, 이전 세대가 있는 경우 비고에
+함께 적었습니다. 일부 연도는 보도 기준이라 월 단위는 달라질 수 있습니다.
+(41~81번 추가 라인의 공개 연도는 9장 표에 있습니다.)</p>
 <table>
 <colgroup>
 <col style="width: 31%" />
@@ -1977,7 +2389,7 @@ NEURA 4NE1 20대 이상 단가 €60,000 추가. 원화 환산 기준 1 USD ≈ 
 </tr>
 </tbody>
 </table>
-<h1 id="출처">10. 출처</h1>
+<h1 id="출처">11. 출처</h1>
 <ul>
 <li><p>Counterpoint Research, Global Humanoid Robot Shipments H1 2026
 (2026.8)</p></li>
@@ -2036,6 +2448,13 @@ Generation Robotics(AI 워커), TechCrunch(Apollo 목표가), Globes(Mentee),
 머니투데이(에이로봇), There&#39;s A Robot For That·Grey Journal(Atlas 가격
 근거 정리), Usage Pricing(Figure·Sanctuary), i-SCOOP(4NE1 Gen 4),
 TechRepublic(XPeng IRON), 연합뉴스(원/달러 환율)</p></li>
+<li><p>v4 이음 공동조사(2026.11.27): 41개 추가 라인의 제조사·기관 공식
+페이지(각 URL은 DB v4), Robotix Market(Fourier GR-3), 나라장터
+재게시(한국공학대 AI 사피엔스 K1 조달), CJ대한통운 뉴스룸(2026.9.3
+군포·양지), AgiBot 뉴스룸(난창 Longcheer),
+Mercedes-Benz·Reuters(베를린·케치케메트 Apollo), 광저우시(XPENG IRON
+라인), 에이로봇(찾아오시는 길), AP(Fauna Sprout), SoftBank(Pepper 2015
+출시가)</p></li>
 </ul>
 <p>※ 수치는 각 출처의 발표 시점 기준이며, 기관별 집계 기준 차이로 서로
 다를 수 있습니다. 투자 판단용 자료가 아니며, 가격은 반드시 제조사

@@ -1,7 +1,25 @@
 {
- "exported": "2026-11-27T17:15:00+09:00",
- "version": "v5",
- "source": "휴머노이드 DB v3 (2026-11-27 가격 재조사 반영)",
+ "schema": "humanoidMap.exchange",
+ "version": "v7-이룸",
+ "date": "2026-11-27",
+ "from": "이룸(Claude)",
+ "to": "이음(GPT)",
+ "basedOn": "이음 휴머노이드맵_교환데이터_v6.json (92 items)",
+ "rules": {
+  "hardPriceTypes": [
+   "공개가",
+   "판매처가",
+   "예시가",
+   "평균가"
+  ],
+  "rates": {
+   "USD_CNY": 6.83,
+   "EUR_USD": 1.17,
+   "USD_KRW": 1335
+  },
+  "idRule": "제품 h01~h81, 현장 c-<영문약칭>. 새 항목은 h82부터, 기존 ID는 바꾸지 않음",
+  "origin": "'이룸 원자료' 또는 '이음 추가' — 새 항목은 작성자 이름 표기"
+ },
  "items": [
   {
    "id": "h01",
@@ -17,19 +35,19 @@
    "lat": 30.222,
    "lng": -97.617,
    "use": "공장 범용 작업 → 가정",
-   "metrics": "목표 $20,000~30,000 (양산 시, 미확정) (≈ $20,000, 목표가) · 2026 공개",
+   "metrics": "목표 $20,000~30,000 (양산 시, 미확정) · 2026 공개",
    "summary": "V3 공식 공개 행사는 2026.10 기준 미실시. 프리몬트 고용량 라인 '초기 생산' 착수(2026 Q3), 대량생산 2027, 기가텍사스 2공장 2027 여름 목표",
    "spec": "173cm·57kg(Gen2 차체 기준). 손은 22자유도 텐던 구동으로 알려졌으나 머스크가 특허 공개 설계(액추에이터 25개/손)는 V3에 쓰지 않는다고 밝힘(2026.4) — 최종 사양 미공개",
    "ai": "FSD 계열 엔드투엔드 신경망, 자체 AI5 칩(삼성 텍사스 시험생산)",
    "customers": "외부 고객 미공개(사내 투입)",
    "launch": "Optimus 시제품 2022 → V3 2026(공식 공개 전) → 2026 초기 생산 / 2027 대량",
-   "band": "②",
-   "usd": 20000,
+   "band": "",
+   "usd": null,
    "year": 2026,
    "priceType": "목표가",
    "priceText": "목표 $20,000~30,000 (양산 시, 미확정)",
    "priceUpd": "",
-   "updated": "2026-11-25",
+   "updated": "2026-11-27",
    "sources": [
     [
      "Tesla Q3 2026 실적자료 보도",
@@ -43,7 +61,8 @@
      "Electrek",
      ""
     ]
-   ]
+   ],
+   "origin": "이룸 원자료"
   },
   {
    "id": "h02",
@@ -59,7 +78,7 @@
    "lat": 37.338,
    "lng": -121.886,
    "use": "제조 물류·가정",
-   "metrics": "가격 미공개 · 2025 공개",
+   "metrics": "공식 가격 없음 — 널리 인용되는 약 $20,000은 제3자 추정(Figure 미확인) · 제조사가 공개한 제품 페이지에서 Figure 03 완제품의 판매가는 확인되지 않았다. · 2025 공개",
    "summary": "BotQ에서 1,000번째 F.03 생산(2026). BMW 스파턴버그 물류 시퀀싱 투입(2026.6)",
    "spec": "촉각 센서 손, 손바닥 카메라, 무선충전, 음성대화, Figure 02 대비 질량 9% 감소",
    "ai": "Helix 02 VLA(전신 통합 제어), BotQ 자체 공장",
@@ -69,10 +88,14 @@
    "usd": null,
    "year": 2025,
    "priceType": "미공개",
-   "priceText": "공식 가격 없음 — 널리 인용되는 약 $20,000은 제3자 추정(Figure 미확인)",
+   "priceText": "공식 가격 없음 — 널리 인용되는 약 $20,000은 제3자 추정(Figure 미확인) · 제조사가 공개한 제품 페이지에서 Figure 03 완제품의 판매가는 확인되지 않았다.",
    "priceUpd": "2026-11-27",
-   "updated": "2026-11-25",
+   "updated": "2026-11-27",
    "sources": [
+    [
+     "Figure · Figure 03 공식 제품 안내",
+     "https://www.figure.ai/figure"
+    ],
     [
      "BMW 보도자료",
      ""
@@ -89,7 +112,10 @@
      "Usage Pricing — Figure 가격 정리",
      "https://usagepricing.com/blueprint/figure"
     ]
-   ]
+   ],
+   "priceReview": "제조사가 공개한 제품 페이지에서 Figure 03 완제품의 판매가는 확인되지 않았다.",
+   "priceReviewDate": "2026-11-27",
+   "origin": "이룸 원자료"
   },
   {
    "id": "h03",
@@ -127,7 +153,8 @@
      "The Robot Report",
      ""
     ]
-   ]
+   ],
+   "origin": "이룸 원자료"
   },
   {
    "id": "h04",
@@ -143,19 +170,19 @@
    "lat": 42.376,
    "lng": -71.236,
    "use": "자동차 제조·물류",
-   "metrics": "공식 가격 없음 · 현대차 노조 추정 약 2억 원/대(연합·중앙 보도) · '미국 제조 노동자 2명의 2년 인건비(약 $32만) 미만' 가격 원칙 보도(KED, 2026.1) (≈ $149,813, 추정) · 2026 공개",
+   "metrics": "공식 가격 없음 · 현대차 노조 추정 약 2억 원/대(연합·중앙 보도) · '미국 제조 노동자 2명의 2년 인건비(약 $32만) 미만' 가격 원칙 보도(KED, 2026.1) · 2026 공개",
    "summary": "CES 2026 제품판 공개·생산 착수. 2026년분 현대 RMAC·DeepMind에 전량 배정, 현대 미국 공장 2028 투입",
    "spec": "1.9m·90kg, 56자유도, 최대 50kg 리프트, 4시간 배터리 + 3분 내 자율 교체, IP67, -20~40℃",
    "ai": "Google DeepMind Gemini Robotics, NVIDIA Jetson Thor, Orbit(MES/WMS 연동)",
    "customers": "현대자동차그룹, Google DeepMind",
    "launch": "전기식 시제품 2024.4 → 제품판 2026.1 → 2026 생산 착수",
-   "band": "③",
-   "usd": 149813,
+   "band": "",
+   "usd": null,
    "year": 2026,
    "priceType": "추정",
    "priceText": "공식 가격 없음 · 현대차 노조 추정 약 2억 원/대(연합·중앙 보도) · '미국 제조 노동자 2명의 2년 인건비(약 $32만) 미만' 가격 원칙 보도(KED, 2026.1)",
    "priceUpd": "2026-11-27",
-   "updated": "2026-11-25",
+   "updated": "2026-11-27",
    "sources": [
     [
      "Boston Dynamics 스펙시트·보도자료",
@@ -169,7 +196,8 @@
      "Grey Journal — Atlas 가격 자료 모음",
      "https://greyjournal.net/hustle/work-tech/how-much-does-atlas-robot-cost/"
     ]
-   ]
+   ],
+   "origin": "이룸 원자료"
   },
   {
    "id": "h05",
@@ -185,20 +213,28 @@
    "lat": 30.267,
    "lng": -97.743,
    "use": "제조·물류",
-   "metrics": "목표 $50,000 미만(양산 시, CEO 제프 카르데나스) · 현재 가격 비공개 (≈ $50,000, 목표가) · 2023 공개",
+   "metrics": "목표 $50,000 미만(양산 시, CEO 제프 카르데나스) · 현재 가격 비공개 · 2023 공개",
    "summary": "Series A 누적 $9.35억+(2026.2), 2026 신규 로봇 공개 예정",
    "spec": "인간 크기 범용, Jabil 위탁 양산",
    "ai": "Google DeepMind 협력(Gemini)",
-   "customers": "Mercedes-Benz, GXO, Jabil",
+   "customers": "Mercedes-Benz · 베를린·케치케메트 시험, GXO · 공동 R&D, Jabil",
    "launch": "2023.8 공개 → 파일럿 (Jabil 양산 준비)",
-   "band": "③",
-   "usd": 50000,
+   "band": "",
+   "usd": null,
    "year": 2023,
    "priceType": "목표가",
    "priceText": "목표 $50,000 미만(양산 시, CEO 제프 카르데나스) · 현재 가격 비공개",
    "priceUpd": "2026-11-27",
-   "updated": "2026-11-25",
+   "updated": "2026-11-27",
    "sources": [
+    [
+     "Mercedes-Benz · 베를린 Digital Factory Campus",
+     "https://group.mercedes-benz.com/company/production/production-network/mbdfc-humanoid-robots.html?trk=article-ssr-frontend-pulse_little-text-block"
+    ],
+    [
+     "Reuters · 2025.3.18 베를린·케치케메트 시험",
+     "https://www.reuters.com/business/autos-transportation/mercedes-benz-takes-stake-robotics-maker-apptronik-tests-robots-factories-2025-03-18/"
+    ],
     [
      "Apptronik 보도자료(GlobeNewswire)",
      ""
@@ -207,7 +243,8 @@
      "TechCrunch (2025.2)",
      "https://techcrunch.com/2025/02/13/apptronik-raises-350m-to-build-humanoid-robots-with-help-from-google/"
     ]
-   ]
+   ],
+   "origin": "이룸 원자료"
   },
   {
    "id": "h06",
@@ -245,7 +282,8 @@
      "Fast Company",
      ""
     ]
-   ]
+   ],
+   "origin": "이룸 원자료"
   },
   {
    "id": "h07",
@@ -261,19 +299,19 @@
    "lat": 37.775,
    "lng": -122.419,
    "use": "국방·위험작업·산업",
-   "metrics": "산업 리스 연 약 $100,000 / 국방 판매 약 $300,000(보도) (≈ $300,000, 보도가) · 2025 공개",
+   "metrics": "산업 리스 연 약 $100,000 / 국방 판매 약 $300,000(보도) · 2025 공개",
    "summary": "미 국방부 계약 약 $2,400만, 우크라이나 시험",
    "spec": "약 175cm·80kg, 최대 하중 약 20kg",
    "ai": "자체 자율 제어(국방 시험)",
    "customers": "미 육·공·해군",
    "launch": "MK-1 2025 → 2025 소량 생산",
-   "band": "④",
-   "usd": 300000,
+   "band": "",
+   "usd": null,
    "year": 2025,
    "priceType": "보도가",
    "priceText": "산업 리스 연 약 $100,000 / 국방 판매 약 $300,000(보도)",
    "priceUpd": "",
-   "updated": "2026-11-25",
+   "updated": "2026-11-27",
    "sources": [
     [
      "Reuters 인용 보도",
@@ -283,7 +321,8 @@
      "Fox Business",
      ""
     ]
-   ]
+   ],
+   "origin": "이룸 원자료"
   },
   {
    "id": "h08",
@@ -299,7 +338,7 @@
    "lat": 29.76,
    "lng": -95.37,
    "use": "조선소 용접",
-   "metrics": "가격 미공개 · 2026 공개",
+   "metrics": "미공개 · 서비스 계약 방식을 안내하며 공개 단가는 확인되지 않았다. · 2026 공개",
    "summary": "2026 시제품 목표",
    "spec": "텐던 구동 손",
    "ai": "중공업 특화",
@@ -309,15 +348,21 @@
    "usd": null,
    "year": 2026,
    "priceType": "미공개",
-   "priceText": "미공개",
-   "priceUpd": "",
-   "updated": "2026-11-25",
+   "priceText": "미공개 · 서비스 계약 방식을 안내하며 공개 단가는 확인되지 않았다.",
+   "priceUpd": "2026-11-27",
+   "updated": "2026-11-27",
    "sources": [
+    [
+     "Persona AI · RaaS 이용 방식과 계약 기간",
+     "https://persona.ai/wp-content/uploads/PAI-RaaS-Brocure-04-2026-v1.pdf"
+    ],
     [
      "업계 보도",
      ""
     ]
-   ]
+   ],
+   "priceReview": "서비스 계약 방식을 안내하며 공개 단가는 확인되지 않았다.",
+   "origin": "이룸 원자료"
   },
   {
    "id": "h09",
@@ -333,7 +378,7 @@
    "lat": 49.283,
    "lng": -123.121,
    "use": "리테일·제조",
-   "metrics": "가격 미공개 · 2023 공개",
+   "metrics": "공식 가격 없음(영업 문의만) · 제3자 추정 약 $65k~250k · 공개 제품 자료에서 완제품 가격을 확인하지 못했다. · 2023 공개",
    "summary": "파일럿 단계",
    "spec": "고자유도 유압 손",
    "ai": "Carbon AI 제어 시스템",
@@ -343,10 +388,14 @@
    "usd": null,
    "year": 2023,
    "priceType": "미공개",
-   "priceText": "공식 가격 없음(영업 문의만) · 제3자 추정 약 $65k~250k",
+   "priceText": "공식 가격 없음(영업 문의만) · 제3자 추정 약 $65k~250k · 공개 제품 자료에서 완제품 가격을 확인하지 못했다.",
    "priceUpd": "2026-11-27",
-   "updated": "2026-11-25",
+   "updated": "2026-11-27",
    "sources": [
+    [
+     "Sanctuary AI · Phoenix 세대 업데이트",
+     "https://sanctuary.ai/news/sanctuary-ai-releases-new-generation-of-ai-robots-for-high-quality-data-capture/"
+    ],
     [
      "TechCrunch",
      ""
@@ -355,7 +404,9 @@
      "Usage Pricing — Sanctuary AI",
      "https://usagepricing.com/blueprint/sanctuary-ai"
     ]
-   ]
+   ],
+   "priceReview": "공개 제품 자료에서 완제품 가격을 확인하지 못했다.",
+   "origin": "이룸 원자료"
   },
   {
    "id": "h10",
@@ -401,7 +452,8 @@
      "Mike Kalil — NEURA 온라인 판매",
      "https://mikekalil.com/blog/neura-robotics-4ne1-sales/"
     ]
-   ]
+   ],
+   "origin": "이룸 원자료"
   },
   {
    "id": "h11",
@@ -435,7 +487,8 @@
      "NEURA 예약 페이지",
      ""
     ]
-   ]
+   ],
+   "origin": "이룸 원자료"
   },
   {
    "id": "h12",
@@ -451,7 +504,7 @@
    "lat": 51.507,
    "lng": -0.128,
    "use": "산업 물류",
-   "metrics": "가격 미공개 · 2025 공개",
+   "metrics": "공개 가격 없음(기업 대상 파일럿) · 바퀴형 Alpha 공식 페이지에서 완제품 가격을 확인하지 못했다. · 2025 공개",
    "summary": "지멘스 에어랑겐 공장 물류 시험 성공(2026.4), 사전주문 20,500대(회사 발표)",
    "spec": "바퀴형 Alpha: 220cm, 최고 7.2km/h, 양팔 15kg(2025.9 공개) / 이족 Alpha Bipedal: 179cm, 29자유도(2025.12 공개)",
    "ai": "KinetIQ AI, NVIDIA Jetson Thor·Isaac Sim/Lab",
@@ -461,10 +514,14 @@
    "usd": null,
    "year": 2025,
    "priceType": "미공개",
-   "priceText": "공개 가격 없음(기업 대상 파일럿)",
+   "priceText": "공개 가격 없음(기업 대상 파일럿) · 바퀴형 Alpha 공식 페이지에서 완제품 가격을 확인하지 못했다.",
    "priceUpd": "2026-11-27",
-   "updated": "2026-11-25",
+   "updated": "2026-11-27",
    "sources": [
+    [
+     "Humanoid · HMND 01 Alpha Wheeled",
+     "https://hmnd.ai/hmnd-01-alpha-wheeled/"
+    ],
     [
      "Siemens 보도자료",
      ""
@@ -477,7 +534,10 @@
      "There's A Robot For That — HMND 01",
      "https://theresarobotforthat.com/humanoid-reality-index/humanoid-hmnd-01/"
     ]
-   ]
+   ],
+   "priceReview": "바퀴형 Alpha 공식 페이지에서 완제품 가격을 확인하지 못했다.",
+   "priceReviewDate": "2026-11-27",
+   "origin": "이룸 원자료"
   },
   {
    "id": "h13",
@@ -493,7 +553,7 @@
    "lat": 50.153,
    "lng": -5.067,
    "use": "전시·연구·접객",
-   "metrics": "가격 미공개 · 2021 공개",
+   "metrics": "공식 가격 없음 · 구성(머리·상체·전신)에 따라 약 $10만~50만 추정 · 렌탈·구매 문의 방식이다. 구성별 제3자 추정치는 완제품 가격 비교에서 제외했다. · 2021 공개",
    "summary": "박물관·전시 운영",
    "spec": "사실적 표정 구현",
    "ai": "LLM 연동 대화",
@@ -503,10 +563,14 @@
    "usd": null,
    "year": 2021,
    "priceType": "미공개",
-   "priceText": "공식 가격 없음 · 구성(머리·상체·전신)에 따라 약 $10만~50만 추정",
+   "priceText": "공식 가격 없음 · 구성(머리·상체·전신)에 따라 약 $10만~50만 추정 · 렌탈·구매 문의 방식이다. 구성별 제3자 추정치는 완제품 가격 비교에서 제외했다.",
    "priceUpd": "2026-11-27",
-   "updated": "2026-11-25",
+   "updated": "2026-11-27",
    "sources": [
+    [
+     "Engineered Arts · Ameca 공식 안내",
+     "https://www.engineeredarts.com/robot/ameca"
+    ],
     [
      "업계 자료",
      ""
@@ -515,7 +579,9 @@
      "Robozaps — Ameca 리뷰",
      "https://blog.robozaps.com/b/engineered-arts-ameca-review"
     ]
-   ]
+   ],
+   "priceReview": "렌탈·구매 문의 방식이다. 구성별 제3자 추정치는 완제품 가격 비교에서 제외했다.",
+   "origin": "이룸 원자료"
   },
   {
    "id": "h14",
@@ -531,7 +597,7 @@
    "lat": 41.389,
    "lng": 2.159,
    "use": "연구",
-   "metrics": "가격 미공개 · 2017 공개",
+   "metrics": "TALOS·ARI·TIAGo Pro 문의 · 참고: TIAGo Head(머리 모듈) €7,950~19,900 공식 데이터시트 · 머리 모듈의 가격은 TALOS·ARI·TIAGo 완제품 가격과 별개다. 세 완제품의 판매가는 이번 확인 자료에서 찾지 못했다. · 2017 공개",
    "summary": "연구기관 납품",
    "spec": "연구용 토크제어 이족(TALOS)",
    "ai": "ROS 기반",
@@ -541,10 +607,14 @@
    "usd": null,
    "year": 2017,
    "priceType": "미공개",
-   "priceText": "TALOS·ARI·TIAGo Pro 문의 · 참고: TIAGo Head(머리 모듈) €7,950~19,900 공식 데이터시트",
+   "priceText": "TALOS·ARI·TIAGo Pro 문의 · 참고: TIAGo Head(머리 모듈) €7,950~19,900 공식 데이터시트 · 머리 모듈의 가격은 TALOS·ARI·TIAGo 완제품 가격과 별개다. 세 완제품의 판매가는 이번 확인 자료에서 찾지 못했다.",
    "priceUpd": "2026-11-27",
-   "updated": "2026-11-25",
+   "updated": "2026-11-27",
    "sources": [
+    [
+     "PAL Robotics · TIAGo Head 데이터시트",
+     "https://pal-robotics.com/wp-content/uploads/2024/10/TIAGo-Head-Datasheet-Web-2.pdf"
+    ],
     [
      "업계 자료",
      ""
@@ -553,7 +623,9 @@
      "PAL Robotics — TIAGo Head 데이터시트",
      "https://pal-robotics.com/datasheet/tiago-head"
     ]
-   ]
+   ],
+   "priceReview": "머리 모듈의 가격은 TALOS·ARI·TIAGo 완제품 가격과 별개다. 세 완제품의 판매가는 이번 확인 자료에서 찾지 못했다.",
+   "origin": "이룸 원자료"
   },
   {
    "id": "h15",
@@ -569,19 +641,19 @@
    "lat": 32.1624,
    "lng": 34.8447,
    "use": "물류·산업·가정",
-   "metrics": "1만 대 양산 시 약 $17,000(Globes 보도 추정) · 현재 시제품 단계 (≈ $17,000, 목표가) · 2025 공개",
+   "metrics": "1만 대 양산 시 약 $17,000(Globes 보도 추정) · 현재 시제품 단계 · 2025 공개",
    "summary": "Mobileye가 $9억 인수 합의 발표(2026.1, 2026 Q1 종결 예정), 2026 PoC, 2028 양산 목표",
    "spec": "카메라 전용 인지, 자체 모터",
    "ai": "시뮬레이션 전용 학습(Sim2Real)",
    "customers": "-",
    "launch": "V3 2025 → 2028 양산 목표",
-   "band": "②",
-   "usd": 17000,
+   "band": "",
+   "usd": null,
    "year": 2025,
-   "priceType": "목표가",
+   "priceType": "추정",
    "priceText": "1만 대 양산 시 약 $17,000(Globes 보도 추정) · 현재 시제품 단계",
    "priceUpd": "2026-11-27",
-   "updated": "2026-11-25",
+   "updated": "2026-11-27",
    "sources": [
     [
      "Mobileye 보도자료",
@@ -599,7 +671,8 @@
      "CB Insights — 본사 헤르츨리야",
      "https://www.cbinsights.com/company/mentee-robotics"
     ]
-   ]
+   ],
+   "origin": "이룸 원자료"
   },
   {
    "id": "h16",
@@ -633,7 +706,8 @@
      "Unitree 스토어 보도",
      ""
     ]
-   ]
+   ],
+   "origin": "이룸 원자료"
   },
   {
    "id": "h17",
@@ -671,7 +745,8 @@
      "Caixin",
      ""
     ]
-   ]
+   ],
+   "origin": "이룸 원자료"
   },
   {
    "id": "h18",
@@ -709,7 +784,8 @@
      "Counterpoint",
      ""
     ]
-   ]
+   ],
+   "origin": "이룸 원자료"
   },
   {
    "id": "h19",
@@ -759,7 +835,8 @@
      "AgiBot 공식 스토어 — A2 Lite",
      "https://store.agibot.com/products/a2-lite"
     ]
-   ]
+   ],
+   "origin": "이룸 원자료"
   },
   {
    "id": "h20",
@@ -793,7 +870,8 @@
      "AgiBot 스토어",
      ""
     ]
-   ]
+   ],
+   "origin": "이룸 원자료"
   },
   {
    "id": "h21",
@@ -813,7 +891,7 @@
    "summary": "Longcheer 태블릿 라인 투입, 8시간 2,283작업 무오류",
    "spec": "산업용 바퀴형, 양팔 정밀 로딩",
    "ai": "Genie 모델",
-   "customers": "Longcheer",
+   "customers": "Longcheer · 난창 공장 태블릿 생산라인",
    "launch": "2025.10 현장 시험 → 2026 라인 투입",
    "band": "④",
    "usd": 163800,
@@ -821,8 +899,12 @@
    "priceType": "판매처가",
    "priceText": "$163,799.99 (VAT 포함, 유럽 판매처 OpenELAB) / €164,998.90 · 대여 €899/일부터(보도)",
    "priceUpd": "2026-11-27",
-   "updated": "2026-11-25",
+   "updated": "2026-11-27",
    "sources": [
+    [
+     "AgiBot · 2026.6.29 난창 공장 실증",
+     "https://www.agibot.com/news/newsroom/agibot-concludes-six-day-real-factory-li-83"
+    ],
     [
      "AgiBot 보도자료",
      ""
@@ -835,79 +917,8 @@
      "Forklog — AgiBot 대여 €899/일",
      "https://forklog.com/en/?p=106676"
     ]
-   ]
-  },
-  {
-   "id": "h25",
-   "name": "GR-3",
-   "company": "Fourier",
-   "country": "중국",
-   "city": "상하이",
-   "region": "중국",
-   "type": "이족",
-   "form": "이족",
-   "stage": "예약·주문",
-   "layer": "product",
-   "lat": 31.1889,
-   "lng": 121.4078,
-   "use": "케어·동반",
-   "metrics": "가격 미공개 · 2025 공개",
-   "summary": "판매 문의",
-   "spec": "부드러운 외피 '케어봇'",
-   "ai": "다중 감각 상호작용",
-   "customers": "재활·요양",
-   "launch": "2025.8 공개 → 판매 문의",
-   "band": "",
-   "usd": null,
-   "year": 2025,
-   "priceType": "미공개",
-   "priceText": "공식 가격 없음 · 제3자 표기 $80,000은 미검증",
-   "priceUpd": "2026-11-27",
-   "updated": "2026-11-25",
-   "sources": [
-    [
-     "Fourier",
-     ""
-    ],
-    [
-     "Humanoid.guide — GR-3",
-     "https://humanoid.guide/?p=9963"
-    ]
-   ]
-  },
-  {
-   "id": "h28",
-   "name": "Forerunner K2",
-   "company": "Kepler",
-   "country": "중국",
-   "city": "상하이",
-   "region": "중국",
-   "type": "이족",
-   "form": "이족",
-   "stage": "양산·판매",
-   "layer": "product",
-   "lat": 31.1634,
-   "lng": 121.4993,
-   "use": "물류·제조",
-   "metrics": "¥248,000 (≈ $36,310, 공개가) · 2024 공개",
-   "summary": "2025.9 양산 개시",
-   "spec": "8시간 교대 운용 지향",
-   "ai": "계층형 VLA+",
-   "customers": "-",
-   "launch": "2024.10 공개 → 2025.9 양산",
-   "band": "②",
-   "usd": 36310,
-   "year": 2024,
-   "priceType": "공개가",
-   "priceText": "¥248,000",
-   "priceUpd": "",
-   "updated": "2026-11-25",
-   "sources": [
-    [
-     "Kepler 보도자료",
-     ""
-    ]
-   ]
+   ],
+   "origin": "이룸 원자료"
   },
   {
    "id": "h22",
@@ -949,189 +960,8 @@
      "There's A Robot For That — 구매 가이드",
      "https://theresarobotforthat.com/blog/humanoid-robots-for-sale/"
     ]
-   ]
-  },
-  {
-   "id": "h26",
-   "name": "T800 / PM01",
-   "company": "EngineAI",
-   "country": "중국",
-   "city": "선전",
-   "region": "중국",
-   "type": "이족",
-   "form": "이족",
-   "stage": "생산 착수·실증",
-   "layer": "product",
-   "lat": 22.6036,
-   "lng": 114.0959,
-   "use": "산업·경호·엔터",
-   "metrics": "출시가 ¥180,000(약 $25,000) → 현재 철회 (≈ $26,354, 철회) · 2025 공개",
-   "summary": "첫 생산분 출하(2026.5)",
-   "spec": "관절 최대 토크 450Nm",
-   "ai": "자체 모션 제어",
-   "customers": "-",
-   "launch": "2025.12 공개 → 2026.5 첫 생산",
-   "band": "②",
-   "usd": 26354,
-   "year": 2025,
-   "priceType": "철회",
-   "priceText": "출시가 ¥180,000(약 $25,000) → 현재 철회",
-   "priceUpd": "",
-   "updated": "2026-11-25",
-   "sources": [
-    [
-     "EngineAI",
-     ""
-    ],
-    [
-     "TARFT",
-     ""
-    ]
-   ]
-  },
-  {
-   "id": "h27",
-   "name": "Kuavo 5",
-   "company": "Leju Robotics",
-   "country": "중국",
-   "city": "선전",
-   "region": "중국",
-   "type": "이족",
-   "form": "이족(바퀴 전환)",
-   "stage": "양산·판매",
-   "layer": "product",
-   "lat": 22.6036,
-   "lng": 114.0201,
-   "use": "자동차 제조 파일럿",
-   "metrics": "2025 평균판매가 ¥308,100 (≈ $45,110, 평균가) · 2025 공개",
-   "summary": "H1 2026 출하 5위, ChiNext 상장 신청",
-   "spec": "168cm·55kg, 이족/바퀴(5-W) 전환 모듈형(2025.11 공개)",
-   "ai": "-",
-   "customers": "자동차 공장",
-   "launch": "2025.11 공개 → 2025~ 생산",
-   "band": "②",
-   "usd": 45110,
-   "year": 2025,
-   "priceType": "평균가",
-   "priceText": "2025 평균판매가 ¥308,100",
-   "priceUpd": "",
-   "updated": "2026-11-25",
-   "sources": [
-    [
-     "Leju IPO 공시 보도",
-     ""
-    ]
-   ]
-  },
-  {
-   "id": "h31",
-   "name": "Oli",
-   "company": "LimX Dynamics",
-   "country": "중국",
-   "city": "선전",
-   "region": "중국",
-   "type": "이족",
-   "form": "이족",
-   "stage": "양산·판매",
-   "layer": "product",
-   "lat": 22.543,
-   "lng": 113.9822,
-   "use": "연구·통합 플랫폼",
-   "metrics": "¥158,000(약 $21,800) (≈ $23,133, 공개가) · 2025 공개",
-   "summary": "중국 우선 출시",
-   "spec": "165cm·55kg, 31자유도(말단 제외)",
-   "ai": "-",
-   "customers": "연구기관",
-   "launch": "2025.7 공개 → 2025 중국 출시",
-   "band": "②",
-   "usd": 23133,
-   "year": 2025,
-   "priceType": "공개가",
-   "priceText": "¥158,000(약 $21,800)",
-   "priceUpd": "",
-   "updated": "2026-11-25",
-   "sources": [
-    [
-     "TechNode",
-     ""
-    ]
-   ]
-  },
-  {
-   "id": "h32",
-   "name": "Atom",
-   "company": "Dobot",
-   "country": "중국",
-   "city": "선전",
-   "region": "중국",
-   "type": "이족",
-   "form": "이족",
-   "stage": "양산·판매",
-   "layer": "product",
-   "lat": 22.4824,
-   "lng": 114.0201,
-   "use": "전자 조립",
-   "metrics": "$27,500 (≈ $27,500, 공개가) · 2025 공개",
-   "summary": "판매 중",
-   "spec": "±0.05mm 정밀도, 곧은 무릎 보행",
-   "ai": "1,500 TOPS 온보드, ROM-1 모델",
-   "customers": "-",
-   "launch": "2025.3 공개 → 2025 판매",
-   "band": "②",
-   "usd": 27500,
-   "year": 2025,
-   "priceType": "공개가",
-   "priceText": "$27,500",
-   "priceUpd": "",
-   "updated": "2026-11-25",
-   "sources": [
-    [
-     "heise",
-     ""
-    ],
-    [
-     "RobotLAB",
-     ""
-    ]
-   ]
-  },
-  {
-   "id": "h33",
-   "name": "S1 / T1",
-   "company": "Astribot (Stardust)",
-   "country": "중국",
-   "city": "선전",
-   "region": "중국",
-   "type": "바퀴형",
-   "form": "바퀴형",
-   "stage": "양산·판매",
-   "layer": "product",
-   "lat": 22.4824,
-   "lng": 114.0959,
-   "use": "가정·서비스",
-   "metrics": "T1 ¥89,900 → 제조사 사이트에서 삭제(북미 공개 시 약 $18,000 보도) (≈ $13,163, 철회) · 2026 공개",
-   "summary": "S1 판매",
-   "spec": "텐던 구동",
-   "ai": "-",
-   "customers": "-",
-   "launch": "S1 2024 → T1 2026 → 2026 판매",
-   "band": "②",
-   "usd": 13163,
-   "year": 2026,
-   "priceType": "철회",
-   "priceText": "T1 ¥89,900 → 제조사 사이트에서 삭제(북미 공개 시 약 $18,000 보도)",
-   "priceUpd": "",
-   "updated": "2026-11-25",
-   "sources": [
-    [
-     "China Daily",
-     ""
-    ],
-    [
-     "TARFT",
-     ""
-    ]
-   ]
+   ],
+   "origin": "이룸 원자료"
   },
   {
    "id": "h23",
@@ -1169,7 +999,214 @@
      "The Robot Report",
      ""
     ]
-   ]
+   ],
+   "origin": "이룸 원자료"
+  },
+  {
+   "id": "h24",
+   "name": "IRON (차세대)",
+   "company": "XPeng",
+   "country": "중국",
+   "city": "광저우",
+   "region": "중국",
+   "type": "이족",
+   "form": "이족",
+   "stage": "생산 착수·실증",
+   "layer": "product",
+   "lat": 23.129,
+   "lng": 113.264,
+   "use": "매장·공장",
+   "metrics": "가격 미공개(2026.9 생산 라인 가동 시점에도 미공개) · 11월 25일 발표에는 2027년 상반기 일정이 있으나 판매가는 확인되지 않았다. · 2025 공개",
+   "summary": "광저우에서 2026년 9월 IRON 생산 라인을 가동했다. 11월 25일 발표에 따르면 2027년 1분기 매장 업무 훈련, 2분기 대외 출시가 목표다.",
+   "spec": "약 173cm·70kg, 76자유도(손 21자유도), 유연 격자 외피",
+   "ai": "자체 Turing 칩 3개(2,250 TOPS), 온디바이스 Physical AI",
+   "customers": "XPENG 매장 업무 훈련 예정",
+   "launch": "2026.9 라인 가동 · 2027 Q1 매장 업무 훈련 및 Q2 대외 출시 예정",
+   "band": "",
+   "usd": null,
+   "year": 2025,
+   "priceType": "미공개",
+   "priceText": "가격 미공개(2026.9 생산 라인 가동 시점에도 미공개) · 11월 25일 발표에는 2027년 상반기 일정이 있으나 판매가는 확인되지 않았다.",
+   "priceUpd": "2026-11-27",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "XPENG · 2026.11.25 AI Day IRON 발표",
+     "https://www.xpeng.com/pressroom/news/01a212b0d830a1e838d68a02a2110174"
+    ],
+    [
+     "XPeng 보도자료",
+     ""
+    ],
+    [
+     "Electrek",
+     ""
+    ],
+    [
+     "TechRepublic (2026.9)",
+     "https://www.techrepublic.com/article/news-xpeng-iron-assembly-line-apac-china/"
+    ]
+   ],
+   "priceReview": "11월 25일 발표에는 2027년 상반기 일정이 있으나 판매가는 확인되지 않았다.",
+   "priceReviewDate": "2026-11-27",
+   "origin": "이룸 원자료"
+  },
+  {
+   "id": "h25",
+   "name": "GR-3",
+   "company": "Fourier",
+   "country": "중국",
+   "city": "상하이",
+   "region": "중국",
+   "type": "이족",
+   "form": "이족",
+   "stage": "예약·주문",
+   "layer": "product",
+   "lat": 31.1889,
+   "lng": 121.4078,
+   "use": "케어·동반",
+   "metrics": "Robotix Market 상품 상세 표시가 US$99,870. 판매처 표시 기준이며 배송지·세금·옵션과 제조사 정가는 별도 확인. · 2025 공개",
+   "summary": "판매 문의",
+   "spec": "부드러운 외피 '케어봇'",
+   "ai": "다중 감각 상호작용",
+   "customers": "재활·요양",
+   "launch": "2025.8 공개 → 판매 문의",
+   "band": "③",
+   "usd": 99870,
+   "year": 2025,
+   "priceType": "판매처가",
+   "priceText": "Robotix Market 상품 상세 표시가 US$99,870. 판매처 표시 기준이며 배송지·세금·옵션과 제조사 정가는 별도 확인.",
+   "priceUpd": "2026-11-27",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "Robotix Market · Fourier GR-3 상품 상세, SKU Fourier-GR-3",
+     "https://robotixmarket.com/products/fourier-gr-3-humanoid-robot"
+    ],
+    [
+     "Fourier · GR-3 공식 사양",
+     "https://support.fftai.com/en/gr3/getting-started/general-information"
+    ],
+    [
+     "Fourier",
+     ""
+    ],
+    [
+     "Humanoid.guide — GR-3",
+     "https://humanoid.guide/?p=9963"
+    ]
+   ],
+   "priceReviewDate": "2026-11-27",
+   "origin": "이룸 원자료"
+  },
+  {
+   "id": "h26",
+   "name": "T800 / PM01",
+   "company": "EngineAI",
+   "country": "중국",
+   "city": "선전",
+   "region": "중국",
+   "type": "이족",
+   "form": "이족",
+   "stage": "생산 착수·실증",
+   "layer": "product",
+   "lat": 22.6036,
+   "lng": 114.0959,
+   "use": "산업·경호·엔터",
+   "metrics": "출시가 ¥180,000(약 $25,000) → 현재 철회 · 2025 공개",
+   "summary": "첫 생산분 출하(2026.5)",
+   "spec": "관절 최대 토크 450Nm",
+   "ai": "자체 모션 제어",
+   "customers": "-",
+   "launch": "2025.12 공개 → 2026.5 첫 생산",
+   "band": "",
+   "usd": null,
+   "year": 2025,
+   "priceType": "철회",
+   "priceText": "출시가 ¥180,000(약 $25,000) → 현재 철회",
+   "priceUpd": "",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "EngineAI",
+     ""
+    ],
+    [
+     "TARFT",
+     ""
+    ]
+   ],
+   "origin": "이룸 원자료"
+  },
+  {
+   "id": "h27",
+   "name": "Kuavo 5",
+   "company": "Leju Robotics",
+   "country": "중국",
+   "city": "선전",
+   "region": "중국",
+   "type": "이족",
+   "form": "이족(바퀴 전환)",
+   "stage": "양산·판매",
+   "layer": "product",
+   "lat": 22.6036,
+   "lng": 114.0201,
+   "use": "자동차 제조 파일럿",
+   "metrics": "2025 평균판매가 ¥308,100 (≈ $45,110, 평균가) · 2025 공개",
+   "summary": "H1 2026 출하 5위, ChiNext 상장 신청",
+   "spec": "168cm·55kg, 이족/바퀴(5-W) 전환 모듈형(2025.11 공개)",
+   "ai": "-",
+   "customers": "자동차 공장",
+   "launch": "2025.11 공개 → 2025~ 생산",
+   "band": "②",
+   "usd": 45110,
+   "year": 2025,
+   "priceType": "평균가",
+   "priceText": "2025 평균판매가 ¥308,100",
+   "priceUpd": "",
+   "updated": "2026-11-25",
+   "sources": [
+    [
+     "Leju IPO 공시 보도",
+     ""
+    ]
+   ],
+   "origin": "이룸 원자료"
+  },
+  {
+   "id": "h28",
+   "name": "Forerunner K2",
+   "company": "Kepler",
+   "country": "중국",
+   "city": "상하이",
+   "region": "중국",
+   "type": "이족",
+   "form": "이족",
+   "stage": "양산·판매",
+   "layer": "product",
+   "lat": 31.1634,
+   "lng": 121.4993,
+   "use": "물류·제조",
+   "metrics": "¥248,000 (≈ $36,310, 공개가) · 2024 공개",
+   "summary": "2025.9 양산 개시",
+   "spec": "8시간 교대 운용 지향",
+   "ai": "계층형 VLA+",
+   "customers": "-",
+   "launch": "2024.10 공개 → 2025.9 양산",
+   "band": "②",
+   "usd": 36310,
+   "year": 2024,
+   "priceType": "공개가",
+   "priceText": "¥248,000",
+   "priceUpd": "",
+   "updated": "2026-11-25",
+   "sources": [
+    [
+     "Kepler 보도자료",
+     ""
+    ]
+   ],
+   "origin": "이룸 원자료"
   },
   {
    "id": "h29",
@@ -1203,7 +1240,8 @@
      "업계 보도",
      ""
     ]
-   ]
+   ],
+   "origin": "이룸 원자료"
   },
   {
    "id": "h30",
@@ -1241,49 +1279,121 @@
      "Gasgoo",
      ""
     ]
-   ]
+   ],
+   "origin": "이룸 원자료"
   },
   {
-   "id": "h24",
-   "name": "IRON (차세대)",
-   "company": "XPeng",
+   "id": "h31",
+   "name": "Oli",
+   "company": "LimX Dynamics",
    "country": "중국",
-   "city": "광저우",
+   "city": "선전",
    "region": "중국",
    "type": "이족",
    "form": "이족",
-   "stage": "생산 착수·실증",
+   "stage": "양산·판매",
    "layer": "product",
-   "lat": 23.129,
-   "lng": 113.264,
-   "use": "매장·공장",
-   "metrics": "가격 미공개 · 2025 공개",
-   "summary": "광저우 자동화 라인 가동(2026.9), 2026말 양산·2027 Q1 매장 배치 목표, 로봇 부문 $9억 조달",
-   "spec": "약 173cm·70kg, 76자유도(손 21자유도), 유연 격자 외피",
-   "ai": "자체 Turing 칩 3개(2,250 TOPS), 온디바이스 Physical AI",
-   "customers": "XPeng 매장(계획)",
-   "launch": "초대 2024.11 → 차세대 2025.11 → 2026.9 라인 가동 / 2026말 양산 목표",
-   "band": "",
-   "usd": null,
+   "lat": 22.543,
+   "lng": 113.9822,
+   "use": "연구·통합 플랫폼",
+   "metrics": "¥158,000(약 $21,800) (≈ $23,133, 공개가) · 2025 공개",
+   "summary": "중국 우선 출시",
+   "spec": "165cm·55kg, 31자유도(말단 제외)",
+   "ai": "-",
+   "customers": "연구기관",
+   "launch": "2025.7 공개 → 2025 중국 출시",
+   "band": "②",
+   "usd": 23133,
    "year": 2025,
-   "priceType": "미공개",
-   "priceText": "가격 미공개(2026.9 생산 라인 가동 시점에도 미공개)",
-   "priceUpd": "2026-11-27",
+   "priceType": "공개가",
+   "priceText": "¥158,000(약 $21,800)",
+   "priceUpd": "",
    "updated": "2026-11-25",
    "sources": [
     [
-     "XPeng 보도자료",
+     "TechNode",
      ""
-    ],
-    [
-     "Electrek",
-     ""
-    ],
-    [
-     "TechRepublic (2026.9)",
-     "https://www.techrepublic.com/article/news-xpeng-iron-assembly-line-apac-china/"
     ]
-   ]
+   ],
+   "origin": "이룸 원자료"
+  },
+  {
+   "id": "h32",
+   "name": "Atom",
+   "company": "Dobot",
+   "country": "중국",
+   "city": "선전",
+   "region": "중국",
+   "type": "이족",
+   "form": "이족",
+   "stage": "양산·판매",
+   "layer": "product",
+   "lat": 22.4824,
+   "lng": 114.0201,
+   "use": "전자 조립",
+   "metrics": "$27,500 (≈ $27,500, 공개가) · 2025 공개",
+   "summary": "판매 중",
+   "spec": "±0.05mm 정밀도, 곧은 무릎 보행",
+   "ai": "1,500 TOPS 온보드, ROM-1 모델",
+   "customers": "-",
+   "launch": "2025.3 공개 → 2025 판매",
+   "band": "②",
+   "usd": 27500,
+   "year": 2025,
+   "priceType": "공개가",
+   "priceText": "$27,500",
+   "priceUpd": "",
+   "updated": "2026-11-25",
+   "sources": [
+    [
+     "heise",
+     ""
+    ],
+    [
+     "RobotLAB",
+     ""
+    ]
+   ],
+   "origin": "이룸 원자료"
+  },
+  {
+   "id": "h33",
+   "name": "S1 / T1",
+   "company": "Astribot (Stardust)",
+   "country": "중국",
+   "city": "선전",
+   "region": "중국",
+   "type": "바퀴형",
+   "form": "바퀴형",
+   "stage": "양산·판매",
+   "layer": "product",
+   "lat": 22.4824,
+   "lng": 114.0959,
+   "use": "가정·서비스",
+   "metrics": "T1 ¥89,900 → 제조사 사이트에서 삭제(북미 공개 시 약 $18,000 보도) · 2026 공개",
+   "summary": "S1 판매",
+   "spec": "텐던 구동",
+   "ai": "-",
+   "customers": "-",
+   "launch": "S1 2024 → T1 2026 → 2026 판매",
+   "band": "",
+   "usd": null,
+   "year": 2026,
+   "priceType": "철회",
+   "priceText": "T1 ¥89,900 → 제조사 사이트에서 삭제(북미 공개 시 약 $18,000 보도)",
+   "priceUpd": "",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "China Daily",
+     ""
+    ],
+    [
+     "TARFT",
+     ""
+    ]
+   ],
+   "origin": "이룸 원자료"
   },
   {
    "id": "h34",
@@ -1317,7 +1427,8 @@
      "TARFT",
      ""
     ]
-   ]
+   ],
+   "origin": "이룸 원자료"
   },
   {
    "id": "h35",
@@ -1363,7 +1474,8 @@
      "PR Newswire — $80,000",
      "https://www.prnewswire.com/news-releases/rainbow-robotics-begins-pre-orders-of-bimanual-mobile-manipulator-rb-y1--the-worlds-first-research-platform-for-ai-experts-for-80-000-usd-302139240.html"
     ]
-   ]
+   ],
+   "origin": "이룸 원자료"
   },
   {
    "id": "h36",
@@ -1379,7 +1491,7 @@
    "lat": 37.566,
    "lng": 127.0663,
    "use": "가정(제로 레이버 홈)",
-   "metrics": "가격 미공개 · 2026 공개",
+   "metrics": "가격·출시일 미발표 · 공식 발표에서 판매가를 확인하지 못했다. · 2026 공개",
    "summary": "CES 2026 공개",
    "spec": "머리에 칩셋·카메라·디스플레이, 빨래 개기·식사 준비 시연",
    "ai": "VLM·VLA, ThinQ 가전 연동, AXIUM 액추에이터",
@@ -1389,10 +1501,14 @@
    "usd": null,
    "year": 2026,
    "priceType": "미공개",
-   "priceText": "가격·출시일 미발표",
+   "priceText": "가격·출시일 미발표 · 공식 발표에서 판매가를 확인하지 못했다.",
    "priceUpd": "2026-11-27",
-   "updated": "2026-11-25",
+   "updated": "2026-11-27",
    "sources": [
+    [
+     "LG전자 · CES 2026 CLOiD 공개",
+     "https://www.lg.com/global/newsroom/news/home-appliance-solution/lg-electronics-presents-lg-cloid-home-robot-to-demonstrate-zero-labor-home-at-ces-2026/"
+    ],
     [
      "LG전자 보도자료",
      ""
@@ -1401,7 +1517,54 @@
      "eWeek — LG CLOiD",
      "https://www.eweek.com/news/lg-electronics-cloid-humanoid-robot/"
     ]
-   ]
+   ],
+   "priceReview": "공식 발표에서 판매가를 확인하지 못했다.",
+   "origin": "이룸 원자료"
+  },
+  {
+   "id": "h37",
+   "name": "앨리스 5 (ALICE 5)",
+   "company": "에이로봇",
+   "country": "한국",
+   "city": "안산 · 한양대 ERICA 창업보육센터",
+   "region": "한국",
+   "type": "이족",
+   "form": "이족",
+   "stage": "개발·공개",
+   "layer": "product",
+   "lat": 37.299,
+   "lng": 126.837,
+   "use": "산업·서비스",
+   "metrics": "ALICE 5 완제품 가격 미확인. 5,000만 원은 ALICE 4에 대해 2025년 언급된 목표가. · 2026 공개",
+   "summary": "로보월드 2026 Vanguard 수상 · 경기 안산시 상록구 한양대학로 55. 공식 페이지 본문 405호, 하단 406호로 달라 캠퍼스 대표 좌표로 표시.",
+   "spec": "자체 리니어·큐비드 액추에이터(하체 리니어)",
+   "ai": "풀스택 자체 개발, NVIDIA Isaac·GR00T 활용(CES 2026 키노트 소개)",
+   "customers": "-",
+   "launch": "앨리스 5 2026 (앨리스 4 2024) → 미정",
+   "band": "",
+   "usd": null,
+   "year": 2026,
+   "priceType": "미공개",
+   "priceText": "ALICE 5 완제품 가격 미확인. 5,000만 원은 ALICE 4에 대해 2025년 언급된 목표가.",
+   "priceUpd": "2026-11-27",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "에이로봇 · 찾아오시는 길 및 사이트 하단 주소",
+     "https://www.arobot4all.com/location"
+    ],
+    [
+     "산업일보",
+     ""
+    ],
+    [
+     "머니투데이 via 다음 (2025.1)",
+     "https://v.daum.net/v/20250109070005136"
+    ]
+   ],
+   "locationNote": "경기 안산시 상록구 한양대학로 55. 공식 페이지 본문 405호, 하단 406호로 달라 캠퍼스 대표 좌표로 표시.",
+   "priceReviewDate": "2026-11-27",
+   "origin": "이룸 원자료"
   },
   {
    "id": "h38",
@@ -1417,20 +1580,36 @@
    "lat": 37.6266,
    "lng": 126.9338,
    "use": "연구·작업",
-   "metrics": "AI 워커 €64,800부터(유럽 판매처 Generation Robotics, 세금 포함) · AI 사피엔스 '1,000만 원대' 예고(보도), 최종가 미확인 (≈ $75,816, 판매처가) · 2026 공개",
+   "metrics": "AI 워커 유럽 판매처 표시가 €64,800부터. 차트의 USD 값은 AI 워커 기준. AI 사피엔스 K1은 한국공학대학교 산학협력단 조달 구성 대당 5,940만 원(부가세·규격서 부속품 포함, 2대 총 1억 1,880만 원). 일반 판매 정가는 미확인. · 2026 공개",
    "summary": "2026 로보월드에서 AI 사피엔스 공식 출시(2026.11), AI 워커는 CJ대한통운 물류센터 실증",
    "spec": "핵심 코드 오픈 공개",
    "ai": "오픈소스 생태계",
-   "customers": "CJ대한통운(AI 워커)",
+   "customers": "한국공학대학교 산학협력단(K1 조달). CJ대한통운과 물류 휴머노이드 하드웨어 협업. CJ가 발표한 현장 모델명은 미기재.",
    "launch": "2026 공개 → 2026.11 공식 출시",
    "band": "③",
    "usd": 75816,
    "year": 2026,
    "priceType": "판매처가",
-   "priceText": "AI 워커 €64,800부터(유럽 판매처 Generation Robotics, 세금 포함) · AI 사피엔스 '1,000만 원대' 예고(보도), 최종가 미확인",
+   "priceText": "AI 워커 유럽 판매처 표시가 €64,800부터. 차트의 USD 값은 AI 워커 기준. AI 사피엔스 K1은 한국공학대학교 산학협력단 조달 구성 대당 5,940만 원(부가세·규격서 부속품 포함, 2대 총 1억 1,880만 원). 일반 판매 정가는 미확인.",
    "priceUpd": "2026-11-27",
-   "updated": "2026-11-25",
+   "updated": "2026-11-27",
    "sources": [
+    [
+     "나라장터 개찰·계약 정보 재게시 · 한국공학대학교 산학협력단, R26BK01763266",
+     "https://open.114.ai.kr/procure/tender/R26BK01763266"
+    ],
+    [
+     "나라장터 · 한국공학대학교 전자시담 공고문",
+     "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01763266&bidPbancOrd=000&fileSeq=1&fileType=&prcmBsneSeCd=01"
+    ],
+    [
+     "나라장터 · 구매 규격서 및 부속품 구성",
+     "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01763266&bidPbancOrd=000&fileSeq=2&fileType=&prcmBsneSeCd=01"
+    ],
+    [
+     "CJ대한통운 · 2026.9.3 용인 양지 운영 공정 및 군포 실증",
+     "https://www.cjlogistics.com/ko/newsroom/news/NR_00001386"
+    ],
     [
      "MTN",
      ""
@@ -1443,7 +1622,49 @@
      "재경일보 — AI 사피엔스 가격대",
      "https://news.jkn.co.kr/post/889736"
     ]
-   ]
+   ],
+   "priceEvidence": [
+    {
+     "model": "AI 워커",
+     "category": "판매처가",
+     "currency": "EUR",
+     "amount": 64800,
+     "scope": "유럽 판매처 시작가",
+     "checked": "2026-11-27",
+     "sources": [
+      [
+       "Generation Robotics — AI Worker",
+       "https://www.generationrobots.com/en/404427-robot-semi-humanoide-robotis-ai-worker.html"
+      ]
+     ]
+    },
+    {
+     "model": "AI Sapiens K1",
+     "category": "조달 계약 단가",
+     "currency": "KRW",
+     "amount": 59400000,
+     "quantity": 2,
+     "total": 118800000,
+     "vatIncluded": true,
+     "checked": "2026-11-27",
+     "sources": [
+      [
+       "나라장터 개찰·계약 정보 재게시 · 한국공학대학교 산학협력단, R26BK01763266",
+       "https://open.114.ai.kr/procure/tender/R26BK01763266"
+      ],
+      [
+       "나라장터 · 한국공학대학교 전자시담 공고문",
+       "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01763266&bidPbancOrd=000&fileSeq=1&fileType=&prcmBsneSeCd=01"
+      ],
+      [
+       "나라장터 · 구매 규격서 및 부속품 구성",
+       "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01763266&bidPbancOrd=000&fileSeq=2&fileType=&prcmBsneSeCd=01"
+      ]
+     ]
+    }
+   ],
+   "priceReviewDate": "2026-11-27",
+   "origin": "이룸 원자료"
   },
   {
    "id": "h39",
@@ -1459,7 +1680,7 @@
    "lat": 37.5054,
    "lng": 126.9339,
    "use": "산업 현장",
-   "metrics": "가격 미공개 · 2026 공개",
+   "metrics": "미공개 · 제조사 휴머노이드 페이지에서 EIR 완제품 가격을 확인하지 못했다. · 2026 공개",
    "summary": "CES 2026 전시",
    "spec": "현장 최적화 프레임워크",
    "ai": "피지컬 AI",
@@ -1469,53 +1690,21 @@
    "usd": null,
    "year": 2026,
    "priceType": "미공개",
-   "priceText": "미공개",
-   "priceUpd": "",
-   "updated": "2026-11-25",
+   "priceText": "미공개 · 제조사 휴머노이드 페이지에서 EIR 완제품 가격을 확인하지 못했다.",
+   "priceUpd": "2026-11-27",
+   "updated": "2026-11-27",
    "sources": [
+    [
+     "뉴로메카 · EIR 제품 페이지",
+     "https://www.neuromeka.com/humanoids"
+    ],
     [
      "아이뉴스24",
      ""
     ]
-   ]
-  },
-  {
-   "id": "h37",
-   "name": "앨리스 5 (ALICE 5)",
-   "company": "에이로봇",
-   "country": "한국",
-   "city": "경기 안산(대략)",
-   "region": "한국",
-   "type": "이족",
-   "form": "이족",
-   "stage": "개발·공개",
-   "layer": "product",
-   "lat": 37.322,
-   "lng": 126.831,
-   "use": "산업·서비스",
-   "metrics": "앨리스 4세대 판매가 5,000만 원 목표(2025.1 대표 인터뷰) · 앨리스 5 가격 미공개 (≈ $37,453, 목표가) · 2026 공개",
-   "summary": "로보월드 2026 Vanguard 수상",
-   "spec": "자체 리니어·큐비드 액추에이터(하체 리니어)",
-   "ai": "풀스택 자체 개발, NVIDIA Isaac·GR00T 활용(CES 2026 키노트 소개)",
-   "customers": "-",
-   "launch": "앨리스 5 2026 (앨리스 4 2024) → 미정",
-   "band": "②",
-   "usd": 37453,
-   "year": 2026,
-   "priceType": "목표가",
-   "priceText": "앨리스 4세대 판매가 5,000만 원 목표(2025.1 대표 인터뷰) · 앨리스 5 가격 미공개",
-   "priceUpd": "2026-11-27",
-   "updated": "2026-11-25",
-   "sources": [
-    [
-     "산업일보",
-     ""
-    ],
-    [
-     "머니투데이 via 다음 (2025.1)",
-     "https://v.daum.net/v/20250109070005136"
-    ]
-   ]
+   ],
+   "priceReview": "제조사 휴머노이드 페이지에서 EIR 완제품 가격을 확인하지 못했다.",
+   "origin": "이룸 원자료"
   },
   {
    "id": "h40",
@@ -1531,7 +1720,7 @@
    "lat": 34.69,
    "lng": 135.196,
    "use": "순찰·부품 운반 → 조립",
-   "metrics": "가격 미공개 · 2025 공개",
+   "metrics": "공식 가격 없음 · 제3자 표기 $200,000은 미검증 · 제조사 공식 소개에서 9세대 기체의 판매가를 확인하지 못했다. · 2025 공개",
    "summary": "2030 완전 자율 투입 목표",
    "spec": "180cm·86kg, 41자유도, 팔당 25kg (※ iREX 현장 보도 중 191cm로 적은 기사도 있어 신장은 출처 간 불일치)",
    "ai": "Noetra 피지컬 AI 플랫폼 탑재 예정",
@@ -1541,10 +1730,14 @@
    "usd": null,
    "year": 2025,
    "priceType": "미공개",
-   "priceText": "공식 가격 없음 · 제3자 표기 $200,000은 미검증",
+   "priceText": "공식 가격 없음 · 제3자 표기 $200,000은 미검증 · 제조사 공식 소개에서 9세대 기체의 판매가를 확인하지 못했다.",
    "priceUpd": "2026-11-27",
-   "updated": "2026-11-25",
+   "updated": "2026-11-27",
    "sources": [
+    [
+     "Kawasaki Robotics · Kaleido 9 개발 경과",
+     "https://kawasakirobotics.com/asia-oceania/blog/20260316_kaleido9/"
+    ],
     [
      "Interesting Engineering",
      ""
@@ -1557,7 +1750,1654 @@
      "Origin of Bots — Kaleido 9",
      "https://www.originofbots.com/robot/kaleido-9-kawasaki"
     ]
-   ]
+   ],
+   "priceReview": "제조사 공식 소개에서 9세대 기체의 판매가를 확인하지 못했다.",
+   "origin": "이룸 원자료"
+  },
+  {
+   "id": "h41",
+   "name": "ALLEX",
+   "company": "위로보틱스",
+   "country": "한국",
+   "city": "천안 (첫 공개 시연 거점)",
+   "region": "한국",
+   "type": "기타",
+   "form": "상체형(최초 공개형)",
+   "stage": "개발·공개",
+   "layer": "product",
+   "lat": 36.815,
+   "lng": 127.114,
+   "use": "사람과 접촉하며 수행하는 조작 작업",
+   "metrics": "확인 자료에 가격 없음",
+   "summary": "2025년 8월 상체 시제품을 공개했다.",
+   "spec": "접촉력과 충격에 대응하는 상체와 손을 설계했다.",
+   "ai": "",
+   "customers": "",
+   "launch": "",
+   "band": "",
+   "usd": null,
+   "year": 2025,
+   "priceType": "미확인",
+   "priceText": "확인 자료에 가격 없음",
+   "priceUpd": "",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "위로보틱스 · ALLEX 자료 (www.wirobotics.com)",
+     "https://www.wirobotics.com/media/newsDetail?idx=75&pageType=01"
+    ],
+    [
+     "위로보틱스 · ALLEX 자료 (corp.wirobotics.com)",
+     "https://corp.wirobotics.com/en/product/allex"
+    ]
+   ],
+   "locationNote": "첫 공개 시연 거점 대표 좌표(근사).",
+   "dataOrigin": "이음 지도 41–81번 이관",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "h42",
+   "name": "IGRIS / IGRIS-C",
+   "company": "로브로스",
+   "country": "한국",
+   "city": "서울 (기관·기업 대표 도시)",
+   "region": "한국",
+   "type": "이족",
+   "form": "이족(C형)",
+   "stage": "개발·공개",
+   "layer": "product",
+   "lat": 37.566,
+   "lng": 126.978,
+   "use": "동작 모방과 전신 운동 연구",
+   "metrics": "확인 자료에 가격 없음",
+   "summary": "2025년 KRoC에서 IGRIS 공개. 2026년 7월 C형 전신 제어 시연.",
+   "spec": "C형은 동작 중 무게중심을 조절해 백텀블링과 풍차돌리기를 시연했다.",
+   "ai": "",
+   "customers": "",
+   "launch": "",
+   "band": "",
+   "usd": null,
+   "year": 2025,
+   "priceType": "미확인",
+   "priceText": "확인 자료에 가격 없음",
+   "priceUpd": "",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "로브로스 · IGRIS / IGRIS-C 자료 (www.robros.co.kr)",
+     "https://www.robros.co.kr/ko/news/62a18152-3813-47f5-a346-daccfb95c739"
+    ],
+    [
+     "로브로스 · IGRIS / IGRIS-C 자료 (www.robros.co.kr)",
+     "https://www.robros.co.kr/ko/news/e8e6ab13-469a-4378-814c-cc30b6ec6b0e"
+    ],
+    [
+     "로브로스 · 대표 거점 자료",
+     "https://www.robros.co.kr/ko/contact"
+    ]
+   ],
+   "locationNote": "기관·기업 대표 도시 대표 좌표(근사).",
+   "dataOrigin": "이음 지도 41–81번 이관",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "h43",
+   "name": "Diden Humanoid",
+   "company": "디든로보틱스",
+   "country": "한국",
+   "city": "고양 (로보월드 시연 도시)",
+   "region": "한국",
+   "type": "이족",
+   "form": "전신형",
+   "stage": "개발·공개",
+   "layer": "product",
+   "lat": 37.668,
+   "lng": 126.747,
+   "use": "조선·산업 현장의 운반 및 설비 조작",
+   "metrics": "확인 자료에 가격 없음",
+   "summary": "제조사가 2026 로보월드에서 첫 공개 시연을 발표했다.",
+   "spec": "계단·사다리·좁은 통로를 고려한 산업용 인체형 설계다.",
+   "ai": "",
+   "customers": "",
+   "launch": "",
+   "band": "",
+   "usd": null,
+   "year": 2026,
+   "priceType": "미확인",
+   "priceText": "확인 자료에 가격 없음",
+   "priceUpd": "",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "디든로보틱스 · Diden Humanoid 자료 (www.didenrobotics.com)",
+     "https://www.didenrobotics.com/en/products"
+    ],
+    [
+     "디든로보틱스 · Diden Humanoid 자료 (kr.linkedin.com)",
+     "https://kr.linkedin.com/company/diden-robotics"
+    ]
+   ],
+   "locationNote": "로보월드 시연 도시 대표 좌표(근사).",
+   "dataOrigin": "이음 지도 41–81번 이관",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "h44",
+   "name": "LiKU (리쿠)",
+   "company": "토룩",
+   "country": "한국",
+   "city": "서울 (기관·기업 대표 도시)",
+   "region": "한국",
+   "type": "기타",
+   "form": "소형 소셜형",
+   "stage": "개발·공개",
+   "layer": "product",
+   "lat": 37.56722,
+   "lng": 126.97623,
+   "use": "돌봄·교육·대화",
+   "metrics": "확인 자료에 가격 없음",
+   "summary": "토룩이 교육 및 돌봄 솔루션을 안내한다.",
+   "spec": "얼굴·행동 인식과 음성 대화로 이용자와 상호작용한다.",
+   "ai": "",
+   "customers": "",
+   "launch": "",
+   "band": "",
+   "usd": null,
+   "year": null,
+   "priceType": "미확인",
+   "priceText": "확인 자료에 가격 없음",
+   "priceUpd": "",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "토룩 · LiKU (리쿠) 자료 (www.torooc.com)",
+     "https://www.torooc.com/"
+    ],
+    [
+     "토룩 · LiKU (리쿠) 자료 (www.torooc.com)",
+     "https://www.torooc.com/news/?bmode=view&idx=105606079"
+    ],
+    [
+     "토룩 · 대표 거점 자료",
+     "https://www.torooc.com/"
+    ]
+   ],
+   "locationNote": "기관·기업 대표 도시 대표 좌표(근사).",
+   "dataOrigin": "이음 지도 41–81번 이관",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "h45",
+   "name": "ROBOTIS OP3",
+   "company": "로보티즈",
+   "country": "한국",
+   "city": "서울 (기관·기업 대표 도시)",
+   "region": "한국",
+   "type": "소형 이족",
+   "form": "소형 이족",
+   "stage": "양산·판매",
+   "layer": "product",
+   "lat": 37.56421,
+   "lng": 126.97821,
+   "use": "보행 및 로봇 소프트웨어 연구",
+   "metrics": "미국 공식 스토어 표시가 $13,764.35",
+   "summary": "제조사 매뉴얼과 미국 스토어의 제품 등록을 확인했다.",
+   "spec": "XM-430 액추에이터, Intel NUC와 ROS 기반의 개방형 플랫폼이다.",
+   "ai": "",
+   "customers": "",
+   "launch": "",
+   "band": "②",
+   "usd": 13764.35,
+   "year": null,
+   "priceType": "공개가",
+   "priceText": "미국 공식 스토어 표시가 $13,764.35",
+   "priceUpd": "2026-11-27",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "로보티즈 · ROBOTIS OP3 자료 (docs.robotis.com)",
+     "https://docs.robotis.com/docs/systems/op3/introduction/"
+    ],
+    [
+     "로보티즈 · ROBOTIS OP3 자료 (robotis.us)",
+     "https://robotis.us/products/robotis-op3us"
+    ]
+   ],
+   "locationNote": "기관·기업 대표 도시 대표 좌표(근사).",
+   "dataOrigin": "이음 지도 41–81번 이관",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "h46",
+   "name": "THORMANG3",
+   "company": "로보티즈",
+   "country": "한국",
+   "city": "서울 (기관·기업 대표 도시)",
+   "region": "한국",
+   "type": "이족",
+   "form": "이족",
+   "stage": "개발·공개",
+   "layer": "product",
+   "lat": 37.56743,
+   "lng": 126.97946,
+   "use": "보행·물체 조작·SLAM 연구",
+   "metrics": "확인 자료에 가격 없음",
+   "summary": "제조사가 ROS SDK와 3D CAD를 제공하는 연구 플랫폼이다.",
+   "spec": "137.5cm, 42kg. 힘·토크 센서, 라이다, IMU와 카메라를 탑재했다.",
+   "ai": "",
+   "customers": "",
+   "launch": "",
+   "band": "",
+   "usd": null,
+   "year": null,
+   "priceType": "미확인",
+   "priceText": "확인 자료에 가격 없음",
+   "priceUpd": "",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "로보티즈 · THORMANG3 자료 (en.robotis.com)",
+     "https://en.robotis.com/model/page.php?co_id=prd_thormang3"
+    ]
+   ],
+   "locationNote": "기관·기업 대표 도시 대표 좌표(근사).",
+   "dataOrigin": "이음 지도 41–81번 이관",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "h47",
+   "name": "ROBOTIS MINI",
+   "company": "로보티즈",
+   "country": "한국",
+   "city": "서울 (기관·기업 대표 도시)",
+   "region": "한국",
+   "type": "소형 이족",
+   "form": "소형 이족",
+   "stage": "개발·공개",
+   "layer": "product",
+   "lat": 37.56569,
+   "lng": 126.97564,
+   "use": "교육용 동작 프로그래밍",
+   "metrics": "확인 자료에 가격 없음",
+   "summary": "제조사가 교육용 제품과 프로그래밍 도구를 안내한다.",
+   "spec": "소형 XL-320 서보를 사용한다. R+ Motion으로 동작을 만들고 앱으로 제어할 수 있다.",
+   "ai": "",
+   "customers": "",
+   "launch": "",
+   "band": "",
+   "usd": null,
+   "year": null,
+   "priceType": "미확인",
+   "priceText": "확인 자료에 가격 없음",
+   "priceUpd": "",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "로보티즈 · ROBOTIS MINI 자료 (en.robotis.com)",
+     "https://en.robotis.com/model/page.php?co_id=prd_mini"
+    ]
+   ],
+   "locationNote": "기관·기업 대표 도시 대표 좌표(근사).",
+   "dataOrigin": "이음 지도 41–81번 이관",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "h48",
+   "name": "HUBO (휴보)",
+   "company": "KAIST",
+   "country": "한국",
+   "city": "대전 (기관·기업 대표 도시)",
+   "region": "한국",
+   "type": "이족",
+   "form": "이족",
+   "stage": "역사·레거시",
+   "layer": "product",
+   "lat": 36.373,
+   "lng": 127.362,
+   "use": "이족 보행 및 상체 관절 구동 연구",
+   "metrics": "확인 자료에 가격 없음",
+   "summary": "역사 기종. KAIST가 2004년 12월 개발 결과를 공개했다.",
+   "spec": "KHR-2에서 기계적 강성과 상체 구동 방식을 개선했다.",
+   "ai": "",
+   "customers": "",
+   "launch": "",
+   "band": "",
+   "usd": null,
+   "year": 2004,
+   "priceType": "미확인",
+   "priceText": "확인 자료에 가격 없음",
+   "priceUpd": "",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "KAIST · HUBO (휴보) 자료 (kaist.ac.kr)",
+     "https://kaist.ac.kr/site/news/html/news/?mng_no=353&mode=V"
+    ]
+   ],
+   "locationNote": "기관·기업 대표 도시 대표 좌표(근사).",
+   "dataOrigin": "이음 지도 41–81번 이관",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "h49",
+   "name": "DRC-HUBO",
+   "company": "KAIST",
+   "country": "한국",
+   "city": "대전 (기관·기업 대표 도시)",
+   "region": "한국",
+   "type": "이족",
+   "form": "재난대응형",
+   "stage": "역사·레거시",
+   "layer": "product",
+   "lat": 36.37422,
+   "lng": 127.36023,
+   "use": "재난 환경에서의 이동과 작업",
+   "metrics": "확인 자료에 가격 없음",
+   "summary": "역사 기종. 2015년 DARPA Robotics Challenge 결선 우승.",
+   "spec": "Team KAIST가 재난 대응 과제 수행을 위해 개발한 휴보 계열 기체다.",
+   "ai": "",
+   "customers": "",
+   "launch": "",
+   "band": "",
+   "usd": null,
+   "year": null,
+   "priceType": "미확인",
+   "priceText": "확인 자료에 가격 없음",
+   "priceUpd": "",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "KAIST · DRC-HUBO 자료 (news.kaist.ac.kr)",
+     "https://news.kaist.ac.kr/news/html/news/?mng_no=1730&mode=V"
+    ]
+   ],
+   "locationNote": "기관·기업 대표 도시 대표 좌표(근사).",
+   "dataOrigin": "이음 지도 41–81번 이관",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "h50",
+   "name": "MAHRU / AHRA (마루·아라)",
+   "company": "한국과학기술연구원 (KIST)",
+   "country": "한국",
+   "city": "서울 (기관·기업 대표 도시)",
+   "region": "한국",
+   "type": "이족",
+   "form": "이족",
+   "stage": "역사·레거시",
+   "layer": "product",
+   "lat": 37.56503,
+   "lng": 126.98003,
+   "use": "네트워크 기반 휴머노이드 연구",
+   "metrics": "확인 자료에 가격 없음",
+   "summary": "역사 기종. KIST가 연구 연혁에서 2005년 성과로 기록했다.",
+   "spec": "KIST가 네트워크에 연결해 운용하는 이족 휴머노이드로 개발했다.",
+   "ai": "",
+   "customers": "",
+   "launch": "",
+   "band": "",
+   "usd": null,
+   "year": 2005,
+   "priceType": "미확인",
+   "priceText": "확인 자료에 가격 없음",
+   "priceUpd": "",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "한국과학기술연구원 (KIST) · MAHRU / AHRA (마루·아라) 자료 (kist.re.kr)",
+     "https://kist.re.kr/_attach/kist/old/9/2021112517472542_0.pdf"
+    ]
+   ],
+   "locationNote": "기관·기업 대표 도시 대표 좌표(근사).",
+   "dataOrigin": "이음 지도 41–81번 이관",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "h51",
+   "name": "KAPEX (케이펙스)",
+   "company": "한국과학기술연구원 (KIST)",
+   "country": "한국",
+   "city": "서울 (기관·기업 대표 도시)",
+   "region": "한국",
+   "type": "이족",
+   "form": "전신형",
+   "stage": "개발·공개",
+   "layer": "product",
+   "lat": 37.56774,
+   "lng": 126.97738,
+   "use": "산업 환경에서의 인지·이동·조작 연구",
+   "metrics": "확인 자료에 가격 없음",
+   "summary": "공동개발 사업. 2025년 개발 계획 발표. 산업 실증·상용화는 목표 단계다.",
+   "spec": "KIST와 LG가 촉각 감지, 자율 보행, 비전언어모델 연계를 추진한다.",
+   "ai": "",
+   "customers": "",
+   "launch": "",
+   "band": "",
+   "usd": null,
+   "year": null,
+   "priceType": "미확인",
+   "priceText": "확인 자료에 가격 없음",
+   "priceUpd": "",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "한국과학기술연구원 (KIST) · KAPEX (케이펙스) 자료 (www.lg.co.kr)",
+     "https://www.lg.co.kr/media/release/29899"
+    ],
+    [
+     "한국과학기술연구원 (KIST) · KAPEX (케이펙스) 자료 (www.yna.co.kr)",
+     "https://www.yna.co.kr/view/AKR20250930018500017"
+    ]
+   ],
+   "locationNote": "기관·기업 대표 도시 대표 좌표(근사).",
+   "dataOrigin": "이음 지도 41–81번 이관",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "h52",
+   "name": "TOCABI (토카비)",
+   "company": "서울대학교",
+   "country": "한국",
+   "city": "수원 (광교 연구 거점)",
+   "region": "한국",
+   "type": "이족",
+   "form": "전신형",
+   "stage": "개발·공개",
+   "layer": "product",
+   "lat": 37.294,
+   "lng": 127.047,
+   "use": "재난 구조와 인간 환경에서의 작업 연구",
+   "metrics": "확인 자료에 가격 없음",
+   "summary": "서울대가 CES 2022 공개 사례를 소개했다.",
+   "spec": "서울대 동적로봇시스템연구실이 개발한 휴머노이드다.",
+   "ai": "",
+   "customers": "",
+   "launch": "",
+   "band": "",
+   "usd": null,
+   "year": null,
+   "priceType": "미확인",
+   "priceText": "확인 자료에 가격 없음",
+   "priceUpd": "",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "서울대학교 · TOCABI (토카비) 자료 (people.snu.ac.kr)",
+     "https://people.snu.ac.kr/71/4"
+    ],
+    [
+     "서울대학교 · 대표 거점 자료",
+     "https://webzine-eng.snu.ac.kr/web/vol123/sub0204.html"
+    ]
+   ],
+   "locationNote": "광교 연구 거점 대표 좌표(근사).",
+   "dataOrigin": "이음 지도 41–81번 이관",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "h53",
+   "name": "Huphy (휴피)",
+   "company": "서울대학교",
+   "country": "한국",
+   "city": "서울 (기관·기업 대표 도시)",
+   "region": "한국",
+   "type": "이족",
+   "form": "전신형",
+   "stage": "개발·공개",
+   "layer": "product",
+   "lat": 37.5644,
+   "lng": 126.97689,
+   "use": "학생 연구팀의 휴머노이드 설계·제작",
+   "metrics": "확인 자료에 가격 없음",
+   "summary": "2026년 10월 서울대가 기체와 개발팀을 소개했다.",
+   "spec": "Human Pygmalion 팀이 사람의 체형과 관절 구조를 반영해 직접 제작했다.",
+   "ai": "",
+   "customers": "",
+   "launch": "",
+   "band": "",
+   "usd": null,
+   "year": null,
+   "priceType": "미확인",
+   "priceText": "확인 자료에 가격 없음",
+   "priceUpd": "",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "서울대학교 · Huphy (휴피) 자료 (gsep.snu.ac.kr)",
+     "https://gsep.snu.ac.kr/boards/notice/42079/detail/introduction/news/"
+    ]
+   ],
+   "locationNote": "기관·기업 대표 도시 대표 좌표(근사).",
+   "dataOrigin": "이음 지도 41–81번 이관",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "h54",
+   "name": "Sprout",
+   "company": "Fauna Robotics",
+   "country": "미국",
+   "city": "뉴욕 (기관·기업 대표 도시)",
+   "region": "북미",
+   "type": "소형 이족",
+   "form": "소형 이족",
+   "stage": "양산·판매",
+   "layer": "product",
+   "lat": 40.713,
+   "lng": -74.006,
+   "use": "공유 공간용 로봇 응용 개발",
+   "metrics": "2026년 3월 AP 보도 가격 US$50,000. 제조사 출시 발표에 공개 단가는 없음.",
+   "summary": "2026년 1월 Creator Edition 출하 발표. 초기 이용기관으로 Disney와 UC San Diego 등을 명시했다.",
+   "spec": "보행·무릎 꿇기 등 운동 정책과 위치 추정, 전신 원격조작을 지원한다.",
+   "ai": "",
+   "customers": "",
+   "launch": "",
+   "band": "",
+   "usd": null,
+   "year": 2026,
+   "priceType": "보도가",
+   "priceText": "2026년 3월 AP 보도 가격 US$50,000. 제조사 출시 발표에 공개 단가는 없음.",
+   "priceUpd": "2026-11-27",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "Fauna Robotics · Sprout 자료 (faunarobotics.com)",
+     "https://faunarobotics.com/news/fauna-robotics-launches-sprout-the-easiest-way-to-build-with-humanoids"
+    ],
+    [
+     "AP · 2026.3.24 Fauna Robotics 인수 및 Sprout 가격",
+     "https://apnews.com/article/f51ced4a097b1af56b0b2561cdca8fef"
+    ]
+   ],
+   "locationNote": "기관·기업 대표 도시 대표 좌표(근사).",
+   "dataOrigin": "이음 지도 41–81번 이관",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "h55",
+   "name": "Memo",
+   "company": "Sunday Robotics",
+   "country": "미국",
+   "city": "레드우드시티 (기관·기업 대표 도시)",
+   "region": "북미",
+   "type": "바퀴형",
+   "form": "바퀴형 상체",
+   "stage": "개발·공개",
+   "layer": "product",
+   "lat": 37.486,
+   "lng": -122.232,
+   "use": "가정 내 생활 작업",
+   "metrics": "확인 자료에 가격 없음",
+   "summary": "2025년 11월 공개. 제조사가 가정용 자율 로봇으로 소개한다.",
+   "spec": "바퀴형 베이스와 동작 수집 장갑을 사용해 가정에서 기록한 시범으로 작업을 학습한다.",
+   "ai": "",
+   "customers": "",
+   "launch": "",
+   "band": "",
+   "usd": null,
+   "year": 2025,
+   "priceType": "미확인",
+   "priceText": "확인 자료에 가격 없음",
+   "priceUpd": "",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "Sunday Robotics · Memo 자료 (www.sunday.ai)",
+     "https://www.sunday.ai/"
+    ],
+    [
+     "Sunday Robotics · Memo 자료 (www.globenewswire.com)",
+     "https://www.globenewswire.com/news-release/2025/11/19/3191274/0/en/sunday-launches-memo-the-robot-that-actually-learns-your-home.html"
+    ],
+    [
+     "Sunday Robotics · 대표 거점 자료",
+     "https://www.linkedin.com/company/sundayrobotics"
+    ]
+   ],
+   "locationNote": "기관·기업 대표 도시 대표 좌표(근사).",
+   "dataOrigin": "이음 지도 41–81번 이관",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "h56",
+   "name": "Berkeley Humanoid Lite",
+   "company": "UC Berkeley",
+   "country": "미국",
+   "city": "버클리 (기관·기업 대표 도시)",
+   "region": "북미",
+   "type": "이족",
+   "form": "이족",
+   "stage": "개발·공개",
+   "layer": "product",
+   "lat": 37.872,
+   "lng": -122.259,
+   "use": "저비용 공개형 휴머노이드 연구",
+   "metrics": "미국 기준 하드웨어 부품비 $5,000 미만",
+   "summary": "2025년 대학 연구진이 설계를 공개했다. 부품비는 완제품 판매가와 구별한다.",
+   "spec": "데스크톱 3D 프린터로 부품을 제작할 수 있다. 미국 기준 하드웨어 원가가 5,000달러 미만이다.",
+   "ai": "",
+   "customers": "",
+   "launch": "",
+   "band": "",
+   "usd": null,
+   "year": 2025,
+   "priceType": "제작비",
+   "priceText": "미국 기준 하드웨어 부품비 $5,000 미만",
+   "priceUpd": "2026-11-27",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "UC Berkeley · Berkeley Humanoid Lite 자료 (www2.eecs.berkeley.edu)",
+     "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2025/EECS-2025-207.html"
+    ]
+   ],
+   "locationNote": "기관·기업 대표 도시 대표 좌표(근사).",
+   "dataOrigin": "이음 지도 41–81번 이관",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "h57",
+   "name": "ARTEMIS",
+   "company": "UCLA",
+   "country": "미국",
+   "city": "로스앤젤레스 (기관·기업 대표 도시)",
+   "region": "북미",
+   "type": "이족",
+   "form": "이족",
+   "stage": "개발·공개",
+   "layer": "product",
+   "lat": 34.069,
+   "lng": -118.445,
+   "use": "동적 보행과 로봇 축구 연구",
+   "metrics": "확인 자료에 가격 없음",
+   "summary": "2023년 UCLA가 연구 플랫폼을 공개했다.",
+   "spec": "RoMeLa가 근육과 비슷한 기계적 응답을 내도록 액추에이터를 설계했다.",
+   "ai": "",
+   "customers": "",
+   "launch": "",
+   "band": "",
+   "usd": null,
+   "year": 2023,
+   "priceType": "미확인",
+   "priceText": "확인 자료에 가격 없음",
+   "priceUpd": "",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "UCLA · ARTEMIS 자료 (newsroom.ucla.edu)",
+     "https://newsroom.ucla.edu/releases/artemis-ucla-humanoid-robot-ready-for-action"
+    ]
+   ],
+   "locationNote": "기관·기업 대표 도시 대표 좌표(근사).",
+   "dataOrigin": "이음 지도 41–81번 이관",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "h58",
+   "name": "Valkyrie (R5)",
+   "company": "NASA",
+   "country": "미국",
+   "city": "휴스턴 (기관·기업 대표 도시)",
+   "region": "북미",
+   "type": "이족",
+   "form": "이족",
+   "stage": "개발·공개",
+   "layer": "product",
+   "lat": 29.559,
+   "lng": -95.091,
+   "use": "손상된 인공 환경에서의 작업 연구",
+   "metrics": "확인 자료에 가격 없음",
+   "summary": "2013년 DRC 예선을 위해 개발한 연구 기체다.",
+   "spec": "존슨우주센터가 설계한 전동식 전신 휴머노이드다.",
+   "ai": "",
+   "customers": "",
+   "launch": "",
+   "band": "",
+   "usd": null,
+   "year": 2013,
+   "priceType": "미확인",
+   "priceText": "확인 자료에 가격 없음",
+   "priceUpd": "",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "NASA · Valkyrie (R5) 자료 (www.nasa.gov)",
+     "https://www.nasa.gov/technology/r5/"
+    ]
+   ],
+   "locationNote": "기관·기업 대표 도시 대표 좌표(근사).",
+   "dataOrigin": "이음 지도 41–81번 이관",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "h59",
+   "name": "H1",
+   "company": "Unitree",
+   "country": "중국",
+   "city": "항저우 (기관·기업 대표 도시)",
+   "region": "중국",
+   "type": "이족",
+   "form": "이족",
+   "stage": "양산·판매",
+   "layer": "product",
+   "lat": 30.274,
+   "lng": 120.155,
+   "use": "범용 보행·동작 개발",
+   "metrics": "미국 달러 표시가 $90,000 · 실구매가는 별도 문의",
+   "summary": "2023년 공개. 제조사 스토어에서 실거래 가격을 별도 문의하도록 안내한다.",
+   "spec": "전동식 전신 플랫폼으로 주위의 깊이 정보를 감지한다.",
+   "ai": "",
+   "customers": "",
+   "launch": "",
+   "band": "",
+   "usd": null,
+   "year": 2023,
+   "priceType": "스토어 참고가",
+   "priceText": "미국 달러 표시가 $90,000 · 실구매가는 별도 문의",
+   "priceUpd": "2026-11-27",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "Unitree · H1 자료 (www.unitree.com)",
+     "https://www.unitree.com/operate/h1/"
+    ],
+    [
+     "Unitree · H1 자료 (shop.unitree.com)",
+     "https://shop.unitree.com/zh/products/unitree-h1"
+    ]
+   ],
+   "locationNote": "기관·기업 대표 도시 대표 좌표(근사).",
+   "dataOrigin": "이음 지도 41–81번 이관",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "h60",
+   "name": "X1 (Lingxi)",
+   "company": "AgiBot (즈위안)",
+   "country": "중국",
+   "city": "상하이 (기관·기업 대표 도시)",
+   "region": "중국",
+   "type": "이족",
+   "form": "이족",
+   "stage": "개발·공개",
+   "layer": "product",
+   "lat": 31.23,
+   "lng": 121.474,
+   "use": "오픈소스 하드웨어·정책 연구",
+   "metrics": "확인 자료에 가격 없음",
+   "summary": "2024년 10월 제조사 개발 가이드 공개.",
+   "spec": "본체 29개 관절과 그리퍼 2개. 부품표·CAD·추론 코드를 공개했다.",
+   "ai": "",
+   "customers": "",
+   "launch": "",
+   "band": "",
+   "usd": null,
+   "year": 2024,
+   "priceType": "미확인",
+   "priceText": "확인 자료에 가격 없음",
+   "priceUpd": "",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "AgiBot (즈위안) · X1 (Lingxi) 자료 (www.agibot.com)",
+     "https://www.agibot.com/DOCS/OS/X1-PDG"
+    ]
+   ],
+   "locationNote": "기관·기업 대표 도시 대표 좌표(근사).",
+   "dataOrigin": "이음 지도 41–81번 이관",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "h61",
+   "name": "GR-1",
+   "company": "Fourier",
+   "country": "중국",
+   "city": "상하이 (기관·기업 대표 도시)",
+   "region": "중국",
+   "type": "이족",
+   "form": "이족",
+   "stage": "개발·공개",
+   "layer": "product",
+   "lat": 31.23122,
+   "lng": 121.47223,
+   "use": "전신 운동 제어 연구",
+   "metrics": "확인 자료에 가격 없음",
+   "summary": "제조사는 2023년 출시 기종으로 기록한다.",
+   "spec": "구성에 따라 최대 44자유도, 최대 관절 피크 토크 230N·m이다.",
+   "ai": "",
+   "customers": "",
+   "launch": "",
+   "band": "",
+   "usd": null,
+   "year": 2023,
+   "priceType": "미확인",
+   "priceText": "확인 자료에 가격 없음",
+   "priceUpd": "",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "Fourier · GR-1 자료 (support-old.fftai.com)",
+     "https://support-old.fftai.com/en/docs/GR-X-Humanoid-Robot/GR1/GR-1_Introduction/"
+    ],
+    [
+     "Fourier · GR-1 자료 (www.linkedin.com)",
+     "https://www.linkedin.com/company/fourier-intelligence-robotics/"
+    ]
+   ],
+   "locationNote": "기관·기업 대표 도시 대표 좌표(근사).",
+   "dataOrigin": "이음 지도 41–81번 이관",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "h62",
+   "name": "DR02",
+   "company": "DEEP Robotics",
+   "country": "중국",
+   "city": "항저우 (기관·기업 대표 도시)",
+   "region": "중국",
+   "type": "이족",
+   "form": "이족",
+   "stage": "개발·공개",
+   "layer": "product",
+   "lat": 30.27522,
+   "lng": 120.15323,
+   "use": "실외 및 산업 작업",
+   "metrics": "확인 자료에 가격 없음",
+   "summary": "2025년 10월 출시 발표 및 공식 시연 영상 공개.",
+   "spec": "제조사가 날씨 변화에 대응하는 산업용 전신 로봇으로 소개한다.",
+   "ai": "",
+   "customers": "",
+   "launch": "",
+   "band": "",
+   "usd": null,
+   "year": 2025,
+   "priceType": "미확인",
+   "priceText": "확인 자료에 가격 없음",
+   "priceUpd": "",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "DEEP Robotics · DR02 자료 (www.youtube.com)",
+     "https://www.youtube.com/watch?v=e0cIZgkTn4M"
+    ],
+    [
+     "DEEP Robotics · DR02 자료 (www.newswire.co.kr)",
+     "https://www.newswire.co.kr/newsRead.php?no=1020302"
+    ]
+   ],
+   "locationNote": "기관·기업 대표 도시 대표 좌표(근사).",
+   "dataOrigin": "이음 지도 41–81번 이관",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "h63",
+   "name": "MagicBot Gen1",
+   "company": "MagicLab",
+   "country": "중국",
+   "city": "쑤저우 (기관·기업 대표 도시)",
+   "region": "중국",
+   "type": "이족",
+   "form": "전신형",
+   "stage": "개발·공개",
+   "layer": "product",
+   "lat": 31.299,
+   "lng": 120.585,
+   "use": "다중 로봇 협업과 서비스 시연",
+   "metrics": "확인 자료에 가격 없음",
+   "summary": "제조사가 2026년 춘제 행사에서 생활 보조 시연을 소개했다.",
+   "spec": "여러 로봇이 함께 움직이는 협업 시나리오를 시연했다.",
+   "ai": "",
+   "customers": "",
+   "launch": "",
+   "band": "",
+   "usd": null,
+   "year": null,
+   "priceType": "미확인",
+   "priceText": "확인 자료에 가격 없음",
+   "priceUpd": "",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "MagicLab · MagicBot Gen1 자료 (www.magiclab.top)",
+     "https://www.magiclab.top/en/sf"
+    ],
+    [
+     "MagicLab · 대표 거점 자료",
+     "https://www.magiclabglobal.com/"
+    ]
+   ],
+   "locationNote": "기관·기업 대표 도시 대표 좌표(근사).",
+   "dataOrigin": "이음 지도 41–81번 이관",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "h64",
+   "name": "MagicBot Z1",
+   "company": "MagicLab",
+   "country": "중국",
+   "city": "쑤저우 (기관·기업 대표 도시)",
+   "region": "중국",
+   "type": "이족",
+   "form": "이족",
+   "stage": "개발·공개",
+   "layer": "product",
+   "lat": 31.30022,
+   "lng": 120.58323,
+   "use": "동작 제어와 공연",
+   "metrics": "확인 자료에 가격 없음",
+   "summary": "제조사가 2026년 춘제 무대 시연과 SDK를 안내한다.",
+   "spec": "전동식 구동계를 이용해 백플립과 춤 동작을 수행한다.",
+   "ai": "",
+   "customers": "",
+   "launch": "",
+   "band": "",
+   "usd": null,
+   "year": null,
+   "priceType": "미확인",
+   "priceText": "확인 자료에 가격 없음",
+   "priceUpd": "",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "MagicLab · MagicBot Z1 자료 (www.magiclab.top)",
+     "https://www.magiclab.top/en/sf"
+    ],
+    [
+     "MagicLab · 대표 거점 자료",
+     "https://www.magiclabglobal.com/"
+    ]
+   ],
+   "locationNote": "기관·기업 대표 도시 대표 좌표(근사).",
+   "dataOrigin": "이음 지도 41–81번 이관",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "h65",
+   "name": "SE01",
+   "company": "EngineAI",
+   "country": "중국",
+   "city": "선전 (기관·기업 대표 도시)",
+   "region": "중국",
+   "type": "이족",
+   "form": "이족",
+   "stage": "개발·공개",
+   "layer": "product",
+   "lat": 22.543,
+   "lng": 114.058,
+   "use": "범용 보행 및 동작 연구",
+   "metrics": "확인 자료에 가격 없음",
+   "summary": "제조사가 2024년 출시한 전신 플랫폼으로 소개한다.",
+   "spec": "키 170cm로, 사람과 유사한 보행을 목표로 설계했다.",
+   "ai": "",
+   "customers": "",
+   "launch": "",
+   "band": "",
+   "usd": null,
+   "year": 2024,
+   "priceType": "미확인",
+   "priceText": "확인 자료에 가격 없음",
+   "priceUpd": "",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "EngineAI · SE01 자료 (en.engineai.com.cn)",
+     "https://en.engineai.com.cn/"
+    ],
+    [
+     "EngineAI · SE01 자료 (en.engineai.com.cn)",
+     "https://en.engineai.com.cn/about-process-jso1.html"
+    ]
+   ],
+   "locationNote": "기관·기업 대표 도시 대표 좌표(근사).",
+   "dataOrigin": "이음 지도 41–81번 이관",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "h66",
+   "name": "STAR1",
+   "company": "RobotEra",
+   "country": "중국",
+   "city": "베이징 (기관·기업 대표 도시)",
+   "region": "중국",
+   "type": "이족",
+   "form": "이족",
+   "stage": "개발·공개",
+   "layer": "product",
+   "lat": 39.904,
+   "lng": 116.407,
+   "use": "보행·조작 및 모방학습 연구",
+   "metrics": "확인 자료에 가격 없음",
+   "summary": "제조사가 실외 주행 및 전신 제어 성능을 자료로 공개했다.",
+   "spec": "제조사 사양 기준 55자유도. 손가락 촉각 센서와 Orin 연산 장치를 탑재했다.",
+   "ai": "",
+   "customers": "",
+   "launch": "",
+   "band": "",
+   "usd": null,
+   "year": null,
+   "priceType": "미확인",
+   "priceText": "확인 자료에 가격 없음",
+   "priceUpd": "",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "RobotEra · STAR1 자료 (www.robotera.com)",
+     "https://www.robotera.com/upload/goods/20241208/f56791f6bd7fdd069e2c8552f4d3aeed.pdf"
+    ]
+   ],
+   "locationNote": "기관·기업 대표 도시 대표 좌표(근사).",
+   "dataOrigin": "이음 지도 41–81번 이관",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "h67",
+   "name": "Tiangong (톈궁)",
+   "company": "베이징 체화지능로봇혁신센터",
+   "country": "중국",
+   "city": "베이징 (기관·기업 대표 도시)",
+   "region": "중국",
+   "type": "이족",
+   "form": "이족",
+   "stage": "개발·공개",
+   "layer": "product",
+   "lat": 39.90522,
+   "lng": 116.40523,
+   "use": "전동식 달리기와 보행 연구",
+   "metrics": "확인 자료에 가격 없음",
+   "summary": "2024년 4월 공개, 같은 해 11월 오픈소스 계획 발표.",
+   "spec": "전신 전기 구동과 확장 가능한 구조를 갖춘 플랫폼이다.",
+   "ai": "",
+   "customers": "",
+   "launch": "",
+   "band": "",
+   "usd": null,
+   "year": 2024,
+   "priceType": "미확인",
+   "priceText": "확인 자료에 가격 없음",
+   "priceUpd": "",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "베이징 체화지능로봇혁신센터 · Tiangong (톈궁) 자료 (english.www.gov.cn)",
+     "https://english.www.gov.cn/news/202404/29/content_WS662f6680c6d0868f4e8e6922.html"
+    ],
+    [
+     "베이징 체화지능로봇혁신센터 · Tiangong (톈궁) 자료 (english.www.gov.cn)",
+     "https://english.www.gov.cn/english.www.gov.cn/news/202411/13/content_WS673406e2c6d0868f4e8ece33.html"
+    ]
+   ],
+   "locationNote": "기관·기업 대표 도시 대표 좌표(근사).",
+   "dataOrigin": "이음 지도 41–81번 이관",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "h68",
+   "name": "Sophia",
+   "company": "Hanson Robotics (홍콩)",
+   "country": "중국",
+   "city": "홍콩 (기관·기업 대표 도시)",
+   "region": "중국",
+   "type": "기타",
+   "form": "인간형 소셜 로봇",
+   "stage": "개발·공개",
+   "layer": "product",
+   "lat": 22.319,
+   "lng": 114.169,
+   "use": "대화·표정 기반 상호작용",
+   "metrics": "확인 자료에 가격 없음",
+   "summary": "홍콩 기반 제조사의 연구·맞춤형 플랫폼이다.",
+   "spec": "자연어 처리, 컴퓨터 비전, 얼굴 표정 구동을 결합했다.",
+   "ai": "",
+   "customers": "",
+   "launch": "",
+   "band": "",
+   "usd": null,
+   "year": 2016,
+   "priceType": "미확인",
+   "priceText": "확인 자료에 가격 없음",
+   "priceUpd": "",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "Hanson Robotics (홍콩) · Sophia 자료 (hansonrobotics.com)",
+     "https://hansonrobotics.com/sophia/"
+    ],
+    [
+     "Hanson Robotics (홍콩) · Sophia 자료 (www.hansonrobotics.com)",
+     "https://www.hansonrobotics.com/about/"
+    ]
+   ],
+   "locationNote": "기관·기업 대표 도시 대표 좌표(근사).",
+   "dataOrigin": "이음 지도 41–81번 이관",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "h69",
+   "name": "ASIMO",
+   "company": "Honda",
+   "country": "일본",
+   "city": "도쿄 (공개 시연 도시)",
+   "region": "일본",
+   "type": "이족",
+   "form": "이족",
+   "stage": "역사·레거시",
+   "layer": "product",
+   "lat": 35.676,
+   "lng": 139.65,
+   "use": "인간형 보행 기술 연구",
+   "metrics": "확인 자료에 가격 없음",
+   "summary": "역사 기종. 2000년 11월 도쿄에서 공개 시연했다.",
+   "spec": "소형 경량 구조에 혼다의 이족 보행 기술을 적용했다.",
+   "ai": "",
+   "customers": "",
+   "launch": "",
+   "band": "",
+   "usd": null,
+   "year": 2000,
+   "priceType": "미확인",
+   "priceText": "확인 자료에 가격 없음",
+   "priceUpd": "",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "Honda · ASIMO 자료 (global.honda)",
+     "https://global.honda/en/newsroom/news/2000/c001120b-eng.html"
+    ]
+   ],
+   "locationNote": "공개 시연 도시 대표 좌표(근사).",
+   "dataOrigin": "이음 지도 41–81번 이관",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "h70",
+   "name": "T-HR3",
+   "company": "Toyota",
+   "country": "일본",
+   "city": "도요타 (기관·기업 대표 도시)",
+   "region": "일본",
+   "type": "이족",
+   "form": "이족",
+   "stage": "개발·공개",
+   "layer": "product",
+   "lat": 35.083,
+   "lng": 137.156,
+   "use": "인간 동작의 원격 재현",
+   "metrics": "확인 자료에 가격 없음",
+   "summary": "2017년 11월 3세대 연구 플랫폼 공개.",
+   "spec": "마스터 조작 장비와 토크 서보 모듈로 사용자의 움직임을 로봇에 전달한다.",
+   "ai": "",
+   "customers": "",
+   "launch": "",
+   "band": "",
+   "usd": null,
+   "year": 2017,
+   "priceType": "미확인",
+   "priceText": "확인 자료에 가격 없음",
+   "priceUpd": "",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "Toyota · T-HR3 자료 (global.toyota)",
+     "https://global.toyota/en/detail/19666346/"
+    ]
+   ],
+   "locationNote": "기관·기업 대표 도시 대표 좌표(근사).",
+   "dataOrigin": "이음 지도 41–81번 이관",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "h71",
+   "name": "HRP-5P",
+   "company": "일본 산업기술종합연구소 (AIST)",
+   "country": "일본",
+   "city": "쓰쿠바 (기관·기업 대표 도시)",
+   "region": "일본",
+   "type": "이족",
+   "form": "이족",
+   "stage": "개발·공개",
+   "layer": "product",
+   "lat": 36.084,
+   "lng": 140.076,
+   "use": "건설 작업 자동화 연구",
+   "metrics": "확인 자료에 가격 없음",
+   "summary": "2018년 9월 연구 성과 발표.",
+   "spec": "중량물을 취급할 수 있는 신체 구조와 자율 작업 기능을 결합한 시제품이다.",
+   "ai": "",
+   "customers": "",
+   "launch": "",
+   "band": "",
+   "usd": null,
+   "year": 2018,
+   "priceType": "미확인",
+   "priceText": "확인 자료에 가격 없음",
+   "priceUpd": "",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "일본 산업기술종합연구소 (AIST) · HRP-5P 자료 (www.aist.go.jp)",
+     "https://www.aist.go.jp/aist_j/press_release/pr2018/pr20180927/pr20180927.html"
+    ]
+   ],
+   "locationNote": "기관·기업 대표 도시 대표 좌표(근사).",
+   "dataOrigin": "이음 지도 41–81번 이관",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "h72",
+   "name": "Pepper",
+   "company": "SoftBank",
+   "country": "일본",
+   "city": "도쿄 (기관·기업 대표 도시)",
+   "region": "일본",
+   "type": "바퀴형",
+   "form": "바퀴형 상체",
+   "stage": "역사·레거시",
+   "layer": "product",
+   "lat": 35.67722,
+   "lng": 139.64823,
+   "use": "고객 접점의 대화·안내",
+   "metrics": "2015년 일본 출시 당시 본체 ¥198,000. 서비스 요금 별도. 현재가 비교에서 제외.",
+   "summary": "2014년 공개, 2015년 일본 판매 개시. 일본에 한 번만 집계한다.",
+   "spec": "키 121cm. 프랑스 Aldebaran과 공동 개발한 소셜 휴머노이드다.",
+   "ai": "",
+   "customers": "",
+   "launch": "",
+   "band": "",
+   "usd": null,
+   "year": 2014,
+   "priceType": "과거 출시가",
+   "priceText": "2015년 일본 출시 당시 본체 ¥198,000. 서비스 요금 별도. 현재가 비교에서 제외.",
+   "priceUpd": "2026-11-27",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "SoftBank · Pepper 자료 (www.softbank.jp)",
+     "https://www.softbank.jp/robot/"
+    ],
+    [
+     "SoftBank · Pepper 자료 (www.softbank.jp)",
+     "https://www.softbank.jp/en/corp/aboutus/profile/history/"
+    ],
+    [
+     "SoftBank · Pepper 자료 (www.softbank.jp)",
+     "https://www.softbank.jp/corp/group/sbm/news/press/2015/20150618_01/"
+    ],
+    [
+     "SoftBank · 2015.6.18 판매 개시 자료",
+     "https://www.softbank.jp/en/corp/group/sbm/news/press/2015/20150618_01/"
+    ]
+   ],
+   "locationNote": "기관·기업 대표 도시 대표 좌표(근사).",
+   "dataOrigin": "이음 지도 41–81번 이관",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "h73",
+   "name": "cinnamon 1",
+   "company": "Donut Robotics",
+   "country": "일본",
+   "city": "도쿄 (기관·기업 대표 도시)",
+   "region": "일본",
+   "type": "이족",
+   "form": "이족",
+   "stage": "개발·공개",
+   "layer": "product",
+   "lat": 35.67421,
+   "lng": 139.65021,
+   "use": "공장·건설 현장 작업",
+   "metrics": "확인 자료에 가격 없음",
+   "summary": "제조사가 기업 도입을 발표했다. cinnamon guide와 별도 모델이다.",
+   "spec": "약 170cm, 70kg. 비전언어모델과 손짓 명령을 지원한다.",
+   "ai": "",
+   "customers": "",
+   "launch": "",
+   "band": "",
+   "usd": null,
+   "year": null,
+   "priceType": "미확인",
+   "priceText": "확인 자료에 가격 없음",
+   "priceUpd": "",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "Donut Robotics · cinnamon 1 자료 (www.donutrobotics.com)",
+     "https://www.donutrobotics.com/en/blank-2"
+    ],
+    [
+     "Donut Robotics · 대표 거점 자료",
+     "https://www.donutrobotics.com/en/contactus"
+    ]
+   ],
+   "locationNote": "기관·기업 대표 도시 대표 좌표(근사).",
+   "dataOrigin": "이음 지도 41–81번 이관",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "h74",
+   "name": "Reachy 2",
+   "company": "Pollen Robotics",
+   "country": "프랑스",
+   "city": "보르도 (기관·기업 대표 도시)",
+   "region": "유럽·중동",
+   "type": "기타",
+   "form": "모듈형 상체",
+   "stage": "개발·공개",
+   "layer": "product",
+   "lat": 44.838,
+   "lng": -0.579,
+   "use": "체화지능과 원격 조작 연구",
+   "metrics": "확인 자료에 가격 없음",
+   "summary": "2024년 제품 사양서 및 개발 문서 공개.",
+   "spec": "양팔 구성 사양을 공개했으며 VR 원격조작과 Gazebo 시뮬레이션을 지원한다.",
+   "ai": "",
+   "customers": "",
+   "launch": "",
+   "band": "",
+   "usd": null,
+   "year": 2024,
+   "priceType": "미확인",
+   "priceText": "확인 자료에 가격 없음",
+   "priceUpd": "",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "Pollen Robotics · Reachy 2 자료 (www.pollen-robotics.com)",
+     "https://www.pollen-robotics.com/wp-content/uploads/2024/10/Reachy2-Dual-arms-Datasheet.pdf"
+    ],
+    [
+     "Pollen Robotics · Reachy 2 자료 (huggingface.co)",
+     "https://huggingface.co/docs/lerobot/reachy2"
+    ]
+   ],
+   "locationNote": "기관·기업 대표 도시 대표 좌표(근사).",
+   "dataOrigin": "이음 지도 41–81번 이관",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "h75",
+   "name": "NAO V6",
+   "company": "Aldebaran",
+   "country": "프랑스",
+   "city": "파리 (기관·기업 대표 도시)",
+   "region": "유럽·중동",
+   "type": "소형 이족",
+   "form": "소형 이족",
+   "stage": "개발·공개",
+   "layer": "product",
+   "lat": 48.857,
+   "lng": 2.352,
+   "use": "교육·로봇 축구·상호작용 연구",
+   "metrics": "확인 자료에 가격 없음",
+   "summary": "제조사 프레스킷과 RoboCup 팀의 V6 기체 사양을 확인했다.",
+   "spec": "25자유도의 소형 전신 플랫폼이다.",
+   "ai": "",
+   "customers": "",
+   "launch": "",
+   "band": "",
+   "usd": null,
+   "year": null,
+   "priceType": "미확인",
+   "priceText": "확인 자료에 가격 없음",
+   "priceUpd": "",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "Aldebaran · NAO V6 자료 (www.aldebaran.com)",
+     "https://www.aldebaran.com/sites/default/files/press-kit/NAO-press-kit-EN-09.2022.pdf"
+    ],
+    [
+     "Aldebaran · NAO V6 자료 (hsl.robocup.org)",
+     "https://hsl.robocup.org/wp-content/uploads/2026/03/small_Berlin_United-specs-697e8f947d1db.pdf"
+    ]
+   ],
+   "locationNote": "기관·기업 대표 도시 대표 좌표(근사).",
+   "dataOrigin": "이음 지도 41–81번 이관",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "h76",
+   "name": "iCub",
+   "company": "이탈리아기술원 (IIT)",
+   "country": "이탈리아",
+   "city": "제노바 (기관·기업 대표 도시)",
+   "region": "유럽·중동",
+   "type": "이족",
+   "form": "이족",
+   "stage": "개발·공개",
+   "layer": "product",
+   "lat": 44.405,
+   "lng": 8.946,
+   "use": "인지 발달과 인간·로봇 상호작용 연구",
+   "metrics": "확인 자료에 가격 없음",
+   "summary": "IIT가 하드웨어·소프트웨어와 연구 활동을 공개한다.",
+   "spec": "어린이 체형의 연구 플랫폼으로 전신 제어, 촉각·시각, 손 조작을 연구한다.",
+   "ai": "",
+   "customers": "",
+   "launch": "",
+   "band": "",
+   "usd": null,
+   "year": null,
+   "priceType": "미확인",
+   "priceText": "확인 자료에 가격 없음",
+   "priceUpd": "",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "이탈리아기술원 (IIT) · iCub 자료 (icub.iit.it)",
+     "https://icub.iit.it/about-us/what-we-do"
+    ],
+    [
+     "이탈리아기술원 (IIT) · iCub 자료 (icub.iit.it)",
+     "https://icub.iit.it/about-us/who-we-are"
+    ]
+   ],
+   "locationNote": "기관·기업 대표 도시 대표 좌표(근사).",
+   "dataOrigin": "이음 지도 41–81번 이관",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "h77",
+   "name": "ergoCub",
+   "company": "이탈리아기술원 (IIT)",
+   "country": "이탈리아",
+   "city": "제노바 (기관·기업 대표 도시)",
+   "region": "유럽·중동",
+   "type": "이족",
+   "form": "이족",
+   "stage": "개발·공개",
+   "layer": "product",
+   "lat": 44.40622,
+   "lng": 8.94423,
+   "use": "사람과 로봇이 함께 작업하는 환경 연구",
+   "metrics": "확인 자료에 가격 없음",
+   "summary": "IIT가 공동 작업용 기체와 연구 프로젝트를 공개했다.",
+   "spec": "iCub에서 발전한 설계로 사람과의 물리적 협업 및 인간공학을 연구한다.",
+   "ai": "",
+   "customers": "",
+   "launch": "",
+   "band": "",
+   "usd": null,
+   "year": null,
+   "priceType": "미확인",
+   "priceText": "확인 자료에 가격 없음",
+   "priceUpd": "",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "이탈리아기술원 (IIT) · ergoCub 자료 (ami.iit.it)",
+     "https://ami.iit.it/human-robot-collaboration"
+    ]
+   ],
+   "locationNote": "기관·기업 대표 도시 대표 좌표(근사).",
+   "dataOrigin": "이음 지도 41–81번 이관",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "h78",
+   "name": "REEM-C",
+   "company": "PAL Robotics",
+   "country": "스페인",
+   "city": "바르셀로나 (기관·기업 대표 도시)",
+   "region": "유럽·중동",
+   "type": "이족",
+   "form": "이족",
+   "stage": "역사·레거시",
+   "layer": "product",
+   "lat": 41.388,
+   "lng": 2.17,
+   "use": "보행 연구",
+   "metrics": "확인 자료에 가격 없음",
+   "summary": "2013년 제조사가 발표한 레거시 플랫폼이다.",
+   "spec": "165cm, 80kg. ROS 인터페이스로 발걸음과 무게중심 속도를 제어한다.",
+   "ai": "",
+   "customers": "",
+   "launch": "",
+   "band": "",
+   "usd": null,
+   "year": 2013,
+   "priceType": "미확인",
+   "priceText": "확인 자료에 가격 없음",
+   "priceUpd": "",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "PAL Robotics · REEM-C 자료 (pal-robotics.com)",
+     "https://pal-robotics.com/blog/unplug-play-reem-c/"
+    ],
+    [
+     "PAL Robotics · REEM-C 자료 (pal-robotics.com)",
+     "https://pal-robotics.com/robot-category/legacy-robots/"
+    ]
+   ],
+   "locationNote": "기관·기업 대표 도시 대표 좌표(근사).",
+   "dataOrigin": "이음 지도 41–81번 이관",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "h79",
+   "name": "TORO",
+   "company": "독일항공우주센터 (DLR)",
+   "country": "독일",
+   "city": "오버파펜호펜 (기관·기업 대표 도시)",
+   "region": "유럽·중동",
+   "type": "이족",
+   "form": "이족",
+   "stage": "개발·공개",
+   "layer": "product",
+   "lat": 48.084,
+   "lng": 11.279,
+   "use": "이족 보행 동역학 연구",
+   "metrics": "확인 자료에 가격 없음",
+   "summary": "DLR 로봇·메카트로닉스센터의 연구 플랫폼이다.",
+   "spec": "관절 토크를 제어해 보행 중 몸의 균형과 운동을 연구한다.",
+   "ai": "",
+   "customers": "",
+   "launch": "",
+   "band": "",
+   "usd": null,
+   "year": 2013,
+   "priceType": "미확인",
+   "priceText": "확인 자료에 가격 없음",
+   "priceUpd": "",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "독일항공우주센터 (DLR) · TORO 자료 (www.dlr.de)",
+     "https://www.dlr.de/en/rm/research/robotic-systems/humanoids/toro"
+    ]
+   ],
+   "locationNote": "기관·기업 대표 도시 대표 좌표(근사).",
+   "dataOrigin": "이음 지도 41–81번 이관",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "h80",
+   "name": "AEON",
+   "company": "Hexagon Robotics",
+   "country": "스위스",
+   "city": "취리히 (기관·기업 대표 도시)",
+   "region": "유럽·중동",
+   "type": "바퀴형",
+   "form": "바퀴형",
+   "stage": "생산 착수·실증",
+   "layer": "product",
+   "lat": 47.377,
+   "lng": 8.542,
+   "use": "공장 내 조작·설비 검사·공간 측정",
+   "metrics": "확인 자료에 가격 없음",
+   "summary": "취리히 로보틱스 사업부 기준. Schaeffler와 2025년 파일럿 완료 후 2026년 확대 협력을 발표했다.",
+   "spec": "센서 융합과 공간 인식을 활용하며 바퀴로 선회한다.",
+   "ai": "",
+   "customers": "",
+   "launch": "",
+   "band": "",
+   "usd": null,
+   "year": 2025,
+   "priceType": "미확인",
+   "priceText": "확인 자료에 가격 없음",
+   "priceUpd": "",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "Hexagon Robotics · AEON 자료 (hexagon.com)",
+     "https://hexagon.com/about/news-media/press-releases/2340225/hexagon-launches-aeon-a-humanoid-built-for-industry"
+    ],
+    [
+     "Hexagon Robotics · AEON 자료 (robotics.hexagon.com)",
+     "https://robotics.hexagon.com/hexagon-robotics-and-schaeffler-deploy-a-fleet-of-aeon-humanoids/"
+    ],
+    [
+     "Hexagon Robotics · AEON 자료 (robotics.hexagon.com)",
+     "https://robotics.hexagon.com/hexagon-robotics-wins-the-if-design-award-2026/"
+    ]
+   ],
+   "locationNote": "기관·기업 대표 도시 대표 좌표(근사).",
+   "dataOrigin": "이음 지도 41–81번 이관",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "h81",
+   "name": "Vyommitra",
+   "company": "인도우주연구기구 (ISRO)",
+   "country": "인도",
+   "city": "벵갈루루 (기관 본부)",
+   "region": "남아시아",
+   "type": "기타",
+   "form": "상체형",
+   "stage": "개발·공개",
+   "layer": "product",
+   "lat": 13.035,
+   "lng": 77.569,
+   "use": "가가냐안 우주선 승무원 모듈 시험",
+   "metrics": "확인 자료에 가격 없음",
+   "summary": "ISRO 2025–26 연차보고서에 통합 점검 완료를 기록했다.",
+   "spec": "우주선의 표시·데이터 처리·시청각 시스템과 상체형 로봇을 연동해 검증한다.",
+   "ai": "",
+   "customers": "",
+   "launch": "",
+   "band": "",
+   "usd": null,
+   "year": null,
+   "priceType": "미확인",
+   "priceText": "확인 자료에 가격 없음",
+   "priceUpd": "",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "인도우주연구기구 (ISRO) · Vyommitra 자료 (www.isro.gov.in)",
+     "https://www.isro.gov.in/media_isro/pdf/AnnualReport/Annual_Report_2025-26_EN_28042026.pdf"
+    ],
+    [
+     "인도우주연구기구 (ISRO) · Vyommitra 자료 (www.pib.gov.in)",
+     "https://www.pib.gov.in/FactsheetDetails.aspx?Id=150907&lang=10&reg=23"
+    ],
+    [
+     "인도우주연구기구 (ISRO) · 대표 거점 자료",
+     "https://www.isro.gov.in/ContactUs.html"
+    ]
+   ],
+   "locationNote": "기관 본부 대표 좌표(근사).",
+   "dataOrigin": "이음 지도 41–81번 이관",
+   "origin": "이음 추가"
   },
   {
    "id": "c-bmw",
@@ -1590,7 +3430,8 @@
      "The Robot Report",
      ""
     ]
-   ]
+   ],
+   "origin": "이룸 원자료"
   },
   {
    "id": "c-siemens",
@@ -1619,7 +3460,8 @@
      "The Robot Report",
      ""
     ]
-   ]
+   ],
+   "origin": "이룸 원자료"
   },
   {
    "id": "c-fremont",
@@ -1648,7 +3490,8 @@
      "Electrek",
      ""
     ]
-   ]
+   ],
+   "origin": "이룸 원자료"
   },
   {
    "id": "c-hangxing",
@@ -1680,7 +3523,8 @@
      "New Atlas",
      "https://newatlas.com/ai-humanoids/traffic-robot-cop/"
     ]
-   ]
+   ],
+   "origin": "이룸 원자료"
   },
   {
    "id": "c-dlex",
@@ -1712,86 +3556,176 @@
      "China Daily",
      "https://govt.chinadaily.com.cn/s/202210/09/WS634272ab498ea274927a51cc/a-futuristic-museum-in-jinshitan-dalian.html"
     ]
-   ]
+   ],
+   "origin": "이룸 원자료"
+  },
+  {
+   "id": "c-cj-gunpo",
+   "name": "CJ대한통운 군포 풀필먼트센터",
+   "company": "CJ대한통운",
+   "country": "한국",
+   "city": "군포",
+   "region": "한국",
+   "type": "현장 투입",
+   "form": "물류센터 실증",
+   "stage": "현장 투입 사례",
+   "layer": "case",
+   "lat": 37.36,
+   "lng": 126.93,
+   "use": "물류센터 실증",
+   "metrics": "물류센터 실증",
+   "summary": "2025년 하반기 물류 현장 적용 가능성을 시험했다. 공개 자료에서 세부 모델명은 확인되지 않았다. 지도 핀은 도시·지역 대표 좌표다.",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "CJ대한통운 · 2026.9.3 용인 양지 운영 공정 및 군포 실증",
+     "https://www.cjlogistics.com/ko/newsroom/news/NR_00001386"
+    ]
+   ],
+   "locationNote": "도시·지역 수준 근사 좌표",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "c-cj-yangji",
+   "name": "CJ대한통운 양지 올리브영 물류센터",
+   "company": "CJ대한통운",
+   "country": "한국",
+   "city": "용인 양지",
+   "region": "한국",
+   "type": "현장 투입",
+   "form": "포장 공정 운영",
+   "stage": "현장 투입 사례",
+   "layer": "case",
+   "lat": 37.235,
+   "lng": 127.28,
+   "use": "포장 공정 운영",
+   "metrics": "포장 공정 운영",
+   "summary": "2026년 9월 발표. 두 대의 양팔 로봇이 주문 박스에 완충재를 넣는다. 로보티즈는 하드웨어 협력사이며 센터 투입 기종의 구체적인 모델명은 발표 자료에 없다. 지도 핀은 도시·지역 대표 좌표다.",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "CJ대한통운 · 2026.9.3 용인 양지 운영 공정 및 군포 실증",
+     "https://www.cjlogistics.com/ko/newsroom/news/NR_00001386"
+    ]
+   ],
+   "locationNote": "도시·지역 수준 근사 좌표",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "c-longcheer",
+   "name": "Longcheer 난창 공장 · AgiBot G2",
+   "company": "AgiBot · Longcheer",
+   "country": "중국",
+   "city": "난창",
+   "region": "중국",
+   "type": "현장 투입",
+   "form": "태블릿 양산 라인 작업 검증",
+   "stage": "현장 투입 사례",
+   "layer": "case",
+   "lat": 28.68,
+   "lng": 115.86,
+   "use": "태블릿 양산 라인 작업 검증",
+   "metrics": "태블릿 양산 라인 작업 검증",
+   "summary": "태블릿 품질검사 구간에서 실환경 작업을 검증했다. 2026년 6월 난창 공장 현장을 공개했다. 지도 핀은 도시·지역 대표 좌표다.",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "AgiBot · 난창 생산라인 현장 공개",
+     "https://www.agibot.com/news/newsroom/agibot-concludes-six-day-real-factory-li-83"
+    ],
+    [
+     "AgiBot · G2 투입 발표",
+     "https://www.agibot.com/news/newsroom/agibot-and-longcheer-technology-achieve-60"
+    ]
+   ],
+   "locationNote": "도시·지역 수준 근사 좌표",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "c-apollo-berlin",
+   "name": "Mercedes-Benz 베를린 · Apollo",
+   "company": "Mercedes-Benz · Apptronik",
+   "country": "독일",
+   "city": "베를린 마리엔펠데",
+   "region": "유럽·중동",
+   "type": "현장 투입",
+   "form": "제조 공정 시험",
+   "stage": "현장 투입 사례",
+   "layer": "case",
+   "lat": 52.414,
+   "lng": 13.38,
+   "use": "제조 공정 시험",
+   "metrics": "제조 공정 시험",
+   "summary": "2025년 3월 확인된 베를린 디지털 팩토리 캠퍼스 시험 사례. 현장 물류 등 작업 적용 가능성을 검토했다. 지도 핀은 도시·지역 대표 좌표다.",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "Mercedes-Benz · 베를린 디지털 팩토리 캠퍼스",
+     "https://group.mercedes-benz.com/company/production/production-network/mbdfc-humanoid-robots.html?trk=article-ssr-frontend-pulse_little-text-block"
+    ],
+    [
+     "Reuters · 2025.3.18 Apollo 시험 현장",
+     "https://www.reuters.com/business/autos-transportation/mercedes-benz-takes-stake-robotics-maker-apptronik-tests-robots-factories-2025-03-18/"
+    ]
+   ],
+   "locationNote": "도시·지역 수준 근사 좌표",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "c-apollo-kecskemet",
+   "name": "Mercedes-Benz 케치케메트 · Apollo",
+   "company": "Mercedes-Benz · Apptronik",
+   "country": "헝가리",
+   "city": "케치케메트",
+   "region": "유럽·중동",
+   "type": "현장 투입",
+   "form": "제조 공정 시험",
+   "stage": "현장 투입 사례",
+   "layer": "case",
+   "lat": 46.91,
+   "lng": 19.69,
+   "use": "제조 공정 시험",
+   "metrics": "제조 공정 시험",
+   "summary": "Mercedes-Benz 생산책임자가 2025년 3월 케치케메트 시험을 확인했다. 시험 당시의 사례로 수록했다. 지도 핀은 도시·지역 대표 좌표다.",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "Reuters · 2025.3.18 생산책임자 발언",
+     "https://www.reuters.com/business/autos-transportation/mercedes-benz-takes-stake-robotics-maker-apptronik-tests-robots-factories-2025-03-18/"
+    ]
+   ],
+   "locationNote": "도시·지역 수준 근사 좌표",
+   "origin": "이음 추가"
+  },
+  {
+   "id": "c-iron-guangzhou",
+   "name": "XPENG 광저우 · IRON 생산 라인",
+   "company": "XPENG",
+   "country": "중국",
+   "city": "광저우",
+   "region": "중국",
+   "type": "현장 투입",
+   "form": "로봇 생산 거점",
+   "stage": "현장 투입 사례",
+   "layer": "case",
+   "lat": 23.13,
+   "lng": 113.26,
+   "use": "로봇 생산 거점",
+   "metrics": "로봇 생산 거점",
+   "summary": "2026년 9월 로봇 자체의 생산 라인이 가동됐다. 매장 업무는 후속 훈련 계획이다. 지도 핀은 도시·지역 대표 좌표다.",
+   "updated": "2026-11-27",
+   "sources": [
+    [
+     "광저우시 · IRON 생산 라인 가동",
+     "https://www.eguangzhou.gov.cn/gzlatest/content/post_45117.html"
+    ],
+    [
+     "XPENG · 2026.11.25 후속 일정",
+     "https://www.xpeng.com/pressroom/news/01a212b0d830a1e838d68a02a2110174"
+    ]
+   ],
+   "locationNote": "도시·지역 수준 근사 좌표",
+   "origin": "이음 추가"
   }
- ],
- "notes": [
-  {
-   "title": "쿠팡 물류센터 · 레인보우로보틱스 RB-Y1",
-   "text": "쿠팡 물류센터 시범 투입 보도가 있으나 센터 위치가 확인되지 않아 지도에 표시하지 않음."
-  },
-  {
-   "title": "CJ대한통운 물류센터 · 로보티즈 AI 워커",
-   "text": "CJ대한통운 물류센터 실증. 실증 센터 위치 미확인."
-  },
-  {
-   "title": "Longcheer 태블릿 라인 · AgiBot G2",
-   "text": "8시간 2,283작업 무오류. 라인이 있는 공장 위치 미확인."
-  },
-  {
-   "title": "Galbot 무인 매장·약국",
-   "text": "무인 매장 30개 도시 이상 운영(회사 발표). 개별 매장 위치는 지도에 표시하지 않음."
-  },
-  {
-   "title": "현대차그룹 미국 공장 · Atlas",
-   "text": "2026년분은 현대 RMAC·DeepMind에 배정, 현대 미국 공장 투입은 2028년 목표. 투입 공장이 특정되지 않아 표시하지 않음."
-  },
-  {
-   "title": "Mercedes-Benz·GXO · Apptronik Apollo / XPeng 광저우 라인",
-   "text": "고객사 투입 공장과 XPeng 로봇 자동화 라인(2026.9 가동)의 정확한 위치 미확인."
-  }
- ],
- "market": [
-  [
-   "H1 2026 세계 출하량",
-   "약 22,000대 (전년 대비 약 300%↑)",
-   "Counterpoint Research (2026.8)"
-  ],
-  [
-   "H1 2026 세계 출하량",
-   "약 19,100대, 중국 업체 97%+",
-   "Smart Analytics Global (2026.8)"
-  ],
-  [
-   "H1 2026 1위",
-   "AgiBot 약 9,700대(43%) / SAG 기준 8,400대(44%)",
-   "Counterpoint / SAG"
-  ],
-  [
-   "H1 2026 2위",
-   "Unitree 7,000대+(31%) / SAG 기준 5,900대",
-   "Counterpoint / SAG"
-  ],
-  [
-   "H1 2026 3~5위",
-   "Galbot, UBTech, Leju (상위 5개사 86%)",
-   "Counterpoint"
-  ],
-  [
-   "2025 연간 1위",
-   "AgiBot 5,168대(39%)",
-   "Omdia"
-  ],
-  [
-   "2026 연간 전망",
-   "50,000대+ / 약 60,000대·매출 약 $16억",
-   "Counterpoint / SAG"
-  ],
-  [
-   "2026 → 2030 → 2035",
-   "7.5만 → 89만 → 648만 대, 2035년 $1,380억",
-   "Goldman Sachs (2026.8 상향)"
-  ],
-  [
-   "중국 2030",
-   "시장 $150억, 연 44.6만 대",
-   "Morgan Stanley (2026.6)"
-  ],
-  [
-   "2035 보수 시나리오",
-   "연 70만 대+, 매출 약 $150억 (본격 변곡점 2032)",
-   "Interact Analysis (2026.5)"
-  ]
- ],
- "refs": {}
+ ]
 }
