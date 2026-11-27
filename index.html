@@ -95,6 +95,52 @@ body.popup-open .legend{display:none}
 .mkt table{width:100%;border-collapse:collapse;font-size:12px}.mkt td{border-top:1px solid var(--line);padding:5px 3px;vertical-align:top}
 .mkt td:first-child{color:var(--mute);width:38%}.mkt .s{color:#94A3B8;font-size:11px}
 .ccount{font-size:12px;color:var(--mute)}
+/* ---- v3: 인포그래픽 ---- */
+.legend{min-width:190px}
+.legend .lg{display:grid;grid-template-columns:12px 1fr 26px;gap:2px 6px;align-items:center;cursor:pointer}
+.legend .lg .bar{grid-column:2/4;height:4px;border-radius:2px;background:rgba(255,255,255,.15);margin:-2px 0 3px}
+.legend .lg .bar i{display:block;height:100%;border-radius:2px}
+.legend .lg .n{text-align:right;font-weight:700}
+.legend .lg.off{opacity:.35}
+.legend button{margin-top:6px;width:100%;background:var(--blue);color:#fff;border-color:var(--blue);font-size:12px;padding:5px 8px}
+dialog.wide{width:min(1100px,96vw)}
+dialog.wide .bd{max-height:80vh}
+.hdx{display:flex;align-items:center;gap:10px}.hdx .sp{flex:1}.hdx button{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.4);padding:3px 10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:linear-gradient(135deg,#EFF6FF,#fff)}
+.kpi b{display:block;font-size:20px;color:var(--blue);line-height:1.2}.kpi span{font-size:11.5px;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px}
+.card{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.card h4{margin:0 0 6px;font-size:13.5px;display:flex;justify-content:space-between;gap:6px}
+.card h4 small{font-weight:400;color:var(--mute);font-size:11px}
+.card svg{width:100%;height:auto;display:block;font-family:inherit}
+.card svg text{font-size:11px;fill:#374151}
+.card svg .clk{cursor:pointer}.card svg .clk:hover{opacity:.75}
+.src{font-size:10.5px;color:#94A3B8;margin-top:4px}
+/* ---- v3: 상세 창 · 참고 자료 ---- */
+.dt-top{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dt-top .tag{display:inline-block;font-size:11px;border-radius:999px;padding:2px 9px;color:#fff}
+.step{display:flex;gap:0;margin:4px 0}
+.step div{flex:1;text-align:center;font-size:11px;padding:6px 2px;background:#F1F5F9;color:#94A3B8;position:relative}
+.step div:first-child{border-radius:8px 0 0 8px}.step div:last-child{border-radius:0 8px 8px 0}
+.step div.on{background:var(--c);color:#fff;font-weight:700}.step div.past{background:color-mix(in srgb,var(--c) 30%,#fff);color:#1f2937}
+.dgrid{display:grid;grid-template-columns:90px 1fr;gap:5px 10px;font-size:13px;line-height:1.55}
+.dgrid dt{font-weight:700;color:#374151}.dgrid dd{margin:0}
+.refbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.drop{border:2px dashed #93C5FD;border-radius:10px;padding:12px;text-align:center;font-size:12.5px;color:#1E40AF;background:#EFF6FF}
+.drop.over{background:#DBEAFE}
+.refs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.ref{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.ref .pv{background:#0f172a;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;color:#fff;font-size:34px;overflow:hidden}
+.ref .pv img{width:100%;height:100%;object-fit:cover}.ref .pv iframe{width:100%;height:100%;border:0;background:#fff}
+.ref .pv.memo{background:#FEF9C3;color:#713F12;font-size:12.5px;align-items:flex-start;justify-content:flex-start;padding:10px;text-align:left;white-space:pre-wrap;overflow:auto}
+.ref .bx{padding:8px 10px;font-size:12px;display:grid;gap:4px}
+.ref .bx b{font-size:13px;word-break:break-all}.ref .bx .mt{color:var(--mute);word-break:break-all}
+.ref .ac{display:flex;gap:4px;flex-wrap:wrap}.ref .ac a,.ref .ac button{font-size:11.5px;padding:3px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--blue);text-decoration:none;cursor:pointer}
+.ref .ac .del{color:#DC2626}
+.badge{display:inline-block;font-size:10.5px;background:#EFF6FF;color:var(--blue);border-radius:999px;padding:0 7px;margin-left:4px;font-weight:700}
+#viewer{width:min(1200px,98vw)}#viewer .bd{padding:0;max-height:86vh}#viewer iframe,#viewer img,#viewer video{width:100%;height:80vh;border:0;object-fit:contain;background:#111}
+@media (max-width:800px){.dgrid{grid-template-columns:72px 1fr}}
 </style>
 </head>
 <body>
@@ -102,6 +148,7 @@ body.popup-open .legend{display:none}
   <h1>🤖 전세계 휴머노이드 맵</h1>
   <span class="sub" id="sub"></span>
   <div class="btns">
+    <button id="bInfo" title="현재 필터 기준 인포그래픽">📊 인포그래픽</button>
     <button id="bAdd" title="지도를 클릭해 위치를 고른 뒤 정보를 입력합니다">＋ 항목 추가</button>
     <button id="bImport">JSON 불러오기</button>
     <button id="bExport">JSON 내보내기</button>
@@ -163,6 +210,51 @@ body.popup-open .legend{display:none}
 </dialog>
 <datalist id="dlRegion"></datalist><datalist id="dlType"></datalist>
 
+<dialog id="dlgInfo" class="wide">
+  <form method="dialog">
+    <div class="hd hdx"><span>📊 전세계 휴머노이드 인포그래픽</span><span class="sp"></span><span id="infoScope" style="font-weight:400;font-size:12.5px;opacity:.9"></span><button value="close">닫기</button></div>
+    <div class="bd" id="infoBody"></div>
+  </form>
+</dialog>
+
+<dialog id="dlgDetail" class="wide">
+  <form method="dialog">
+    <div class="hd hdx"><span id="dtTitle"></span><span class="sp"></span><button value="close">닫기</button></div>
+    <div class="bd" id="dtBody"></div>
+  </form>
+</dialog>
+
+<dialog id="dlgRef">
+  <form method="dialog">
+    <div class="hd" id="refTitle">참고 자료 추가</div>
+    <div class="bd">
+      <div class="row">
+        <label>종류<select name="kind">
+          <option value="video">🎬 영상</option><option value="image">🖼 이미지</option><option value="ppt">📊 PPT·발표자료</option>
+          <option value="pdf">📄 PDF</option><option value="doc">📝 Word·문서</option><option value="sheet">📈 엑셀·데이터</option>
+          <option value="link">🔗 웹 링크</option><option value="memo">🗒 메모</option></select></label>
+        <label>넣는 방법<select name="src">
+          <option value="url">인터넷 주소(URL)</option><option value="file">파일 올리기 (이 브라우저에 보관)</option>
+          <option value="path">내 컴퓨터 파일 경로</option><option value="none">없음 (메모만)</option></select></label>
+      </div>
+      <label>제목<input name="title" placeholder="예: Figure 03 공개 영상, 총조사 PPT 4쪽"></label>
+      <label id="lUrl">URL<input name="url" placeholder="https://youtu.be/... · https://...jpg · https://...pdf"></label>
+      <label id="lPath">내 컴퓨터 파일 경로<input name="path" placeholder="C:\JamesData\Claude탐색기\TECH REPORT\파일\...\발표자료.pptx"></label>
+      <label id="lFile">파일 (여러 개 선택 가능)<input name="file" type="file" multiple></label>
+      <label>메모<textarea name="note" placeholder="자료에서 볼 부분, 핵심 내용, 출처 등"></textarea></label>
+      <p class="hint" id="refHint"></p>
+    </div>
+    <div class="ft"><button value="cancel" formnovalidate>취소</button><button class="primary" value="save">저장</button></div>
+  </form>
+</dialog>
+
+<dialog id="viewer">
+  <form method="dialog">
+    <div class="hd hdx"><span id="vwTitle"></span><span class="sp"></span><a id="vwOpen" target="_blank" rel="noopener" style="color:#fff;font-size:12.5px;margin-right:8px">새 탭에서 열기</a><button value="close">닫기</button></div>
+    <div class="bd" id="vwBody"></div>
+  </form>
+</dialog>
+
 <dialog id="dlgHelp">
   <form method="dialog">
     <div class="hd">사용법과 데이터 보강 방법</div>
@@ -173,6 +265,10 @@ body.popup-open .legend{display:none}
       <div>· 동그라미: 휴머노이드 제품(본사·대표 거점 도시) · 네모(청록): 현장 투입 사례(공장·공공 서비스·전시 시설)<br>· 색은 상용화 단계입니다: 양산·판매 / 생산 착수·실증 / 예약·주문 / 개발·공개.<br>· 같은 도시에 본사가 있는 제품(선전·상하이·베이징·서울 등)은 도시 주변에 조금씩 떨어뜨려 표시했습니다. 정확한 주소가 아닙니다.<br>· 위치를 확인하지 못한 투입 현장은 목록 아래 '위치 미확인 조사 메모'에 남깁니다.</div>
       <b>보기</b>
       <div>· 왼쪽 목록이나 지도의 점을 누르면 사양·AI·가격·현황·고객·출처가 나옵니다.<br>· 단계 칩을 누르면 그 단계를 숨기거나 다시 보여 줍니다. 검색·권역·형태·가격대 필터도 함께 쓸 수 있습니다.<br>· 목록 맨 아래에 시장 현황·전망 표가 있습니다.</div>
+      <b>📊 인포그래픽</b>
+      <div>· 위쪽 '📊 인포그래픽'을 누르면 핵심 수치, 권역·단계·형태 분포, 가격 사다리, 공개 연도 흐름, 출하 점유율, 시장 전망을 한 화면에 봅니다.<br>· 그래프는 <b>지금 걸린 필터</b>(검색·권역·형태·가격대·단계)를 반영합니다. 막대·조각을 누르면 그 조건으로 지도가 걸러집니다. 가격 사다리의 점을 누르면 그 제품 상세 창이 열립니다.<br>· 지도 왼쪽 아래 범례에도 단계별 개수와 막대가 보이며, 누르면 그 단계를 숨기거나 다시 보여 줍니다.</div>
+      <b>📎 참고 자료 넣기</b>
+      <div>· 제품 상세 창(점 → '📋 상세·자료' 또는 목록의 📎)에서 '＋ 자료 추가'를 누르거나 파일을 끌어다 놓습니다.<br>· 종류: 영상·이미지·PPT·PDF·Word·엑셀·웹 링크·메모. 넣는 방법: ① 인터넷 주소(유튜브는 해당 시각부터 바로 재생, 이미지·PDF는 미리보기) ② 파일 올리기(이 브라우저 안에 보관, 이미지·PDF·영상은 미리보기, PPT·Word·엑셀은 열기·내려받기) ③ 내 컴퓨터 파일 경로(Claude탐색기 폴더의 파일 주소를 적어 두면 이 HTML을 내 컴퓨터에서 열었을 때 바로 열 수 있음) ④ 메모만.<br>· 자료는 이 브라우저에 저장됩니다. 다른 기기로 옮기거나 보관하려면 'JSON 내보내기'를 쓰세요. 올린 파일까지 담을지 물어봅니다(파일을 담으면 JSON이 커집니다).<br>· 브라우저 저장소를 지우면 올린 파일도 지워지니, 중요한 원본은 Claude탐색기 폴더에 두고 '파일 경로'로 연결하는 방법을 권합니다.</div>
       <b>직접 추가·수정</b>
       <div>· '＋ 항목 추가'를 누른 뒤 지도에서 위치를 클릭하면 입력 창이 열립니다.<br>· 상세 창의 '수정'·'삭제'로 고칠 수 있으며, 변경 내용은 이 브라우저에 자동 저장됩니다.</div>
       <b>파일로 보관·공유</b>
@@ -215,6 +311,9 @@ const ITEM_DATA = [
 "customers": "외부 고객 미공개(사내 투입)",
 "launch": "Optimus 시제품 2022 → V3 2026(공식 공개 전) → 2026 초기 생산 / 2027 대량",
 "band": "②",
+"usd": 20000,
+"year": 2026,
+"priceType": "목표가",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -252,6 +351,9 @@ const ITEM_DATA = [
 "customers": "BMW(Figure 02가 X3 3만 대+ 생산에 투입) / 기업가치 $39B",
 "launch": "2025.10 공개 → 2026 BotQ 양산",
 "band": "",
+"usd": null,
+"year": 2025,
+"priceType": "미공개",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -289,6 +391,9 @@ const ITEM_DATA = [
 "customers": "GXO, Schaeffler, Amazon, Toyota(캐나다)",
 "launch": "2026.9 공개 (Digit 상업가동 2023~) → 2027 약 800대 배치 계획",
 "band": "④",
+"usd": 200000,
+"year": 2026,
+"priceType": "예시가",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -322,6 +427,9 @@ const ITEM_DATA = [
 "customers": "현대자동차그룹, Google DeepMind",
 "launch": "전기식 시제품 2024.4 → 제품판 2026.1 → 2026 생산 착수",
 "band": "",
+"usd": null,
+"year": 2026,
+"priceType": "미공개",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -351,6 +459,9 @@ const ITEM_DATA = [
 "customers": "Mercedes-Benz, GXO, Jabil",
 "launch": "2023.8 공개 → 파일럿 (Jabil 양산 준비)",
 "band": "",
+"usd": null,
+"year": 2023,
+"priceType": "미공개",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -380,6 +491,9 @@ const ITEM_DATA = [
 "customers": "개인 소비자(사전주문)",
 "launch": "2025.10 출시 발표 → 2026.4 공장 가동",
 "band": "②",
+"usd": 20000,
+"year": 2025,
+"priceType": "공개가",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -413,6 +527,9 @@ const ITEM_DATA = [
 "customers": "미 육·공·해군",
 "launch": "MK-1 2025 → 2025 소량 생산",
 "band": "④",
+"usd": 300000,
+"year": 2025,
+"priceType": "보도가",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -446,6 +563,9 @@ const ITEM_DATA = [
 "customers": "HD현대(협력)",
 "launch": "2026.1 공개 보도 → 미정",
 "band": "",
+"usd": null,
+"year": 2026,
+"priceType": "미공개",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -475,6 +595,9 @@ const ITEM_DATA = [
 "customers": "Magna(파일럿)",
 "launch": "2023.5 공개 → 파일럿",
 "band": "",
+"usd": null,
+"year": 2023,
+"priceType": "미공개",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -504,6 +627,9 @@ const ITEM_DATA = [
 "customers": "검증된 고객 배치 미확인",
 "launch": "콘셉트 2022 → Gen 3.5 2026.1 · Gen 4 2026.10 → 2026 예약 판매",
 "band": "③",
+"usd": 114660,
+"year": 2026,
+"priceType": "공개가",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -537,6 +663,9 @@ const ITEM_DATA = [
 "customers": "교육기관",
 "launch": "2026.1 예약 개시 → 2026 예약 판매",
 "band": "②",
+"usd": 23399,
+"year": 2026,
+"priceType": "공개가",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -566,6 +695,9 @@ const ITEM_DATA = [
 "customers": "Siemens, Schaeffler(수백 대 계획)",
 "launch": "바퀴형 2025.9 · 이족 2025.12 → 2026 PoC·시험",
 "band": "",
+"usd": null,
+"year": 2025,
+"priceType": "미공개",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -599,6 +731,9 @@ const ITEM_DATA = [
 "customers": "Computer History Museum, Museum of the Future",
 "launch": "2021.12 공개 → 판매 중(전시용)",
 "band": "",
+"usd": null,
+"year": 2021,
+"priceType": "미공개",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -628,6 +763,9 @@ const ITEM_DATA = [
 "customers": "Waterloo, LAAS-CNRS 등",
 "launch": "TALOS 2017 → 연구기관 납품",
 "band": "",
+"usd": null,
+"year": 2017,
+"priceType": "미공개",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -657,6 +795,9 @@ const ITEM_DATA = [
 "customers": "-",
 "launch": "V3 2025 → 2028 양산 목표",
 "band": "",
+"usd": null,
+"year": 2025,
+"priceType": "미공개",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -690,6 +831,9 @@ const ITEM_DATA = [
 "customers": "연구·교육",
 "launch": "2025.7 공개 → 2025 판매",
 "band": "①",
+"usd": 5900,
+"year": 2025,
+"priceType": "공개가",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -719,6 +863,9 @@ const ITEM_DATA = [
 "customers": "대학·연구소·공연",
 "launch": "2024.5 공개 → 2024 양산",
 "band": "②",
+"usd": 13500,
+"year": 2024,
+"priceType": "공개가",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -752,6 +899,9 @@ const ITEM_DATA = [
 "customers": "연구·산업",
 "launch": "2025.10 공개 → 2025~26 판매",
 "band": "②",
+"usd": 29900,
+"year": 2025,
+"priceType": "공개가",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -785,6 +935,9 @@ const ITEM_DATA = [
 "customers": "리테일·테마파크 등",
 "launch": "A2 2024.8 · A3 2026 → 2024~ 양산",
 "band": "",
+"usd": null,
+"year": 2024,
+"priceType": "미공개",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -822,6 +975,9 @@ const ITEM_DATA = [
 "customers": "ASD 매장 100곳 등",
 "launch": "2025 공개 → 2025 판매",
 "band": "②",
+"usd": 24240,
+"year": 2025,
+"priceType": "공개가",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -851,6 +1007,9 @@ const ITEM_DATA = [
 "customers": "Longcheer",
 "launch": "2025.10 현장 시험 → 2026 라인 투입",
 "band": "",
+"usd": null,
+"year": 2025,
+"priceType": "미공개",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -880,6 +1039,9 @@ const ITEM_DATA = [
 "customers": "재활·요양",
 "launch": "2025.8 공개 → 판매 문의",
 "band": "",
+"usd": null,
+"year": 2025,
+"priceType": "미공개",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -909,6 +1071,9 @@ const ITEM_DATA = [
 "customers": "-",
 "launch": "2024.10 공개 → 2025.9 양산",
 "band": "②",
+"usd": 36310,
+"year": 2024,
+"priceType": "공개가",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -938,6 +1103,9 @@ const ITEM_DATA = [
 "customers": "BYD, Geely, FAW-VW, 둥펑류저우",
 "launch": "2025.7 공개 → 2025.11 양산·인도",
 "band": "",
+"usd": null,
+"year": 2025,
+"priceType": "미공개",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -967,6 +1135,9 @@ const ITEM_DATA = [
 "customers": "-",
 "launch": "2025.12 공개 → 2026.5 첫 생산",
 "band": "②",
+"usd": 26354,
+"year": 2025,
+"priceType": "철회",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -1000,6 +1171,9 @@ const ITEM_DATA = [
 "customers": "자동차 공장",
 "launch": "2025.11 공개 → 2025~ 생산",
 "band": "②",
+"usd": 45110,
+"year": 2025,
+"priceType": "평균가",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -1029,6 +1203,9 @@ const ITEM_DATA = [
 "customers": "연구기관",
 "launch": "2025.7 공개 → 2025 중국 출시",
 "band": "②",
+"usd": 23133,
+"year": 2025,
+"priceType": "공개가",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -1058,6 +1235,9 @@ const ITEM_DATA = [
 "customers": "-",
 "launch": "2025.3 공개 → 2025 판매",
 "band": "②",
+"usd": 27500,
+"year": 2025,
+"priceType": "공개가",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -1091,6 +1271,9 @@ const ITEM_DATA = [
 "customers": "-",
 "launch": "S1 2024 → T1 2026 → 2026 판매",
 "band": "②",
+"usd": 13163,
+"year": 2026,
+"priceType": "철회",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -1124,6 +1307,9 @@ const ITEM_DATA = [
 "customers": "쉬안우병원, CATL(관계사)",
 "launch": "2024.6 공개 → 2025 배치 확대",
 "band": "③",
+"usd": 92240,
+"year": 2024,
+"priceType": "공개가",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -1157,6 +1343,9 @@ const ITEM_DATA = [
 "customers": "교육",
 "launch": "K1 2025.10 (T1 2024) → 2025 판매",
 "band": "①",
+"usd": 4378,
+"year": 2025,
+"priceType": "공개가",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -1186,6 +1375,9 @@ const ITEM_DATA = [
 "customers": "개인·교육",
 "launch": "2025.10 공개 → 2025 예약 판매",
 "band": "①",
+"usd": 1464,
+"year": 2025,
+"priceType": "공개가",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -1219,6 +1411,9 @@ const ITEM_DATA = [
 "customers": "XPeng 매장(계획)",
 "launch": "초대 2024.11 → 차세대 2025.11 → 2026.9 라인 가동 / 2026말 양산 목표",
 "band": "",
+"usd": null,
+"year": 2025,
+"priceType": "미공개",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -1252,6 +1447,9 @@ const ITEM_DATA = [
 "customers": "Chery 매장",
 "launch": "2025.4 상하이모터쇼 → 2026.4 판매",
 "band": "②",
+"usd": 41845,
+"year": 2025,
+"priceType": "공개가",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -1281,6 +1479,9 @@ const ITEM_DATA = [
 "customers": "삼성전자, 쿠팡",
 "launch": "RB-Y1 2024 · RB-Y2 2026.4(보도) → 2024~ 판매(연구·산업)",
 "band": "",
+"usd": null,
+"year": 2024,
+"priceType": "미공개",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -1314,6 +1515,9 @@ const ITEM_DATA = [
 "customers": "-",
 "launch": "2026.1 CES 공개 → 미정",
 "band": "",
+"usd": null,
+"year": 2026,
+"priceType": "미공개",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -1343,6 +1547,9 @@ const ITEM_DATA = [
 "customers": "CJ대한통운(AI 워커)",
 "launch": "2026 공개 → 2026.11 공식 출시",
 "band": "",
+"usd": null,
+"year": 2026,
+"priceType": "미공개",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -1372,6 +1579,9 @@ const ITEM_DATA = [
 "customers": "-",
 "launch": "2026.1 CES 전시 → 미정",
 "band": "",
+"usd": null,
+"year": 2026,
+"priceType": "미공개",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -1401,6 +1611,9 @@ const ITEM_DATA = [
 "customers": "-",
 "launch": "앨리스 5 2026 (앨리스 4 2024) → 미정",
 "band": "",
+"usd": null,
+"year": 2026,
+"priceType": "미공개",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -1430,6 +1643,9 @@ const ITEM_DATA = [
 "customers": "-",
 "launch": "2025.12 iREX 공개 → 2030 투입 목표",
 "band": "",
+"usd": null,
+"year": 2025,
+"priceType": "미공개",
 "updated": "2026-11-25",
 "sources": [
 [
@@ -1602,13 +1818,14 @@ const NOTES = [{"title": "쿠팡 물류센터 · 레인보우로보틱스 RB-Y1"
 const MARKET = [["H1 2026 세계 출하량", "약 22,000대 (전년 대비 약 300%↑)", "Counterpoint Research (2026.8)"], ["H1 2026 세계 출하량", "약 19,100대, 중국 업체 97%+", "Smart Analytics Global (2026.8)"], ["H1 2026 1위", "AgiBot 약 9,700대(43%) / SAG 기준 8,400대(44%)", "Counterpoint / SAG"], ["H1 2026 2위", "Unitree 7,000대+(31%) / SAG 기준 5,900대", "Counterpoint / SAG"], ["H1 2026 3~5위", "Galbot, UBTech, Leju (상위 5개사 86%)", "Counterpoint"], ["2025 연간 1위", "AgiBot 5,168대(39%)", "Omdia"], ["2026 연간 전망", "50,000대+ / 약 60,000대·매출 약 $16억", "Counterpoint / SAG"], ["2026 → 2030 → 2035", "7.5만 → 89만 → 648만 대, 2035년 $1,380억", "Goldman Sachs (2026.8 상향)"], ["중국 2030", "시장 $150억, 연 44.6만 대", "Morgan Stanley (2026.6)"], ["2035 보수 시나리오", "연 70만 대+, 매출 약 $150억 (본격 변곡점 2032)", "Interact Analysis (2026.5)"]];
 
 const CHANGELOG = [
+  ["2026-11-27", "v3 인포그래픽 강화(📊 인포그래픽 화면 8종 그래프·클릭 필터, 범례 단계별 막대, 상세 창의 상용화 단계·가격 위치 그림) · 제품별 참고 자료(PPT·PDF·영상·이미지·링크·파일 경로·메모) 추가·미리보기·JSON 보관"],
   ["2026-11-27", "v2 미래도시 맵 형식으로 개편 — 3D 위성 지구본·야경·지도+3D 건물, 왼쪽 목록·필터, 상세 창, 추가·수정, JSON 내보내기·불러오기, 상용화 단계 색 구분, 현장 투입 사례 5곳, 위치 미확인 메모, 시장 현황 표"],
   ["2026-11-27", "v1 최초 작성 — 2D 세계지도(D3), 40개 제품을 본사 도시 24곳에 표시"]
 ];
 </script>
 <script>
 const STAGES = {"양산·판매":"#2563EB","생산 착수·실증":"#10B981","예약·주문":"#F59E0B","개발·공개":"#A855F7","현장 투입 사례":"#06B6D4"};
-const LS_KEY = "humanoidMap.v2";
+const LS_KEY = "humanoidMap.v2"; // v2에서 넣은 수정 내용을 그대로 이어 씀
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const toast = m => { const t = $("#toast"); t.textContent = m; t.style.display = "block"; clearTimeout(toast._t); toast._t = setTimeout(() => t.style.display = "none", 2800); };
@@ -1776,7 +1993,7 @@ function popupHtml(d) {
     ${d.video ? `<p><a class="vid" href="${esc(d.video[1])}" target="_blank" rel="noopener">▶ 영상 장면 보기 — ${esc(d.video[0])}</a></p>` : ""}
     ${src ? `<div class="k">출처</div><ul>${src}</ul>` : ""}
     <div class="upd">기준 ${esc(d.updated || "-")} · id: ${esc(d.id)}${d.layer === "product" ? " · 위치는 본사·대표 거점 도시(대략)" : ""}</div>
-    <div class="acts"><button class="city" onclick="cityView('${esc(d.id)}')">${cityBtn}</button><button onclick="openEdit('${esc(d.id)}')">수정</button><button onclick="removeCity('${esc(d.id)}')">삭제</button></div></div>`;
+    <div class="acts"><button class="city" onclick="openDetail('${esc(d.id)}')">📋 상세·자료${refCount(d.id) ? " " + refCount(d.id) : ""}</button><button onclick="cityView('${esc(d.id)}')">${cityBtn}</button><button onclick="openEdit('${esc(d.id)}')">수정</button><button onclick="removeCity('${esc(d.id)}')">삭제</button></div></div>`;
 }
 function filtered() {
   const q = $("#q").value.trim().toLowerCase(), r = $("#fRegion").value, t = $("#fType").value, b = $("#fBand").value, cs = $("#showCase").checked;
@@ -1828,9 +2045,12 @@ function render() {
   const byR = {}; rows.filter(d => d.layer !== "case").forEach(d => byR[d.region] = (byR[d.region] || 0) + 1);
   $("#ccount").textContent = "표시 " + rows.length + "개 · " + Object.entries(byR).sort((a, b) => rIdx(a[0]) - rIdx(b[0])).map(([k, v]) => `${k} ${v}`).join(" · ");
   drawMarkers(rows);
+  const sc = {}; allData().filter(d => (!$("#fRegion").value || d.region === $("#fRegion").value)).forEach(d => sc[d.stage] = (sc[d.stage] || 0) + 1);
+  const smax = Math.max(1, ...Object.values(sc));
+  $("#legend").innerHTML = Object.entries(STAGES).map(([k, c]) => `<div class="lg ${hidden.has(k) ? "off" : ""}" data-stage="${k}"><span class="dot" style="background:${c};${k === "현장 투입 사례" ? "border-radius:2px" : ""}"></span><span>${k}</span><span class="n">${sc[k] || 0}</span><div class="bar"><i style="width:${(sc[k] || 0) / smax * 100}%;background:${c}"></i></div></div>`).join("") + `<button type="button">📊 인포그래픽 열기</button>`;
   $("#list").innerHTML = (rows.length ? rows.sort((a, b) => ORDER(a) - ORDER(b) || rIdx(a.region) - rIdx(b.region) || a.company.localeCompare(b.company) || a.name.localeCompare(b.name)).map(d => `
     <div class="item ${d.id === activeId ? "active" : ""}" data-id="${esc(d.id)}">
-      <h3><span class="dot" style="background:${STAGES[d.stage] || "#6B7280"};${d.layer === "case" ? "border-radius:3px" : ""}"></span>${esc(d.name)}</h3>
+      <h3><span class="dot" style="background:${STAGES[d.stage] || "#6B7280"};${d.layer === "case" ? "border-radius:3px" : ""}"></span>${esc(d.name)}<span class="badge" data-detail="${esc(d.id)}" title="상세·참고 자료 열기">📎${refCount(d.id) ? " " + refCount(d.id) : " 자료"}</span></h3>
       <div class="co">${esc(d.company)}</div>
       <div class="meta">${esc(d.country)} ${esc(d.city || "")} · ${esc(d.form || d.type)} · ${esc(d.stage)}</div>
       ${d.metrics ? `<div class="m">${esc(d.metrics)}</div>` : ""}
@@ -1865,15 +2085,289 @@ function goTo(id, zoom, pitch) {
 window.cityView = id => goTo(id, 15.2, 60);
 
 $("#list").addEventListener("click", e => {
+  const b = e.target.closest("[data-detail]"); if (b) { e.stopPropagation(); return openDetail(b.dataset.detail); }
   const it = e.target.closest(".item[data-id]"); if (!it) return;
   goTo(it.dataset.id, 9, 40);
 });
 $("#stageChips").addEventListener("click", e => { const c = e.target.closest(".chip"); if (!c) return; const s = c.dataset.stage; hidden.has(s) ? hidden.delete(s) : hidden.add(s); render(); });
 ["q", "fRegion", "fType", "fBand", "showCase"].forEach(id => $("#" + id).addEventListener("input", render));
-$("#legend").innerHTML = Object.entries(STAGES).map(([k, c]) => `<div><span class="dot" style="background:${c};${k === "현장 투입 사례" ? "border-radius:2px" : ""}"></span> ${k}</div>`).join("");
+$("#legend").addEventListener("click", e => { if (e.target.closest("button")) return openInfo(); const g = e.target.closest(".lg"); if (!g) return; const s = g.dataset.stage; hidden.has(s) ? hidden.delete(s) : hidden.add(s); render(); });
 $("#base").onchange = e => { baseMode = e.target.value; if (engine) engine.setBase(baseMode); };
 $("#bSpin").onclick = () => engine && engine.toggleSpin();
 $("#bWorld").onclick = () => engine && engine.world();
+
+// =========================================================
+//  v3: 참고 자료 (링크·파일·경로·메모) — 이 브라우저에 보관
+// =========================================================
+const REGION_C = {"북미":"#2563EB","유럽·중동":"#7C3AED","중국":"#DC2626","한국":"#059669","일본":"#D97706"};
+const KIND = {video:["🎬","영상"],image:["🖼","이미지"],ppt:["📊","PPT·발표자료"],pdf:["📄","PDF"],doc:["📝","Word·문서"],sheet:["📈","엑셀·데이터"],link:["🔗","웹 링크"],memo:["🗒","메모"]};
+if (!local.refs) local.refs = {};
+const idb = (() => {
+  let dbp;
+  const open = () => dbp || (dbp = new Promise((ok, no) => { const r = indexedDB.open("humanoidMapFiles", 1); r.onupgradeneeded = () => r.result.createObjectStore("f"); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }));
+  const tx = async (mode, fn) => { const db = await open(); return new Promise((ok, no) => { const t = db.transaction("f", mode); const r = fn(t.objectStore("f")); t.oncomplete = () => ok(r && r.result); t.onerror = () => no(t.error); }); };
+  return { put: (k, v) => tx("readwrite", s => s.put(v, k)), get: k => tx("readonly", s => s.get(k)), del: k => tx("readwrite", s => s.delete(k)) };
+})();
+const blobUrls = {};
+async function fileUrl(key) { if (blobUrls[key]) return blobUrls[key]; const b = await idb.get(key); if (!b) return ""; return (blobUrls[key] = URL.createObjectURL(b)); }
+function baseRefs(d) { return d && d.video ? [{ rid: "v0", kind: "video", src: "url", title: d.video[0], url: d.video[1], note: "", added: d.updated }] : (d && d.refs) || []; }
+function getRefs(id) { return local.refs[id] || baseRefs(allData().find(x => x.id === id)); }
+function setRefs(id, arr) { local.refs[id] = arr; saveLocal(); render(); }
+const refCount = id => getRefs(id).length;
+function guessKind(name = "", mime = "") {
+  const n = name.toLowerCase();
+  if (/youtu\.?be|vimeo\.com/.test(n) || mime.startsWith("video/") || /\.(mp4|webm|mov|m4v)(\?|$)/.test(n)) return "video";
+  if (mime.startsWith("image/") || /\.(png|jpe?g|gif|webp|svg|bmp)(\?|$)/.test(n)) return "image";
+  if (mime === "application/pdf" || /\.pdf(\?|$)/.test(n)) return "pdf";
+  if (/\.(pptx?|key|odp)(\?|$)/.test(n)) return "ppt";
+  if (/\.(xlsx?|csv|tsv|ods)(\?|$)/.test(n)) return "sheet";
+  if (/\.(docx?|hwpx?|txt|md|rtf|odt)(\?|$)/.test(n)) return "doc";
+  return /^https?:/.test(n) ? "link" : "doc";
+}
+function ytEmbed(u) {
+  const m = String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/); if (!m) return "";
+  const t = String(u).match(/[?&](?:t|start)=(\d+)/);
+  return `https://www.youtube-nocookie.com/embed/${m[1]}${t ? "?start=" + t[1] : ""}`;
+}
+const pathUrl = p => { p = String(p).trim().replace(/^"|"$/g, ""); if (/^file:/i.test(p)) return p; return "file:///" + p.replace(/\\/g, "/").replace(/^\/+/, "").split("/").map(encodeURIComponent).join("/").replace(/^([A-Za-z])%3A/, "$1:"); };
+const fmtSize = n => !n ? "" : n > 1048576 ? (n / 1048576).toFixed(1) + "MB" : Math.max(1, Math.round(n / 1024)) + "KB";
+const nowKST = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+
+async function addFiles(id, files) {
+  const arr = getRefs(id).slice(); let n = 0;
+  for (const f of files) {
+    const key = "f-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    try { await idb.put(key, f); } catch (e) { toast("이 화면에서는 파일을 보관할 수 없습니다. 'URL'이나 '내 컴퓨터 파일 경로'로 넣어 주세요."); return; }
+    arr.push({ rid: key, kind: guessKind(f.name, f.type), src: "file", title: f.name, fileKey: key, fileName: f.name, mime: f.type, size: f.size, note: "", added: nowKST() }); n++;
+  }
+  setRefs(id, arr); toast(`${n}개 파일을 넣었습니다.`); openDetail(id);
+}
+
+// ---- 자료 추가·수정 창 ----
+const rdlg = $("#dlgRef"), rform = rdlg.querySelector("form");
+rform.kind.insertAdjacentHTML("afterbegin", `<option value="auto">자동 판별</option>`);
+let refCtx = null;
+function syncRefForm() {
+  const s = rform.src.value;
+  $("#lUrl").style.display = s === "url" ? "" : "none"; $("#lPath").style.display = s === "path" ? "" : "none"; $("#lFile").style.display = s === "file" && !(refCtx && refCtx.rid) ? "" : "none";
+  $("#refHint").innerHTML = { url: "유튜브 주소에 <b>?t=초</b>가 있으면 그 장면부터 재생합니다. 이미지·PDF 주소는 미리보기가 나옵니다.", file: "올린 파일은 이 브라우저에만 보관됩니다. 다른 기기로 옮기려면 'JSON 내보내기'에서 파일 포함을 고르세요.", path: "이 HTML을 <b>내 컴퓨터에서</b> 열었을 때 그 파일이 바로 열립니다(Claude탐색기 폴더 권장). 탐색기에서 Shift+우클릭 → '경로로 복사'한 값을 붙여 넣으면 됩니다.", none: "메모만 남깁니다." }[s];
+}
+rform.src.onchange = syncRefForm;
+function openRefForm(id, rid) {
+  const r = rid ? getRefs(id).find(x => x.rid === rid) : null;
+  refCtx = { id, rid };
+  $("#refTitle").textContent = r ? "참고 자료 수정" : "참고 자료 추가";
+  rform.kind.value = r ? r.kind : "auto"; rform.src.value = r ? r.src : "url"; rform.src.disabled = !!(r && r.src === "file");
+  rform.title.value = r ? r.title : ""; rform.url.value = r ? r.url || "" : ""; rform.path.value = r ? r.path || "" : ""; rform.note.value = r ? r.note || "" : ""; rform.file.value = "";
+  syncRefForm(); rdlg.showModal();
+}
+window.openRefForm = openRefForm;
+rdlg.addEventListener("close", async () => {
+  if (rdlg.returnValue !== "save" || !refCtx) return;
+  const { id, rid } = refCtx; const f = rform; const src = f.src.value;
+  if (src === "file" && !rid) {
+    if (!f.file.files.length) return toast("파일을 골라 주세요.");
+    const files = [...f.file.files]; const before = getRefs(id).length;
+    await addFiles(id, files);
+    const arr = getRefs(id).slice(); arr.slice(before).forEach(r => { if (f.kind.value !== "auto") r.kind = f.kind.value; if (f.note.value.trim()) r.note = f.note.value.trim(); if (files.length === 1 && f.title.value.trim()) r.title = f.title.value.trim(); });
+    setRefs(id, arr); openDetail(id); return;
+  }
+  const url = f.url.value.trim(), path = f.path.value.trim(), note = f.note.value.trim();
+  if (src === "url" && !url) return toast("URL을 입력해 주세요.");
+  if (src === "path" && !path) return toast("파일 경로를 입력해 주세요.");
+  if (src === "none" && !note && !f.title.value.trim()) return toast("메모를 입력해 주세요.");
+  let kind = f.kind.value;
+  if (kind === "auto") kind = src === "none" ? "memo" : guessKind(src === "url" ? url : path);
+  const arr = getRefs(id).slice(); const old = rid ? arr.find(x => x.rid === rid) : null;
+  const title = f.title.value.trim() || (src === "url" ? url.replace(/^https?:\/\//, "").slice(0, 60) : src === "path" ? path.split(/[\\/]/).pop() : "메모");
+  const r = Object.assign(old || { rid: "r-" + Date.now().toString(36), added: nowKST() }, { kind, src: old && old.src === "file" ? "file" : src, title, url: src === "url" ? url : "", path: src === "path" ? path : "", note });
+  if (!old) arr.push(r);
+  setRefs(id, arr); toast(old ? "자료를 고쳤습니다." : "자료를 넣었습니다."); openDetail(id);
+});
+window.delRef = async (id, rid) => {
+  if (!confirm("이 참고 자료를 지울까요?")) return;
+  const arr = getRefs(id).filter(x => x.rid !== rid); const r = getRefs(id).find(x => x.rid === rid);
+  if (r && r.fileKey) { try { await idb.del(r.fileKey); } catch (e) {} }
+  setRefs(id, arr); openDetail(id);
+};
+window.moveRef = (id, rid, dir) => { const arr = getRefs(id).slice(); const i = arr.findIndex(x => x.rid === rid); const j = i + dir; if (i < 0 || j < 0 || j >= arr.length) return; [arr[i], arr[j]] = [arr[j], arr[i]]; setRefs(id, arr); openDetail(id); };
+
+// ---- 크게 보기 ----
+window.viewRef = async (id, rid) => {
+  const r = getRefs(id).find(x => x.rid === rid); if (!r) return;
+  const u = r.src === "file" ? await fileUrl(r.fileKey) : r.src === "path" ? pathUrl(r.path) : r.url;
+  const yt = r.kind === "video" && r.src === "url" ? ytEmbed(u) : "";
+  $("#vwTitle").textContent = `${KIND[r.kind][0]} ${r.title}`; $("#vwOpen").href = u;
+  $("#vwBody").innerHTML = yt ? `<iframe src="${esc(yt)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
+    : r.kind === "image" ? `<img src="${esc(u)}" alt="">` : r.kind === "video" ? `<video src="${esc(u)}" controls autoplay></video>` : `<iframe src="${esc(u)}"></iframe>`;
+  $("#viewer").showModal();
+};
+$("#viewer").addEventListener("close", () => $("#vwBody").innerHTML = "");
+
+// ---- 상세 창 ----
+const STEP = ["개발·공개", "예약·주문", "생산 착수·실증", "양산·판매"];
+function stepHtml(d) {
+  const c = STAGES[d.stage] || "#6B7280";
+  if (d.layer === "case") return `<div class="step" style="--c:${c}"><div class="on">현장 투입 사례</div></div>`;
+  const k = STEP.indexOf(d.stage);
+  return `<div class="step" style="--c:${c}">` + STEP.map((s, i) => `<div class="${i === k ? "on" : i < k ? "past" : ""}">${s}</div>`).join("") + `</div>`;
+}
+const LOGX = (v, w, l = 1000, h = 400000) => Math.log(v / l) / Math.log(h / l) * w;
+function priceStrip(d) {
+  const all = allData().filter(x => x.usd), W = 480, H = 74, P = 14, w = W - 2 * P;
+  if (!d.usd) return `<div class="hint">가격이 공개되지 않아 위치를 표시하지 않습니다. 공개 가격이 있는 ${all.length}개 제품 분포만 보여 줍니다.</div>` + priceStripSvg(all, null, W, H, P, w);
+  const cheaper = all.filter(x => x.usd < d.usd).length;
+  return `<div class="hint">공개 가격 ${all.length}개 제품 중 <b>${cheaper + 1}번째로 저렴</b> (≈ $${d.usd.toLocaleString()}, ${esc(d.priceType)})</div>` + priceStripSvg(all, d, W, H, P, w);
+}
+function priceStripSvg(all, d, W, H, P, w) {
+  const ticks = [1000, 10000, 50000, 150000, 400000];
+  return `<svg viewBox="0 0 ${W} ${H}"><rect x="${P}" y="30" width="${w}" height="6" rx="3" fill="#E5E7EB"/>` +
+    [[1000, 10000, "#DBEAFE"], [10000, 50000, "#BFDBFE"], [50000, 150000, "#93C5FD"], [150000, 400000, "#60A5FA"]].map(([a, b, c]) => `<rect x="${P + LOGX(a, w)}" y="30" width="${LOGX(b, w) - LOGX(a, w)}" height="6" fill="${c}"/>`).join("") +
+    ticks.map(t => `<text x="${P + LOGX(t, w)}" y="56" text-anchor="middle" font-size="10">$${t >= 1000 ? t / 1000 + "k" : t}</text>`).join("") +
+    all.map(x => `<circle cx="${P + LOGX(x.usd, w)}" cy="33" r="${d && x.id === d.id ? 0 : 4}" fill="${REGION_C[x.region] || "#9CA3AF"}" opacity=".45"><title>${esc(x.company + " " + x.name)} ≈ $${x.usd.toLocaleString()}</title></circle>`).join("") +
+    (d ? `<path d="M${P + LOGX(d.usd, w)} 22 l-6 -10 h12 z" fill="${REGION_C[d.region]}"/><circle cx="${P + LOGX(d.usd, w)}" cy="33" r="8" fill="${REGION_C[d.region]}" stroke="#fff" stroke-width="2"/><text x="${Math.min(W - 60, Math.max(40, P + LOGX(d.usd, w)))}" y="9" text-anchor="middle" font-weight="700" font-size="11">${esc(d.name)}</text>` : "") +
+    `<text x="${P}" y="70" font-size="9.5" fill="#94A3B8">① 1만$ 미만 · ② 1~5만$ · ③ 5~15만$ · ④ 15만$ 이상 (로그 눈금)</text></svg>`;
+}
+async function refCard(id, r, i, n) {
+  const k = KIND[r.kind] || KIND.link; let pv = `<div class="pv">${k[0]}</div>`, u = "";
+  if (r.src === "file") u = await fileUrl(r.fileKey); else if (r.src === "path") u = pathUrl(r.path); else u = r.url || "";
+  const yt = r.kind === "video" && r.src === "url" ? ytEmbed(u) : "";
+  if (r.kind === "memo" || r.src === "none") pv = `<div class="pv memo">${esc(r.note || r.title)}</div>`;
+  else if (yt) pv = `<div class="pv"><iframe src="${esc(yt)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
+  else if (r.kind === "image" && u) pv = `<div class="pv"><img src="${esc(u)}" alt="" loading="lazy" onerror="this.replaceWith('🖼')"></div>`;
+  else if (r.kind === "video" && r.src === "file" && u) pv = `<div class="pv"><video src="${esc(u)}" controls preload="metadata" style="width:100%;height:100%"></video></div>`;
+  else if (r.kind === "pdf" && r.src === "file" && u) pv = `<div class="pv"><iframe src="${esc(u)}#toolbar=0&view=FitH" loading="lazy"></iframe></div>`;
+  const where = r.src === "file" ? `내 브라우저 보관 · ${esc(r.fileName || "")} ${fmtSize(r.size)}` : r.src === "path" ? `내 컴퓨터: ${esc(r.path)}` : r.src === "url" ? esc(u.replace(/^https?:\/\//, "").slice(0, 70)) : "메모";
+  const canView = u && (yt || ["image", "pdf", "video"].includes(r.kind));
+  const office = r.src === "url" && ["ppt", "doc", "sheet"].includes(r.kind) && /^https?:/.test(u) ? `<a href="https://view.officeapps.live.com/op/view.aspx?src=${encodeURIComponent(u)}" target="_blank" rel="noopener">온라인 미리보기</a>` : "";
+  return `<div class="ref">${pv}<div class="bx"><b>${k[0]} ${esc(r.title)}</b><div class="mt">${k[1]} · ${where}</div>${r.note && r.kind !== "memo" ? `<div>${esc(r.note)}</div>` : ""}
+    <div class="ac">${canView ? `<button type="button" onclick="viewRef('${id}','${r.rid}')">크게 보기</button>` : ""}${u ? `<a href="${esc(u)}" target="_blank" rel="noopener" ${r.src === "file" ? `download="${esc(r.fileName || r.title)}"` : ""}>${r.src === "file" ? "열기·내려받기" : "열기"}</a>` : ""}${office}
+    <button type="button" onclick="openRefForm('${id}','${r.rid}')">수정</button>${i > 0 ? `<button type="button" onclick="moveRef('${id}','${r.rid}',-1)">◀</button>` : ""}${i < n - 1 ? `<button type="button" onclick="moveRef('${id}','${r.rid}',1)">▶</button>` : ""}<button type="button" class="del" onclick="delRef('${id}','${r.rid}')">삭제</button></div>
+    <div class="mt" style="font-size:10.5px">넣은 날 ${esc(r.added || "-")}</div></div></div>`;
+}
+let detailId = null;
+async function openDetail(id) {
+  const d = allData().find(x => x.id === id); if (!d) return;
+  detailId = id; if (engine) engine.closeAll();
+  const refs = getRefs(id), rc = REGION_C[d.region] || "#6B7280";
+  const row = (k, v) => v ? `<dt>${k}</dt><dd>${esc(v)}</dd>` : "";
+  const src = (d.sources || []).map(([t, u]) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t)).join(" · ");
+  $("#dtTitle").textContent = `${d.layer === "case" ? "🏭" : "🤖"} ${d.name} — ${d.company}`;
+  const cards = await Promise.all(refs.map((r, i) => refCard(id, r, i, refs.length)));
+  $("#dtBody").innerHTML = `
+    <div class="dt-top"><span class="tag" style="background:${STAGES[d.stage]}">${esc(d.stage)}</span><span class="tag" style="background:${rc}">${esc(d.region)}</span><span class="tag" style="background:#374151">${esc(d.form || d.type)}</span>
+      <span style="font-size:13px">${esc(d.country)} ${esc(d.city || "")}</span>${d.year ? `<span class="badge">${d.year} 공개</span>` : ""}</div>
+    <div class="grid2">
+      <div class="card"><h4>상용화 단계 <small>DB '양산·출시'·'현황' 기준 분류</small></h4>${stepHtml(d)}<div class="hint" style="margin-top:4px">${esc(d.launch || "")}</div></div>
+      <div class="card"><h4>가격 위치 <small>USD 환산 참고치</small></h4>${d.layer === "case" ? `<div class="hint">현장 투입 사례는 가격 항목이 없습니다.</div>` : priceStrip(d)}</div>
+    </div>
+    <div class="card"><h4>핵심 정보</h4><dl class="dgrid">${row("핵심 수치", d.metrics)}${row("현황", d.summary)}${row("용도", d.use)}${row("기능·사양", d.spec)}${row("AI·기술", d.ai)}${row("고객·실적", d.customers)}</dl>
+      ${src ? `<div class="src">출처: ${src}</div>` : ""}</div>
+    <div class="card" id="refZone"><h4>📎 참고 자료 ${refs.length}건 <small>PPT·PDF·영상·이미지·링크·파일 경로·메모</small></h4>
+      <div class="refbar"><button type="button" class="primary" onclick="openRefForm('${id}')">＋ 자료 추가</button><button type="button" onclick="openEdit('${id}')">항목 정보 수정</button><button type="button" onclick="cityView('${id}');$('#dlgDetail').close()">🏙 지도에서 보기</button></div>
+      <div class="drop" id="dropZone" style="margin:8px 0">여기에 파일을 끌어다 놓거나, 이 창에서 <b>Ctrl+V</b>로 이미지·링크를 붙여 넣으세요</div>
+      <div class="refs">${cards.join("") || `<div class="hint">아직 넣은 자료가 없습니다.</div>`}</div></div>`;
+  const dz = $("#dropZone");
+  dz.ondragover = e => { e.preventDefault(); dz.classList.add("over"); }; dz.ondragleave = () => dz.classList.remove("over");
+  dz.ondrop = e => { e.preventDefault(); dz.classList.remove("over"); if (e.dataTransfer.files.length) addFiles(id, [...e.dataTransfer.files]); else { const t = e.dataTransfer.getData("text/uri-list") || e.dataTransfer.getData("text"); if (t) quickUrl(id, t); } };
+  if (!$("#dlgDetail").open) $("#dlgDetail").showModal();
+}
+window.openDetail = openDetail;
+function quickUrl(id, t) {
+  t = t.trim().split(/\s+/)[0]; if (!/^https?:\/\//.test(t)) return;
+  const arr = getRefs(id).slice(); arr.push({ rid: "r-" + Date.now().toString(36), kind: guessKind(t), src: "url", title: t.replace(/^https?:\/\//, "").slice(0, 60), url: t, note: "", added: nowKST() });
+  setRefs(id, arr); toast("링크를 넣었습니다."); openDetail(id);
+}
+$("#dlgDetail").addEventListener("paste", e => {
+  if (!detailId || ["INPUT", "TEXTAREA"].includes(e.target.tagName)) return;
+  const files = [...(e.clipboardData.files || [])]; if (files.length) { e.preventDefault(); return addFiles(detailId, files.map((f, i) => f.name && f.name !== "image.png" ? f : new File([f], `붙여넣은 이미지_${nowKST()}_${i + 1}.png`, { type: f.type }))); }
+  const t = e.clipboardData.getData("text"); if (t) quickUrl(detailId, t);
+});
+$("#dlgDetail").addEventListener("close", () => { detailId = null; $("#dtBody").innerHTML = ""; });
+
+// =========================================================
+//  v3: 인포그래픽
+// =========================================================
+function hbar(rows, { w = 380, lw = 92, rh = 24, fmt = v => v, unit = "" } = {}) {
+  const max = Math.max(1, ...rows.map(r => r.v)), bw = w - lw - 50, H = rows.length * rh + 4;
+  return `<svg viewBox="0 0 ${w} ${H}">` + rows.map((r, i) => `<g class="${r.act ? "clk" : ""}" ${r.act ? `onclick="${r.act}"` : ""}><title>${esc(r.l)} ${fmt(r.v)}${unit}</title>
+    <text x="${lw - 6}" y="${i * rh + 16}" text-anchor="end">${esc(r.l)}</text><rect x="${lw}" y="${i * rh + 5}" width="${bw}" height="14" rx="4" fill="#F1F5F9"/>
+    <rect x="${lw}" y="${i * rh + 5}" width="${Math.max(2, r.v / max * bw)}" height="14" rx="4" fill="${r.c || "#2563EB"}"/>
+    <text x="${lw + Math.max(2, r.v / max * bw) + 6}" y="${i * rh + 16}" font-weight="700">${fmt(r.v)}${unit}</text></g>`).join("") + `</svg>`;
+}
+function donut(rows, center) {
+  const tot = rows.reduce((s, r) => s + r.v, 0) || 1, R = 62, r0 = 38, cx = 80, cy = 80; let a = -Math.PI / 2;
+  const arc = (a0, a1) => { const L = a1 - a0 > Math.PI ? 1 : 0, p = (rr, aa) => `${cx + rr * Math.cos(aa)} ${cy + rr * Math.sin(aa)}`; return `M${p(R, a0)} A${R} ${R} 0 ${L} 1 ${p(R, a1)} L${p(r0, a1)} A${r0} ${r0} 0 ${L} 0 ${p(r0, a0)} Z`; };
+  const segs = rows.filter(r => r.v).map(r => { const a1 = a + r.v / tot * Math.PI * 2 - (r.v === tot ? 1e-4 : 0); const s = `<path class="clk" d="${arc(a, a1)}" fill="${r.c}" ${r.act ? `onclick="${r.act}"` : ""}><title>${esc(r.l)} ${r.v}</title></path>`; a = a1; return s; }).join("");
+  return `<svg viewBox="0 0 380 165">${segs}<text x="${cx}" y="${cy - 2}" text-anchor="middle" font-size="22" font-weight="800" fill="#111827">${tot}</text><text x="${cx}" y="${cy + 16}" text-anchor="middle" font-size="10.5">${esc(center)}</text>` +
+    rows.map((r, i) => `<g class="clk" ${r.act ? `onclick="${r.act}"` : ""}><rect x="172" y="${14 + i * 27}" width="12" height="12" rx="3" fill="${r.c}"/><text x="190" y="${24 + i * 27}">${esc(r.l)}</text><text x="376" y="${24 + i * 27}" text-anchor="end" font-weight="700">${r.v} (${Math.round(r.v / tot * 100)}%)</text></g>`).join("") + `</svg>`;
+}
+function ladder(items) {
+  const W = 1000, P = 70, w = W - P - 20, regs = Object.keys(REGION_C), lane = 30, top = 8, H = top + regs.length * lane + 34;
+  const ticks = [1000, 5000, 10000, 20000, 50000, 100000, 200000, 400000];
+  return `<svg viewBox="0 0 ${W} ${H}">` + ticks.map(t => `<line x1="${P + LOGX(t, w)}" x2="${P + LOGX(t, w)}" y1="${top}" y2="${top + regs.length * lane}" stroke="#EEF2F7"/><text x="${P + LOGX(t, w)}" y="${top + regs.length * lane + 14}" text-anchor="middle" font-size="11">$${t / 1000}k</text>`).join("") +
+    regs.map((g, i) => `<text x="6" y="${top + i * lane + 19}" font-size="12" fill="${REGION_C[g]}" font-weight="700">${g}</text>`).join("") +
+    items.filter(d => d.usd).map(d => { const i = regs.indexOf(d.region); return `<g class="clk" onclick="infoDetail('${d.id}')"><circle cx="${P + LOGX(d.usd, w)}" cy="${top + i * lane + 15}" r="8" fill="${REGION_C[d.region]}" stroke="#fff" stroke-width="1.5"/><title>${esc(d.company + " " + d.name)} ≈ $${d.usd.toLocaleString()} (${esc(d.priceType)})</title></g>`; }).join("") +
+    `<text x="6" y="${H - 4}" font-size="11" fill="#94A3B8">점을 누르면 상세 창 · 로그 눈금 · 위안·유로는 달러 환산 참고치</text></svg>`;
+}
+function yearStack(items) {
+  const yrs = [...new Set(items.map(d => d.year).filter(Boolean))].sort(), regs = Object.keys(REGION_C);
+  if (!yrs.length) return `<div class="hint">표시할 제품이 없습니다.</div>`;
+  const W = 380, H = 170, P = 14, bw = Math.min(40, (W - 2 * P) / yrs.length - 8), max = Math.max(...yrs.map(y => items.filter(d => d.year === y).length));
+  let cum = 0;
+  return `<svg viewBox="0 0 ${W} ${H}">` + yrs.map((y, i) => { const x = P + i * ((W - 2 * P) / yrs.length) + 4; let yb = H - 22; const n = items.filter(d => d.year === y).length; cum += n;
+    return regs.map(g => { const c = items.filter(d => d.year === y && d.region === g).length; if (!c) return ""; const h = c / max * (H - 60); yb -= h; return `<rect x="${x}" y="${yb}" width="${bw}" height="${h}" fill="${REGION_C[g]}"><title>${y} ${g} ${c}개</title></rect>`; }).join("") +
+      `<text x="${x + bw / 2}" y="${yb - 4}" text-anchor="middle" font-weight="700">${n}</text><text x="${x + bw / 2}" y="${H - 8}" text-anchor="middle" font-size="10">${y}</text>`; }).join("") +
+    `</svg><div class="hint">${regs.map(g => `<span class="dot" style="background:${REGION_C[g]}"></span> ${g}`).join(" &nbsp;")}</div>`;
+}
+window.infoFilter = (k, v) => {
+  if (k === "region") $("#fRegion").value = v; if (k === "type") $("#fType").value = v;
+  if (k === "stage") { hidden.clear(); Object.keys(STAGES).forEach(s => { if (s !== v) hidden.add(s); }); }
+  $("#dlgInfo").close(); render(); toast(`'${v}'만 보여 줍니다. 단계 칩·필터로 되돌릴 수 있습니다.`);
+};
+window.infoDetail = id => { $("#dlgInfo").close(); openDetail(id); };
+function openInfo() {
+  const rows = filtered(), P = rows.filter(d => d.layer !== "case"), all = allData().filter(d => d.layer !== "case");
+  const comps = new Set(P.map(d => d.company)).size, priced = P.filter(d => d.usd).map(d => d.usd).sort((a, b) => a - b);
+  const med = priced.length ? priced[Math.floor((priced.length - 1) / 2)] : 0, mass = P.filter(d => d.stage === "양산·판매").length;
+  const refsN = Object.keys(local.refs).reduce((s, k) => s + (local.refs[k] || []).length, 0);
+  $("#infoScope").textContent = P.length === all.length ? `전체 ${P.length}개 제품 기준` : `현재 필터: ${P.length}개 제품 (전체 ${all.length}개)`;
+  const regRows = Object.keys(REGION_C).map(g => ({ l: g, v: P.filter(d => d.region === g).length, c: REGION_C[g], act: `infoFilter('region','${g}')` }));
+  const stRows = Object.keys(STAGES).filter(s => s !== "현장 투입 사례").map(s => ({ l: s, v: P.filter(d => d.stage === s).length, c: STAGES[s], act: `infoFilter('stage','${s}')` }));
+  const types = [...new Set(P.map(d => d.type))].map(t => ({ l: t, v: P.filter(d => d.type === t).length, c: "#2563EB", act: `infoFilter('type','${t}')` })).sort((a, b) => b.v - a.v);
+  const ctry = {}; P.forEach(d => (ctry[d.country] = ctry[d.country] || new Set()).add(d.company));
+  const ctryRows = Object.entries(ctry).map(([k, s]) => ({ l: k, v: s.size, c: REGION_C[(P.find(d => d.country === k) || {}).region] })).sort((a, b) => b.v - a.v);
+  const share = [{ l: "AgiBot", v: 43, c: "#DC2626" }, { l: "Unitree", v: 31, c: "#F87171" }, { l: "Galbot·UBTech·Leju", v: 12, c: "#FCA5A5" }, { l: "기타", v: 14, c: "#CBD5E1" }];
+  let sx = 0;
+  const shareSvg = `<svg viewBox="0 0 380 96"><g>` + share.map(s => { const x = sx; sx += s.v / 100 * 360; return `<rect x="${10 + x}" y="10" width="${s.v / 100 * 360}" height="30" fill="${s.c}"><title>${s.l} ${s.v}%</title></rect>${s.v >= 10 ? `<text x="${10 + x + s.v / 100 * 180}" y="30" text-anchor="middle" font-weight="700" fill="#fff">${s.v}%</text>` : ""}`; }).join("") + `</g>` +
+    share.map((s, i) => `<rect x="${10 + (i % 2) * 180}" y="${50 + Math.floor(i / 2) * 15}" width="10" height="10" rx="2" fill="${s.c}"/><text x="${24 + (i % 2) * 180}" y="${59 + Math.floor(i / 2) * 15}" font-size="10.5">${s.l}</text>`).join("") + `<text x="10" y="90" font-size="10" fill="#94A3B8">상위 5개사 86% · 2025 연간 1위 AgiBot 5,168대(39%, Omdia)</text></svg>`;
+  const fc = [{ l: "2026", v: 7.5, c: "#93C5FD" }, { l: "2030", v: 89, c: "#3B82F6" }, { l: "2035", v: 648, c: "#1D4ED8" }, { l: "2035 보수", v: 70, c: "#CBD5E1" }];
+  $("#infoBody").innerHTML = `
+    <div class="kpis">
+      <div class="kpi"><b>${P.length}개</b><span>휴머노이드 제품 · ${comps}개 기업</span></div>
+      <div class="kpi"><b>${mass}개</b><span>양산·판매 단계 (${P.length ? Math.round(mass / P.length * 100) : 0}%)</span></div>
+      <div class="kpi"><b>${med ? "$" + Math.round(med / 1000) + "k" : "-"}</b><span>공개 가격 중앙값 (${priced.length}개 기준)</span></div>
+      <div class="kpi"><b>1.9~2.2만 대</b><span>H1 2026 세계 출하 (SAG·Counterpoint)</span></div>
+      <div class="kpi"><b>97%+</b><span>중국 업체 출하 비중 (SAG)</span></div>
+      <div class="kpi"><b>648만 대</b><span>2035 출하 전망 (Goldman Sachs)</span></div>
+      <div class="kpi"><b>${refsN}건</b><span>내가 넣은 참고 자료</span></div>
+    </div>
+    <div class="grid2" style="margin-top:10px">
+      <div class="card"><h4>권역별 제품 수 <small>막대를 누르면 지도 필터</small></h4>${hbar(regRows, { unit: "개" })}</div>
+      <div class="card"><h4>상용화 단계 <small>조각을 누르면 그 단계만</small></h4>${donut(stRows, "제품")}</div>
+      <div class="card" style="grid-column:1/-1"><h4>가격 사다리 <small>공개 가격 ${priced.length}개 · 권역별</small></h4>${ladder(P)}</div>
+      <div class="card"><h4>최초 공개 연도 <small>권역별 누적</small></h4>${yearStack(P)}</div>
+      <div class="card"><h4>형태 분포 <small>막대를 누르면 지도 필터</small></h4>${hbar(types, { unit: "개" })}
+        <h4 style="margin-top:10px">국가별 본사 수</h4>${hbar(ctryRows, { unit: "곳" })}</div>
+      <div class="card"><h4>H1 2026 출하 점유율 <small>Counterpoint (2026.8)</small></h4>${shareSvg}</div>
+      <div class="card"><h4>세계 출하 전망 (만 대) <small>Goldman Sachs 2026.8 · 보수: Interact Analysis</small></h4>${hbar(fc, { lw: 70, fmt: v => v.toLocaleString(), unit: "만" })}
+        <div class="src">2035년 매출 전망 $1,380억(Goldman) vs 약 $150억(Interact) · 기관마다 집계 기준이 다름</div></div>
+    </div>
+    <div class="src" style="margin-top:8px">자료: 「전 세계 휴머노이드 로봇 총조사」 v2·DB v2 (2026-11-25). 출하·전망 수치는 필터와 관계없이 시장 전체 기준입니다.</div>`;
+  $("#dlgInfo").showModal();
+}
+$("#bInfo").onclick = openInfo;
+window.openInfo = openInfo;
 
 // ---- 추가·수정·삭제 ----
 const dlg = $("#dlgEdit"), form = dlg.querySelector("form");
@@ -1922,8 +2416,14 @@ $("#bAdd").onclick = () => {
 function bindMapClick() { engine.onMapClick(ll => { if (!addMode) return; addMode = false; engine.setCursor(""); openEdit(null, ll); }); }
 
 // ---- JSON 내보내기·불러오기 ----
-$("#bExport").onclick = () => {
-  const out = { exported: new Date().toISOString(), items: allData(), notes: NOTES };
+$("#bExport").onclick = async () => {
+  const refs = {}; allData().forEach(d => { const r = getRefs(d.id); if (r.length) refs[d.id] = r; });
+  const keys = Object.values(refs).flat().filter(r => r.fileKey).map(r => r.fileKey);
+  const out = { exported: new Date().toISOString(), version: "v3", items: allData(), notes: NOTES, refs };
+  if (keys.length && confirm(`올린 파일 ${keys.length}개도 JSON에 담을까요?\n[확인] 파일 포함(다른 기기로 옮길 때, 용량 커짐)\n[취소] 링크·경로·메모 목록만`)) {
+    out.files = {};
+    for (const k of keys) { try { const b = await idb.get(k); if (b) out.files[k] = { type: b.type, data: await new Promise(ok => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.readAsDataURL(b); }) }; } catch (e) {} }
+  }
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2)], { type: "application/json" }));
   a.download = `휴머노이드맵_데이터_${new Date().toISOString().slice(0, 10)}.json`; a.click();
@@ -1935,7 +2435,10 @@ $("#fileIn").onchange = async e => {
   try {
     const j = JSON.parse(await file.text()); const arr = Array.isArray(j) ? j : (j.items || j.cities);
     let n = 0; (arr || []).forEach(d => { if (d && d.id && typeof d.lat === "number" && typeof d.lng === "number") { local.upserts[d.id] = d; local.deleted = local.deleted.filter(x => x !== d.id); n++; } });
-    saveLocal(); render(); toast(`${n}개 항목을 불러왔습니다.`);
+    let rn = 0, fn = 0;
+    if (j.refs) Object.entries(j.refs).forEach(([id, rs]) => { if (Array.isArray(rs)) { local.refs[id] = rs; rn += rs.length; } });
+    if (j.files) for (const [k, f] of Object.entries(j.files)) { try { const b = await (await fetch(f.data)).blob(); await idb.put(k, b); fn++; } catch (e) {} }
+    saveLocal(); render(); toast(`${n}개 항목${rn ? `, 참고 자료 ${rn}건` : ""}${fn ? `(파일 ${fn}개)` : ""}을 불러왔습니다.`);
   } catch (err) { toast("JSON 파일을 읽지 못했습니다."); }
   e.target.value = "";
 };
