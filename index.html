@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AiZiA 휴머노이드 맵 — 전세계 휴머노이드 현황</title>
+<title>AiZiA Humanoid Map — 전세계 휴머노이드 현황</title>
 <link rel="icon" type="image/svg+xml" href="assets/aizia-logo.svg">
-<meta name="description" content="AiZiA 휴머노이드 맵: 전세계 휴머노이드 로봇의 제품·가격·현장 투입 사례를 3D 지구본·2D 지도로 정리 (이룸·이음 공동조사)">
+<meta name="description" content="AiZiA Humanoid Map (with IRUM · IEUM): 전세계 휴머노이드 로봇의 제품·가격·현장 투입 사례를 3D 지구본·2D 지도로 정리 (이룸·이음 공동조사)">
 <style>
 
 :root{--blue:#2563EB;--ink:#111827;--mute:#6B7280;--line:#E5E7EB;--bg:#F8FAFC}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--bg)}
 header{background:var(--blue);color:#fff;padding:12px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
-header h1{font-size:18px;margin:0}@media (max-width:800px){header .hsub{display:none}}header .sub{font-size:13px;opacity:.9}
+header h1{font-size:18px;margin:0}@media (max-width:800px){header .hsub{font-size:11px!important;display:block}}header .sub{font-size:13px;opacity:.9}
 header .btns{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
 button{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer}
 header button{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.4)}
@@ -207,6 +207,10 @@ dialog.wide .bd{max-height:80vh}
 .sp-slide:not(.full){overflow-y:auto;overflow-x:hidden}
 .sp-photo{width:33%;min-width:0;background:#14213a;border-right:1px solid #45546b;cursor:pointer}
 .sp-photo[hidden]{display:none}
+.robot-illu .illu-box{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:10px 8px 0;background:radial-gradient(120% 90% at 50% 35%,color-mix(in srgb,var(--c) 38%,#0B1530) 0%,#14213a 70%)}
+.robot-illu svg{height:100%;max-width:100%;animation:picIn .7s cubic-bezier(.2,.8,.2,1)}
+.robot-illu svg .rb-body{animation:bob 3.2s ease-in-out infinite}.robot-illu svg .rb-eye{animation:eye 2.4s ease-in-out infinite}
+@keyframes eye{50%{opacity:.45}}@keyframes picIn{from{opacity:0;transform:translateX(-18px) scale(.96)}to{opacity:1;transform:none}}
 .robot-photo{display:flex;flex-direction:column;gap:0;margin:0;height:100%;min-width:0}
 .robot-photo img{display:block;min-height:0;width:100%;flex:1;object-fit:contain}
 .robot-photo figcaption{line-height:1.4;font-size:11px;padding:7px 10px;color:#dbeafe;overflow-wrap:anywhere}
@@ -238,7 +242,7 @@ dialog.wide .bd{max-height:80vh}
 </head>
 <body>
 <header>
-  <h1 style="display:flex;align-items:center;gap:9px"><a href="https://www.youtube.com/@AiZiALab" target="_blank" rel="noopener" title="AiZiA 유튜브 채널 (@AiZiALab)" aria-label="AiZiA 유튜브 채널" style="display:flex"><svg width="40" height="40" aria-hidden="true" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="azc"><circle cx="512" cy="512" r="500"/></clipPath></defs><g clip-path="url(#azc)"><rect width="1024" height="1024" fill="#2563EB"/><g aria-label="AiZiA" transform="translate(120.23001282599404,637.6819153484395) scale(0.3505771697306541,-0.3505771697306541)"><path d="M527 0 475 170H215L163 0H0L252 717H437L690 0ZM387 463Q382 480 374.0 506.0Q366 532 358.0 559.0Q350 586 345 606Q340 586 331.5 556.5Q323 527 315.5 500.5Q308 474 304 463L253 297H439Z" fill="#FFFFFF" transform="translate(0,0)"/><path d="M555 0H24V98L366 589H33V714H546V616L204 125H555Z" fill="#000000" transform="translate(828,0)"/><path d="M527 0 475 170H215L163 0H0L252 717H437L690 0ZM387 463Q382 480 374.0 506.0Q366 532 358.0 559.0Q350 586 345 606Q340 586 331.5 556.5Q323 527 315.5 500.5Q308 474 304 463L253 297H439Z" fill="#FFFFFF" transform="translate(1545,0)"/><rect x="690" y="0" width="162" height="335" fill="#FFFFFF"/><circle cx="771" cy="450" r="62" fill="#FFFFFF"/><rect x="1383" y="0" width="162" height="335" fill="#FFFFFF"/><circle cx="1464" cy="450" r="62" fill="#FFFFFF"/></g></g><circle cx="512" cy="512" r="490" fill="none" stroke="#fff" stroke-width="40"/></svg></a><span>AiZiA 휴머노이드 맵 <span class="hsub" style="font-weight:400;font-size:13px;opacity:.85">전세계 휴머노이드 현황 · 이룸·이음 공동조사</span></span></h1>
+  <h1 style="display:flex;align-items:center;gap:9px"><a href="https://www.youtube.com/@AiZiALab" target="_blank" rel="noopener" title="AiZiA 유튜브 채널 (@AiZiALab)" aria-label="AiZiA 유튜브 채널" style="display:flex"><svg width="40" height="40" aria-hidden="true" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="azc"><circle cx="512" cy="512" r="500"/></clipPath></defs><g clip-path="url(#azc)"><rect width="1024" height="1024" fill="#2563EB"/><g aria-label="AiZiA" transform="translate(120.23001282599404,637.6819153484395) scale(0.3505771697306541,-0.3505771697306541)"><path d="M527 0 475 170H215L163 0H0L252 717H437L690 0ZM387 463Q382 480 374.0 506.0Q366 532 358.0 559.0Q350 586 345 606Q340 586 331.5 556.5Q323 527 315.5 500.5Q308 474 304 463L253 297H439Z" fill="#FFFFFF" transform="translate(0,0)"/><path d="M555 0H24V98L366 589H33V714H546V616L204 125H555Z" fill="#000000" transform="translate(828,0)"/><path d="M527 0 475 170H215L163 0H0L252 717H437L690 0ZM387 463Q382 480 374.0 506.0Q366 532 358.0 559.0Q350 586 345 606Q340 586 331.5 556.5Q323 527 315.5 500.5Q308 474 304 463L253 297H439Z" fill="#FFFFFF" transform="translate(1545,0)"/><rect x="690" y="0" width="162" height="335" fill="#FFFFFF"/><circle cx="771" cy="450" r="62" fill="#FFFFFF"/><rect x="1383" y="0" width="162" height="335" fill="#FFFFFF"/><circle cx="1464" cy="450" r="62" fill="#FFFFFF"/></g></g><circle cx="512" cy="512" r="490" fill="none" stroke="#fff" stroke-width="40"/></svg></a><span>AiZiA Humanoid Map <span class="hsub" style="font-weight:400;font-size:13px;opacity:.85">with IRUM · IEUM (이룸, 이음)</span></span></h1>
   <span class="sub" id="sub"></span>
   <div class="btns">
     <a class="catalog-link" href="research/china.html">중국 모델 총람 ↗</a>
@@ -365,8 +369,8 @@ dialog.wide .bd{max-height:80vh}
       <div>· 왼쪽 목록에서 휴머노이드를 고르면 지도가 그 위치로 날아가면서 지도 위에 슬라이드가 자동으로 넘어갑니다: 표지 → 가격·상용화 단계 → 현황 → 기술·고객 → 넣어 둔 참고 자료(이미지·영상·유튜브·PDF·메모).<br>· <b>슬라이드(자료)를 누르면 사라집니다.</b> Esc 키나 ✕로도 닫힙니다. ◀ ⏸ ▶와 아래 점으로 넘기거나 멈출 수 있고, 두 바퀴 돌면 멈춥니다.<br>· 영상은 소리 없이 자동 재생됩니다. 소리와 함께 보려면 '📋 상세·자료'에서 '크게 보기'를 누르세요.<br>· 지도 점의 팝업에 있는 '▶ 슬라이드'로도 열 수 있고, 목록 위 '▶ 선택 시 지도 위 슬라이드'를 끄면 예전처럼 팝업만 나옵니다.</div>
       <b>중국 모델 총람과 이미지</b>
       <div>‘중국 모델 총람’에서 제조사별 기체·옵션, 가격 관측과 근거를 확인할 수 있습니다. 지도에서 ‘이미지 있는 모델’을 선택하면 공개 이미지가 수록된 기체만 남습니다. 각 이미지의 원본과 이용 조건은 캡션에 있습니다.</div>
-      <b>🤝 이룸·이음 공동조사</b>
-      <div>· 제품 1~40번(h01~h40)과 현장 5곳은 이룸 원자료, 41~81번(h41~h81)과 현장 6곳은 이음이 추가했습니다. 왼쪽 위 '수록' 선택으로 나눠 볼 수 있습니다.<br>· 서로 수정할 때는 같은 id를 유지하고 'JSON 내보내기' 파일과 변경 근거(출처·확인일)를 함께 주고받습니다.</div>
+      <b>🤝 이룸·이음 공동조사 (with IRUM · IEUM)</b>
+      <div>· IRUM(이룸) = Claude, IEUM(이음) = GPT — James가 함께 쓰는 AI 조사 파트너 이름입니다.<br>· 제품 1~40번(h01~h40)과 현장 5곳은 이룸 원자료, 41~81번(h41~h81)과 현장 6곳은 이음이 추가했습니다. 왼쪽 위 '수록' 선택으로 나눠 볼 수 있습니다.<br>· 서로 수정할 때는 같은 id를 유지하고 'JSON 내보내기' 파일과 변경 근거(출처·확인일)를 함께 주고받습니다.</div>
       <b>💲 가격 정보 (v5 재조사)</b>
       <div>· 가격 구분: 공개가(제조사) · 판매처가(리셀러, 관세·VAT 포함 가능) · 예시가 · 평균가 · 목표가(경영진 발언·보도) · 추정(제3자·노조 추정) · 보도가 · 철회 · 미공개.<br>· 가격 사다리에는 비교 가능한 가격이 있는 제품만 표시됩니다. 목표가, 예약 단계의 예상가, 과거 출시가와 제작비는 원문에서 확인할 수 있습니다. 인포그래픽의 「💲 가격 조사표」에서 원문과 출처 링크를 볼 수 있습니다.</div>
       <b>📊 인포그래픽</b>
@@ -5286,6 +5290,40 @@ function photoFor(d) {
   return d.layer !== "case" && Object.hasOwn(globalThis.HUMANOID_PHOTOS || {}, d.id)
     ? globalThis.HUMANOID_PHOTOS[d.id] : null;
 }
+function robotKind(d) {
+  const f = (d.form || d.type || "") + "";
+  if (d.layer === "case") return "case";
+  if (/바퀴/.test(f)) return "wheel";
+  if (/소셜|인간형/.test(f)) return "social";
+  if (/상체|모듈|플랫폼/.test(f)) return "upper";
+  if (/소형/.test(f)) return "small";
+  return "biped";
+}
+function robotSvg(kind, c) {
+  const g = `<defs><linearGradient id="rbM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1F5F9"/><stop offset="1" stop-color="#94A3B8"/></linearGradient>
+    <linearGradient id="rbD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#334155"/><stop offset="1" stop-color="#0F172A"/></linearGradient>
+    <radialGradient id="rbG"><stop offset="0" stop-color="${c}" stop-opacity=".9"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient></defs>`;
+  const head = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h * .38}" fill="url(#rbM)"/><rect x="${x + w * .13}" y="${y + h * .3}" width="${w * .74}" height="${h * .34}" rx="${h * .17}" fill="url(#rbD)"/><rect class="rb-eye" x="${x + w * .2}" y="${y + h * .38}" width="${w * .6}" height="${h * .16}" rx="${h * .08}" fill="${c}"/>`;
+  const torso = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="22" fill="url(#rbM)"/><rect x="${x + w * .22}" y="${y + h * .18}" width="${w * .56}" height="${h * .42}" rx="14" fill="url(#rbD)"/><circle class="rb-eye" cx="${x + w / 2}" cy="${y + h * .39}" r="${w * .09}" fill="${c}"/>`;
+  const arms = (y, h, x1, x2) => `<rect x="${x1}" y="${y}" width="20" height="${h}" rx="10" fill="url(#rbM)"/><rect x="${x2}" y="${y}" width="20" height="${h}" rx="10" fill="url(#rbM)"/><circle cx="${x1 + 10}" cy="${y + h + 6}" r="9" fill="#475569"/><circle cx="${x2 + 10}" cy="${y + h + 6}" r="9" fill="#475569"/>`;
+  const legs = (y, h) => `<rect x="70" y="${y}" width="25" height="${h}" rx="12" fill="url(#rbM)"/><rect x="105" y="${y}" width="25" height="${h}" rx="12" fill="url(#rbM)"/><rect x="62" y="${y + h - 6}" width="38" height="14" rx="7" fill="#475569"/><rect x="100" y="${y + h - 6}" width="38" height="14" rx="7" fill="#475569"/><rect x="72" y="${y + h * .45}" width="21" height="6" rx="3" fill="${c}" opacity=".7"/><rect x="107" y="${y + h * .45}" width="21" height="6" rx="3" fill="${c}" opacity=".7"/>`;
+  const neck = y => `<rect x="90" y="${y}" width="20" height="12" rx="4" fill="#64748B"/>`;
+  let b = "";
+  if (kind === "wheel") b = head(68, 34, 64, 54) + neck(86) + torso(56, 96, 88, 96) + arms(104, 78, 32, 148) + `<rect x="84" y="190" width="32" height="26" rx="6" fill="#64748B"/><rect x="46" y="214" width="108" height="40" rx="18" fill="url(#rbD)" stroke="${c}" stroke-opacity=".6"/><circle cx="68" cy="258" r="12" fill="#1E293B" stroke="#64748B" stroke-width="4"/><circle cx="132" cy="258" r="12" fill="#1E293B" stroke="#64748B" stroke-width="4"/>`;
+  else if (kind === "upper") b = head(68, 40, 64, 54) + neck(92) + torso(56, 102, 88, 92) + arms(110, 80, 32, 148) + `<rect x="88" y="194" width="24" height="52" rx="6" fill="#64748B"/><rect x="52" y="244" width="96" height="16" rx="8" fill="url(#rbD)" stroke="${c}" stroke-opacity=".6"/>`;
+  else if (kind === "social") b = `<ellipse cx="100" cy="98" rx="52" ry="60" fill="url(#rbM)"/><ellipse cx="100" cy="104" rx="38" ry="40" fill="url(#rbD)"/><circle class="rb-eye" cx="84" cy="98" r="8" fill="${c}"/><circle class="rb-eye" cx="116" cy="98" r="8" fill="${c}"/><path d="M86 122 Q100 132 114 122" stroke="${c}" stroke-width="4" fill="none" stroke-linecap="round"/>` + neck(156) + `<path d="M40 250 Q44 178 100 168 Q156 178 160 250 Z" fill="url(#rbM)"/><circle class="rb-eye" cx="100" cy="206" r="9" fill="${c}"/>`;
+  else if (kind === "small") b = `<g transform="translate(100 160) scale(.9) translate(-100 -160)">` + head(56, 24, 88, 74) + neck(98) + torso(62, 108, 76, 74) + arms(114, 58, 38, 142) + legs(180, 68) + `</g>`;
+  else b = head(70, 20, 60, 52) + neck(70) + torso(58, 80, 84, 92) + arms(88, 82, 34, 146) + `<rect x="66" y="166" width="68" height="20" rx="10" fill="#64748B"/>` + legs(182, 82);
+  const floor = `<ellipse cx="100" cy="282" rx="70" ry="9" fill="#000" opacity=".35"/><circle cx="100" cy="140" r="120" fill="url(#rbG)" opacity=".28"/>`;
+  const badge = kind === "case" ? `<g transform="translate(150 30)"><circle r="20" fill="${c}"/><text y="7" text-anchor="middle" font-size="20">🏭</text></g>` : "";
+  if (kind === "case") b = head(70, 20, 60, 52) + neck(70) + torso(58, 80, 84, 92) + arms(88, 82, 34, 146) + `<rect x="66" y="166" width="68" height="20" rx="10" fill="#64748B"/>` + legs(182, 82);
+  return `<svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" role="img">${g}${floor}<g class="rb-body">${b}</g>${badge}</svg>`;
+}
+function illuFigure(d) {
+  const c = STAGES[d.stage] || "#6B7280";
+  return `<figure class="robot-photo robot-illu" style="--c:${c}"><div class="illu-box">${robotSvg(robotKind(d), c)}</div>
+    <figcaption><span class="photo-model">${esc(d.name)}</span>일러스트 · 실제 모습과 다릅니다</figcaption></figure>`;
+}
 function photoFigure(p) {
   return `<figure class="robot-photo"><img src="${esc(p.src)}" alt="${esc(p.alt)}">
     <figcaption><span class="photo-model">${esc(p.label || p.title || p.alt)}</span>${esc(p.credit)} · <a href="${esc(p.source)}" target="_blank" rel="noopener">이미지 원본</a> · <a href="${esc(p.licenseUrl)}" target="_blank" rel="noopener">${esc(p.license)}</a>${p.changes ? " · " + esc(p.changes) : ""}</figcaption></figure>`;
@@ -5293,7 +5331,7 @@ function photoFigure(p) {
 function photoStatus(d) {
   if (d.layer === "case") return "";
   const source = (d.sources || []).find(entry => Array.isArray(entry) && /^https?:\/\//i.test(entry[1]));
-  return `<div class="photo-status">등록된 모델 이미지가 없습니다.${source ? ` <a href="${esc(source[1])}" target="_blank" rel="noopener" title="${esc(source[0])}">관련 자료 보기 ↗</a>` : ""}</div>`;
+  return `<div class="photo-status">등록된 모델 사진이 없어 일러스트로 표시합니다.${source ? ` <a href="${esc(source[1])}" target="_blank" rel="noopener" title="${esc(source[0])}">관련 자료 보기 ↗</a>` : ""}</div>`;
 }
 document.addEventListener("error", event => {
   const img = event.target;
@@ -5565,8 +5603,8 @@ async function openSpot(id, opener = null) {
   const slides = await buildSlides(d);
   if (spot.id !== id) return;
   spot.slides = slides;
-  spot.photo = photoFor(d);
-  el.querySelector(".sp-photo").innerHTML = spot.photo ? photoFigure(spot.photo) : "";
+  spot.photo = photoFor(d) || (d.layer !== "case" ? { illu: true } : null);
+  el.querySelector(".sp-photo").innerHTML = spot.photo ? (spot.photo.illu ? illuFigure(d) : photoFigure(spot.photo)) : "";
   el.classList.remove("out"); el.classList.add("on");
   showSlide(0);
   if (opener) el.querySelector('[data-a="pause"]').focus({ preventScroll: true });
