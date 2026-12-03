@@ -179,6 +179,47 @@ globalThis.HUMANOID_PHOTOS = {
     "originalTitle": "t1.png",
     "kind": "render"
   },
+  "h38": {
+    "src": "assets/photos/robotis-ffw-sg2-lab.png",
+    "title": "AI Worker FFW-SG2 · 이동형 · 실물 사진",
+    "credit": "ROBOTIS",
+    "source": "https://github.com/ROBOTIS-GIT/ai_worker_website/blob/63163fb3cdc29817d1dff0e98c66937d2ba2236b/docs/public/release_note/ai_worker/1.1.5/ffw_sg2.png",
+    "productUrl": "https://www.robotis.com/shop/item.php?it_id=905-0054-000",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/ROBOTIS-GIT/ai_worker_website/blob/63163fb3cdc29817d1dff0e98c66937d2ba2236b/LICENSE",
+    "alt": "실내에서 촬영한 로보티즈 AI Worker FFW-SG2 전신. 양팔 아래로 수직 기둥과 바퀴가 달린 검은색 베이스가 보인다.",
+    "changes": "",
+    "originalTitle": "ffw_sg2.png",
+    "kind": "photo",
+    "additionalImages": [
+      {
+        "src": "assets/photos/robotis-ffw-sg2.webp",
+        "title": "AI Worker FFW-SG2 · 이동형 · 시뮬레이션 렌더",
+        "credit": "© 2025 ROBOTIS CO., LTD.",
+        "source": "https://github.com/ROBOTIS-GIT/robotis_mujoco_menagerie/blob/d8344c0dbe7a00208d0301111523dde65efc174a/robotis_ffw/ffw_sg2.png",
+        "productUrl": "https://www.robotis.com/shop/item.php?it_id=905-0054-000",
+        "license": "Apache-2.0",
+        "licenseUrl": "https://github.com/ROBOTIS-GIT/robotis_mujoco_menagerie/blob/d8344c0dbe7a00208d0301111523dde65efc174a/robotis_ffw/LICENSE",
+        "alt": "양팔과 집게형 그리퍼, 바퀴가 달린 이동 베이스를 갖춘 로보티즈 FFW-SG2의 MuJoCo 전신 렌더",
+        "changes": "비율 유지 축소·WebP 변환",
+        "originalTitle": "ffw_sg2.png",
+        "kind": "render"
+      },
+      {
+        "src": "assets/photos/robotis-ffw-bg2.webp",
+        "title": "AI Worker FFW-BG2 · 고정형 · 시뮬레이션 렌더",
+        "credit": "© 2025 ROBOTIS CO., LTD.",
+        "source": "https://github.com/ROBOTIS-GIT/robotis_mujoco_menagerie/blob/d8344c0dbe7a00208d0301111523dde65efc174a/robotis_ffw/ffw_bg2.png",
+        "productUrl": "https://www.robotis.com/shop/item.php?it_id=905-0051-000",
+        "license": "Apache-2.0",
+        "licenseUrl": "https://github.com/ROBOTIS-GIT/robotis_mujoco_menagerie/blob/d8344c0dbe7a00208d0301111523dde65efc174a/robotis_ffw/LICENSE",
+        "alt": "양팔과 집게형 그리퍼가 고정 베이스 위에 장착된 로보티즈 FFW-BG2의 MuJoCo 전신 렌더",
+        "changes": "비율 유지 축소·WebP 변환",
+        "originalTitle": "ffw_bg2.png",
+        "kind": "render"
+      }
+    ]
+  },
   "h45": {
     "src": "assets/photos/robotis-op3.webp",
     "title": "ROBOTIS OP3 · 시뮬레이션 렌더",

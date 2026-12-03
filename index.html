@@ -219,8 +219,8 @@ dialog.wide .bd{max-height:80vh}
 .robot-photo a:focus-visible,.photo-status a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .photo-status{font-size:12px;line-height:1.6;color:#cbd5e1}
 .photo-unavailable{margin:auto;padding:10px;text-align:center;font-size:12px;color:#cbd5e1}
-.detail-photo{display:flex;justify-content:center;background:#14213a;border-radius:10px;overflow:hidden}
-.detail-photo .robot-photo{height:auto;width:100%}
+.detail-photo{display:flex;flex-wrap:wrap;justify-content:center;background:#14213a;border-radius:10px;overflow:hidden}
+.detail-photo .robot-photo{height:auto;flex:1 1 210px}
 .detail-photo img{max-height:300px;flex:none}
 .detail-photo a{color:#bfdbfe}
 .detail-photo .photo-status{margin:8px 12px}
@@ -391,7 +391,7 @@ dialog.wide .bd{max-height:80vh}
 </dialog>
 <div class="toast" id="toast"></div>
 
-<script src="assets/photos.js"></script>
+<script src="assets/photos.js?v=20261203"></script>
 <script>
 // ============================================================
 //  휴머노이드 맵 데이터 — 이 배열에 항목을 추가·수정하면 지도가 보강됩니다.
@@ -2190,7 +2190,7 @@ const ITEM_DATA = [
 "use": "연구·작업",
 "metrics": "AI 워커 유럽 판매처 표시가 €64,800부터. 차트의 USD 값은 AI 워커 기준. AI 사피엔스 K1은 한국공학대학교 산학협력단 조달 구성 대당 5,940만 원(부가세·규격서 부속품 포함, 2대 총 1억 1,880만 원). 일반 판매 정가는 미확인. · 2026 공개",
 "summary": "2026 로보월드에서 AI 사피엔스 공식 출시(2026.11), AI 워커는 CJ대한통운 물류센터 실증",
-"spec": "핵심 코드 오픈 공개",
+"spec": "AI Worker FFW-SG2는 스워브 바퀴로 이동하고, FFW-BG2는 고정형 베이스를 사용한다. 두 모델 모두 양팔과 그리퍼를 갖췄다.",
 "ai": "오픈소스 생태계",
 "customers": "한국공학대학교 산학협력단(K1 조달). CJ대한통운과 물류 휴머노이드 하드웨어 협업. CJ가 발표한 현장 모델명은 미기재.",
 "launch": "2026 공개 → 2026.11 공식 출시",
@@ -2200,8 +2200,16 @@ const ITEM_DATA = [
 "priceType": "판매처가",
 "priceText": "AI 워커 유럽 판매처 표시가 €64,800부터. 차트의 USD 값은 AI 워커 기준. AI 사피엔스 K1은 한국공학대학교 산학협력단 조달 구성 대당 5,940만 원(부가세·규격서 부속품 포함, 2대 총 1억 1,880만 원). 일반 판매 정가는 미확인.",
 "priceUpd": "2026-11-27",
-"updated": "2026-11-27",
+"updated": "2026-12-03",
 "sources": [
+[
+"로보티즈 공식몰 · AI Worker FFW-SG2 이동형",
+"https://www.robotis.com/shop/item.php?it_id=905-0054-000"
+],
+[
+"로보티즈 공식몰 · AI Worker FFW-BG2 고정형",
+"https://www.robotis.com/shop/item.php?it_id=905-0051-000"
+],
 [
 "나라장터 개찰·계약 정보 재게시 · 한국공학대학교 산학협력단, R26BK01763266",
 "https://open.114.ai.kr/procure/tender/R26BK01763266"
@@ -4840,6 +4848,7 @@ const NOTES = [{"title": "쿠팡 물류센터 · 레인보우로보틱스 RB-Y1"
 const MARKET = [["H1 2026 세계 출하량", "약 22,000대 (전년 대비 약 300%↑)", "Counterpoint Research (2026.8)"], ["H1 2026 세계 출하량", "약 19,100대, 중국 업체 97%+", "Smart Analytics Global (2026.8)"], ["H1 2026 1위", "AgiBot 약 9,700대(43%) / SAG 기준 8,400대(44%)", "Counterpoint / SAG"], ["H1 2026 2위", "Unitree 7,000대+(31%) / SAG 기준 5,900대", "Counterpoint / SAG"], ["H1 2026 3~5위", "Galbot, UBTech, Leju (상위 5개사 86%)", "Counterpoint"], ["2025 연간 1위", "AgiBot 5,168대(39%)", "Omdia"], ["2026 연간 전망", "50,000대+ / 약 60,000대·매출 약 $16억", "Counterpoint / SAG"], ["2026 → 2030 → 2035", "7.5만 → 89만 → 648만 대, 2035년 $1,380억", "Goldman Sachs (2026.8 상향)"], ["중국 2030", "시장 $150억, 연 44.6만 대", "Morgan Stanley (2026.6)"], ["2035 보수 시나리오", "연 70만 대+, 매출 약 $150억 (본격 변곡점 2032)", "Interact Analysis (2026.5)"]];
 
 const CHANGELOG = [
+  ["2026-12-03", "로보티즈 AI Worker FFW-SG2·FFW-BG2의 모델별 이미지와 공식 상품 페이지 추가."],
   ["2026-12-01", "중국 모델 총람과 지도 연결, 제품별 실물 사진·모델 이미지와 이용 조건 수록, 미국·유럽 현장 및 세대별 근거 보완, 국가·이미지 필터 추가."],
   ["2026-11-27", "v7 이룸·이음 공동조사 통합 — 이음 v6 대조 결과 반영: 제품 81개(이룸 40 + 이음 41, 연구·역사 기종 포함)·현장 11곳·13개국 63개 기업·기관, 역사·레거시 단계·남아시아 권역, 수록 출처 필터, Fourier GR-3 판매처가 $99,870·AI 사피엔스 K1 조달 단가 5,940만 원 추가, Mentee 목표가→추정·에이로봇 4세대 목표가 차트 제외, 에이로봇 위치 한양대 ERICA로 정정, 가격 차트는 공개·판매처·예시·평균가 23개만"],
   ["2026-11-27", "v5 가격 재조사 — 미공개 20개 중 9개에 가격 정보 추가(공식 예약가·판매처가·목표가·추정), 나머지 11개는 미공개 사유·제3자 추정 원문 기록, 가격 출처 링크, 인포그래픽 가격 조사표·가격 구분 표시, Mentee 본사 위치 헤르츨리야로 정정"],
@@ -5325,8 +5334,9 @@ function illuFigure(d) {
     <figcaption><span class="photo-model">${esc(d.name)}</span>일러스트 · 실제 모습과 다릅니다</figcaption></figure>`;
 }
 function photoFigure(p) {
+  const productLink = p.productUrl ? ` · <a href="${esc(p.productUrl)}" target="_blank" rel="noopener">공식 상품 사진</a>` : "";
   return `<figure class="robot-photo"><img src="${esc(p.src)}" alt="${esc(p.alt)}">
-    <figcaption><span class="photo-model">${esc(p.label || p.title || p.alt)}</span>${esc(p.credit)} · <a href="${esc(p.source)}" target="_blank" rel="noopener">이미지 원본</a> · <a href="${esc(p.licenseUrl)}" target="_blank" rel="noopener">${esc(p.license)}</a>${p.changes ? " · " + esc(p.changes) : ""}</figcaption></figure>`;
+    <figcaption><span class="photo-model">${esc(p.label || p.title || p.alt)}</span>${esc(p.credit)} · <a href="${esc(p.source)}" target="_blank" rel="noopener">이미지 원본</a> · <a href="${esc(p.licenseUrl)}" target="_blank" rel="noopener">${esc(p.license)}</a>${productLink}${p.changes ? " · " + esc(p.changes) : ""}</figcaption></figure>`;
 }
 function photoStatus(d) {
   if (d.layer === "case") return "";
@@ -5352,11 +5362,12 @@ async function openDetail(id) {
   const cards = await Promise.all(refs.map((r, i) => refCard(id, r, i, refs.length)));
   if (detailId !== id) return;
   const photo = photoFor(d);
+  const images = photo ? [photo, ...(photo.additionalImages || [])] : [];
   const researchUrl = /^research\/china\.html(?:#M\d+|\?company=C\d+)$/.test(d.researchUrl || "") ? d.researchUrl : "";
   $("#dtBody").innerHTML = `
     <div class="dt-top"><span class="tag" style="background:${STAGES[d.stage]}">${esc(d.stage)}</span><span class="tag" style="background:${rc}">${esc(d.region)}</span><span class="tag" style="background:#374151">${esc(d.form || d.type)}</span>
       <span style="font-size:13px">${esc(d.country)} ${esc(d.city || "")}</span>${d.year ? `<span class="badge">${d.year} 공개</span>` : ""}</div>
-    ${d.layer !== "case" ? `<div class="detail-photo">${photo ? photoFigure(photo) : photoStatus(d)}</div>` : ""}
+    ${d.layer !== "case" ? `<div class="detail-photo">${images.length ? images.map(photoFigure).join("") : photoStatus(d)}</div>` : ""}
     <div class="grid2">
       <div class="card"><h4>상용화 단계 <small>DB '양산·출시'·'현황' 기준 분류</small></h4>${stepHtml(d)}<div class="hint" style="margin-top:4px">${esc(d.launch || "")}</div></div>
       <div class="card"><h4>가격 위치 <small>USD 환산 참고치</small></h4>${d.layer === "case" ? `<div class="hint">현장 투입 사례는 가격 항목이 없습니다.</div>` : priceStrip(d)}</div>
